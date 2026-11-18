@@ -22,12 +22,14 @@
     "high_power_W": null,
     "active_threshold_W": 1.15575,
     "high_threshold_W": null,
+    "physical_branches": [],
+    "aggregation_mode": null,
     "power_bands": [
       {
         "id": "low",
         "label": "低功率观测层",
-        "n": 1972,
-        "fraction": 0.14919,
+        "n": 1336,
+        "fraction": 0.083173,
         "power_p05_W": 0.0,
         "power_p50_W": 0.0,
         "power_p95_W": 0.0
@@ -35,16 +37,16 @@
       {
         "id": "active",
         "label": "工作功率观测层",
-        "n": 11246,
-        "fraction": 0.85081,
+        "n": 14727,
+        "fraction": 0.916827,
         "power_p05_W": 2.3115,
         "power_p50_W": 2.3115,
-        "power_p95_W": 2.970285
+        "power_p95_W": 2.96957
       }
     ],
     "modes": {
       "上电未配置": {
-        "n": 11889,
+        "n": 14567,
         "power_p05_W": 0.0,
         "power_p50_W": 2.3115,
         "power_p95_W": 2.3115,
@@ -65,24 +67,24 @@
         "support": "sparse"
       },
       "预掉电": {
-        "n": 1198,
+        "n": 1307,
         "power_p05_W": 2.257347,
         "power_p50_W": 2.96957,
         "power_p95_W": 2.97106,
         "support": "normal"
       },
       "高压配置": {
-        "n": 111,
-        "power_p05_W": 4.106798,
-        "power_p50_W": 4.121588,
-        "power_p95_W": 4.812953,
+        "n": 167,
+        "power_p05_W": 4.106777,
+        "power_p50_W": 4.125718,
+        "power_p95_W": 4.813747,
         "support": "normal"
       }
     },
     "polynomial": {
       "degree": 2,
       "episodes": 0,
-      "active_samples": 13218,
+      "active_samples": 16063,
       "time_unit": "hours_since_active_episode_start",
       "selected": false,
       "reason": "显式状态模型优先，未用多项式覆盖"
@@ -103,7 +105,8 @@
     "warnings": [
       "检测到低功率层与工作功率层；任务计划必须明确 on/mode",
       "至少一个显式状态只有少于 5 个样本",
-      "已过滤 1 个超过配置筛选上限（50.0 W）的遥测野值"
+      "已过滤 1 个超过配置筛选上限（50.0 W）的遥测野值",
+      "存在远高于 p99 的短时峰值；预测不使用未解释峰值做外推"
     ]
   },
   "sample_contract": {
@@ -126,9 +129,9 @@
     "negative_power_rows": 0,
     "above_power_limit_rows": 1,
     "zero_power_rows": 2139,
-    "train_rows": 13218,
-    "eval_rows": 3650,
-    "validation_overlap_rows": 376,
+    "train_rows": 16063,
+    "eval_rows": 805,
+    "validation_overlap_rows": 33,
     "active_rows": 14727,
     "low_rows": 2141,
     "high_power_rows": null,
@@ -137,11 +140,11 @@
     "source_time_start": "2025-12-26T00:05:00",
     "source_time_end": "2026-11-05T09:45:00",
     "train_time_start": "2025-12-26T00:05:00",
-    "train_time_end": "2026-11-05T09:45:00",
-    "eval_time_start": "2025-12-27T01:53:00",
-    "eval_time_end": "2026-07-13T14:46:00",
-    "validation_overlap_time_start": "2025-12-27T12:40:00",
-    "validation_overlap_time_end": "2026-07-13T13:15:00",
+    "train_time_end": "2026-09-03T11:00:00",
+    "eval_time_start": "2026-09-04T10:29:00",
+    "eval_time_end": "2026-11-05T09:45:00",
+    "validation_overlap_time_start": "2026-09-05T10:09:00",
+    "validation_overlap_time_end": "2026-10-30T10:05:00",
     "p05_W": 0.0,
     "p50_W": 2.3115,
     "p95_W": 2.96957,

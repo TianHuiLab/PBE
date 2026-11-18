@@ -10,8 +10,8 @@
 | SCS-01-02 | [02 星宽表分析](satellites/SCS-01-02/能源评估分析_SCS-01-02.md) | [02 星图表](satellites/SCS-01-02/framework_documentation_SCS-01-02.html) | 15,878 | 电池曲线待核；SOC/DoD/评分为条件试算 |
 | 云尖3D星（YJ-3D） | [云尖3D宽表分析](satellites/YJ-3D/能源评估分析_YJ-3D.md) | [云尖3D图表](satellites/YJ-3D/framework_documentation_YJ-3D.html) | 103,736 | 独立代号与 UTC 时间源；7.84 A 标定曲线仅支持匹配分钟的条件 SOC/DoD，不给健康评分 |
 
-01星下一步的逐单机功率建模与出阴影期电池预测已落盘：
-[日期留出单机模型库](satellites/SCS-01-01/power_model/unit_power_holdout_models.json)、
+01星逐单机功率建模与出阴影期电池预测已按“前段训练、后段测试”重训：
+[时序留出单机模型库](satellites/SCS-01-01/power_model/unit_power_holdout_models.json)、
 [逐单机分析与输入输出说明](satellites/SCS-01-01/power_model/unit_power_holdout_report.md)、
 [快速使用说明](satellites/SCS-01-01/power_model/README.md)、
 [25个单机的训练/留出/排除样本](satellites/SCS-01-01/unit_training/README.md)、
@@ -28,16 +28,16 @@ BCR输出目标和UTC/BJ快照适配、示例及留出验证。
 用户确认太阳阵控制逻辑为MPPT；当前使用`Σ(V_BCR_out×I_BCR_out)`作为
 母线/电池节点功率目标，BCR输出与`P_bus−P_battery_signed`的拓扑已核对，
 默认模型不启用负荷跟随封顶。最终BCR模型使用时间一阶+未来预测负载。
-统一质检后，3/10窗口因电池或母线越量程退出SOC/负载主指标；7个QC通过窗口的
-条件SOC MAE为0.149个百分点、剩余容量MAE为0.056 Ah，其中4个饱和窗口误差为零，
-3个非饱和窗口SOC MAE为0.348个百分点。10窗口原始积分诊断MAE为0.472个百分点，
-不能替代QC主指标。BCR主能量按所用留出模型的99.9%缩尾上限计算，
-10窗口MAE为11.35%；7个QC通过窗口的负载能量MAE为3.88%，10窗口原始诊断
-MAE为4.16%。公共功率过滤器已按工作簿量程排除54个支路合计5,801个
-不可能功率野值（约占单机总样本0.1%），方向和状态模型只使用清洗后样本。
+当前时序切分以 `2026-10-09` 为截止日，前段 81,599 个观测分钟训练，
+后段 26,138 个观测分钟、19 个日期测试。测试集生成6个截止后45分钟窗口：
+条件SOC MAE为0.038个百分点、剩余容量MAE为0.014 Ah、太阳能量绝对相对误差
+MAE为3.07%、负载能量绝对相对误差MAE为3.20%。但6个测试SOC均接近满电端，
+预测均触及上限，因此这些低误差不能外推为正常剩余电量区间的预测精度。
+公共功率过滤器仍按工作簿量程和数据尾部分位过滤野值；旧10窗口结果保留于
+模型报告历史段，不再作为当前主验证口径。
 方向V-SOC候选仍未证明优于生产曲线，绝对剩余电量仍需
 独立SOC锚点和MPPT侧电压/电流测量。
-[云尖32个物理单机的分日期训练/留出数据](satellites/YJ-3D/unit_training/README.md)
+[云尖32个物理单机的时序训练/测试数据](satellites/YJ-3D/unit_training/README.md)
 已单独落盘；两星不共享训练文件或索引。
 
 ## 快速导航
@@ -162,65 +162,56 @@ SCS-01-01 现行数据已扩展为北京时间
 `time`、`prediction.end`、`prediction.step_seconds`、`phase_segments`和`tasks`；模型按`time`精确分钟
 自动查询电池电压、总负载、相位和任务单机功率，用V-SOC曲线计算初始SOC，并自动推导背景负载。
 任务使用`run_mode`表示窗口内状态、`after_mode`表示结束后状态。阴影片段太阳阵功率为0 W；
-01星阳照段使用排除16个验证日期后重新拟合的方案B多项式
+01星阳照段使用严格排除 `2026-09-04` 以后63个测试日期后重新拟合的方案B多项式
 `P_load(TMD016×TMD018)+P_charge_est`。当前历史拟合选择3阶多项式，按阳照片段分组验证
-RMSE约128.15 W；阴影片段固定0 W。输出目标时刻SOC、
+RMSE约128.92 W；阴影片段固定0 W。输出目标时刻SOC、
 剩余Ah/kWh、最低SOC、各单机耗能和经验功率散布。模型库、JSON Schema、样例输入/输出及证据边界见
 [`satellites/SCS-01-01/power_model/`](satellites/SCS-01-01/power_model/README.md)。
 该预测是任务规划簿记模型；没有电池温度/滞回/SOH、独立电池净功率或完整负载拓扑时，
 不能把结果称为飞行级剩余电量或物理闭合证明。
 
-首段留出验证采用2025-12-29 05:39–06:10连续阳照窗口，并从太阳阵训练集中排除该日。
-目标SOC预测91.0309%、观测91.4815%，偏差-0.4506个百分点；太阳阵能量低估15.02%。
-闭环误差包含太阳阵低估与恒定背景负载高估的部分抵消，不能据此认定太阳阵模型已准确。
-
-冻结背景主验证保留原16个验证日期，在19个阳照窗口基础上增加6个同日期地影窗口。
-25个窗口的SOC MAE为1.9516个百分点；其中阳照1.2778、地影4.0853，说明分相评价必要。
-主指标不使用未来背景负载。历史逐分钟背景回放另行保存为“上界/诊断值”，
-其19窗口SOC MAE为1.4601，不能与主指标混用。扩展数据新增892个SON分钟和
+当前时序测试使用 `2026-09-04` 之后的观测，生成3个阳照+2个地影窗口。
+5个窗口的条件SOC MAE为1.1234个百分点；其中阳照1.3718、地影0.7509。
+太阳能量绝对相对误差MAE为5.3142%（仅阳照窗口），负载能量MAE为5.8569%。
+这些结果是当前后段观测窗口的样本外指标；旧16日期、25窗口及历史背景回放结果
+保留作历史追溯，不再代表当前主验证。扩展数据新增892个SON分钟和
 5路PCDU温度原值，温度换算及进入模型仍未完成。方向V-SOC候选
 显示充电/放电中位电压差0.4725 V，但充电方向SOC映射MAE反而由1.8688升至2.9080个百分点，
 因此不替换生产V-SOC单曲线。报告见`satellites/SCS-01-01/power_model/`。
 
 ### 3.2 第二阶段审计与可复现清单
 
-两星通过 `config/stage2_profile.json` 声明主评测口径，由 `stage2_framework.py`
-统一生成 `evaluation_summary.json`、逐案例指标和按日期聚类bootstrap。
-`stage2_audit.py` 再把主指标与卫星专属诊断合成同 schema 的 `stage2_audit.json` 和
-`stage2_manifest.json`。manifests 记录输入文件与代码的 SHA-256、验证日期、
-模型选择候选和最终指标；星别报告生成时会检查清单是否陈旧并自动刷新。
-共享评测支持按指标分别应用SOC、太阳能量和负载质量状态；例如地影窗口不参与
-太阳能量相对误差，越量程SOC标签也不会污染太阳阵或负载指标。主指标固定为
-`frozen_snapshot`，卫星专属的“未来背景回放”只能写入独立诊断字段。
+两星当前主验证口径为 `chronological_holdout`：按各自观测时间跨度确定截止日，
+训练集严格早于截止日，测试集严格不早于截止日。切分过程中的缺失分钟不插值、
+不补零，也不随机抽样。三体01星当前截止日为 `2026-09-04`，云尖3D星为
+`2026-10-09`；具体观测数、日期清单和源文件SHA-256见各星
+`power_model/validation_split.json` 与 `chronological_split_summary.json`。
+`stage2_framework.py` 统一生成 `evaluation_summary.json`、逐案例指标和按日期
+聚类bootstrap；`build_chronological_summary.py` 汇总训练/测试边界、模型哈希、
+测试窗口和证据限制，星别HTML直接读取该摘要。
 
 逐单机训练包使用 `unit_training_export.py` 分星导出。每颗卫星各自拥有
-`unit_training/`，其中 `train.csv` 只保存有效标签，`excluded_samples.csv` 保留
-缺测/负值及原因；两星都把验证日期放入 `eval.csv` 并从 `train.csv` 排除。
+`unit_training/`，其中 `train.csv` 只保存截止日前有效样本，`eval.csv` 保存
+截止日后有效样本，`excluded_samples.csv` 保留缺测/负值及原因；测试日期不会
+进入训练集。
 三体01星和云尖星的样本外单机模型分别保存，不共享训练文件。
 
 ```powershell
+python chronological_split.py build-split --profile-dir satellites/SCS-01-01
+python chronological_split.py build-split --profile-dir satellites/YJ-3D
 python unit_training_export.py --profile-dir satellites/SCS-01-01
 python unit_training_export.py --profile-dir satellites/YJ-3D
 ```
 
 ```powershell
-python stage2_audit.py --profile-dir satellites/SCS-01-01
-python stage2_audit.py --profile-dir satellites/YJ-3D
+python build_chronological_summary.py --profile-dir satellites/SCS-01-01
+python build_chronological_summary.py --profile-dir satellites/YJ-3D
 ```
 
-云尖星审计还包括饱和/非饱和窗口分栏、固定快照与前30/60分钟滚动背景负载 A/B、
-A/B 供电通道共活跃统计，以及 BCR 输出缩尾异常值数量和能量占比。
-滚动背景只使用窗口起点之前的同工况分钟，当前作为候选审计，不自动替换正式模型。
-两份星别报告的第二阶段末尾各给出一个完整代表性案例，展示原始输入 JSON、
-预测/实际输出指标，并把预测 SOC 时间线与由本星 V-SOC 条件映射得到的实际
-SOC 曲线画在同一时间轴上。单窗口只解释链路与误差形态，不替代批量审计。
-云尖案例从历史单机功率中按“3点中位平滑、剔除少于3分钟状态短跳变”的规则
-提取20条任务，使用留出单机库与负载感知BCR留出模型闭环预测。实际条件曲线采用
-初始V-SOC锚点加 TMEA006 梯形电流积分；72.737%的V-SOC端点作为独立交叉参考，
-不会再把充电电压逐分钟套入放电曲线。
-三体01星案例也与云尖星采用简化输入：只提供时间、`phase_segments` 和
-2条历史提取任务，不提供太阳阵功率；阳照功率由留出三次多项式在预测器内部生成。
-其逐分钟实际条件曲线仍由 TMD019 和项目 V-SOC 曲线映射。
+星别HTML的“时序前推验证”章节给出训练/测试边界、后段逐窗口误差、日期聚类
+区间和代表案例SOC曲线。云尖3D星在截止后生成6个覆盖后续日期的45分钟历史任务
+窗口；三体01星生成3个阳照和2个地影窗口。由于两段测试期可用工况不同，
+这些窗口只评价当前截止后观测，不外推为全季节或全寿命精度保证。
 
 完整验证集另行导出到各星自己的目录，不使用跨星合并文件：
 
@@ -229,8 +220,8 @@ python stage2_testset.py --profile-dir satellites/SCS-01-01
 python stage2_testset.py --profile-dir satellites/YJ-3D
 ```
 
-三体01星输出 25 个案例（19阳照+6地影）至 `satellites/SCS-01-01/stage2_testset/`，
-云尖星输出 10 个案例至 `satellites/YJ-3D/stage2_testset/`。每个案例包含
+三体01星当前输出5个案例（3阳照+2地影）至 `satellites/SCS-01-01/stage2_testset/`，
+云尖3D星当前输出6个截止后案例至 `satellites/YJ-3D/stage2_testset/`。每个案例包含
 简化 `input.json`、独立观测 `label.json`、基线 `prediction.json`、预测/实际
 SOC曲线、任务计划和元数据；两星各自具有 `manifest.json`、`inputs.jsonl`
 与`labels.jsonl`。

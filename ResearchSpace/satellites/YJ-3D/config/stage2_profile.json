@@ -4,13 +4,13 @@
   "primary": {
     "evaluation_mode": "frozen_snapshot",
     "background_policy": "window_start_snapshot",
-    "unit_model_split": "date_grouped_holdout",
-    "solar_model_split": "date_grouped_holdout",
+    "unit_model_split": "chronological_holdout",
+    "solar_model_split": "chronological_holdout",
     "unit_model_path": "power_model/physical_unit_holdout_models.json",
     "branch_unit_model_path": "power_model/unit_task_holdout_models.json",
     "unit_data_path": "power_model/physical_unit_power_minute.csv",
     "physical_config_path": "power_model/physical_unit_components.json",
-    "solar_model_path": "power_model/solar_power_model_holdout_20260728.json",
+    "solar_model_path": "power_model/solar_power_model.json",
     "usage": "条件历史留出主指标"
   },
   "quality": {
@@ -49,6 +49,6 @@
   "topology_contract": "power_model/ab_topology.json",
   "split": {
     "unit": "date",
-    "expected_dates": 9
+    "expected_dates": 19
   }
 }

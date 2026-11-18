@@ -273,6 +273,11 @@ def _load_profile(contract: dict, profile_root: Path) -> dict:
         if not summary_path.is_file():
             raise UnitTrainingExportError(f"缺少留出摘要: {summary_path}")
         summary = _read_json(summary_path)
+        if summary.get("split_protocol"):
+            contract["holdout_protocol"] = summary["split_protocol"]
+            contract["chronological_cutoff"] = summary.get("cutoff")
+            contract["test_rows"] = summary.get("test_rows")
+            contract["test_dates"] = summary.get("test_dates")
         values = (
             summary["dates"]
             if "dates" in summary
@@ -706,7 +711,13 @@ def _readme(contract: dict, manifest_seed: dict) -> str:
     satellite_id = contract["satellite_id"]
     dates = contract["excluded_dates"]
     holdout_text = (
-        "有独立整日期留出。留出日期为：\n\n"
+        (
+            "采用 `chronological_holdout`：训练使用截止时间之前的数据，"
+            f"截止时间 `{contract.get('chronological_cutoff')}` 之后的数据"
+            "全部进入 `eval.csv`。留出日期为：\n\n"
+            if contract.get("holdout_protocol") == "chronological_holdout"
+            else "有独立整日期留出。留出日期为：\n\n"
+        )
         + "\n".join(f"- `{value}`" for value in dates)
         if dates
         else "没有独立的单机时间留出集。`eval.csv` 为空表；"
@@ -918,6 +929,10 @@ def write_unit_training(profile_root, output_dir=None) -> dict:
             contract["has_independent_unit_holdout"]
         ),
         "holdout_policy": contract["holdout_policy"],
+        "holdout_protocol": contract.get("holdout_protocol"),
+        "chronological_cutoff": contract.get("chronological_cutoff"),
+        "holdout_test_rows": contract.get("test_rows"),
+        "holdout_test_dates": contract.get("test_dates"),
         "excluded_dates": contract["excluded_dates"],
         "n_validation_windows": int(len(profile["windows"])),
         "timezone": TIMEZONE,

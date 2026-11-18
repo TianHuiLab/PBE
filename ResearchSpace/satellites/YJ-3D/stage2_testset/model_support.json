@@ -4,141 +4,141 @@
   "supported_task_units": [
     {
       "unit_id": "pl9",
-      "active_threshold_W": 2.270479,
+      "active_threshold_W": 2.273721,
       "high_threshold_W": null,
-      "active_power_W": 2.97187,
+      "active_power_W": 2.987469,
       "high_power_W": null,
-      "low_power_W": 1.569089
+      "low_power_W": 1.559972
     },
     {
       "unit_id": "pl10",
-      "active_threshold_W": 2.00332,
+      "active_threshold_W": 2.00768,
       "high_threshold_W": null,
-      "active_power_W": 2.634723,
+      "active_power_W": 2.635137,
       "high_power_W": null,
-      "low_power_W": 1.371917
+      "low_power_W": 1.380224
     },
     {
       "unit_id": "pl13",
-      "active_threshold_W": 10.24319,
+      "active_threshold_W": 10.244319,
       "high_threshold_W": null,
-      "active_power_W": 16.751291,
+      "active_power_W": 16.753785,
       "high_power_W": null,
-      "low_power_W": 3.735089
+      "low_power_W": 3.734853
     },
     {
       "unit_id": "pl16",
-      "active_threshold_W": 3.925064,
+      "active_threshold_W": 3.901874,
       "high_threshold_W": null,
-      "active_power_W": 7.850078,
+      "active_power_W": 7.803698,
       "high_power_W": null,
       "low_power_W": 5e-05
     },
     {
       "unit_id": "pl17",
-      "active_threshold_W": 7.829133,
+      "active_threshold_W": 7.830448,
       "high_threshold_W": null,
-      "active_power_W": 11.974853,
+      "active_power_W": 11.974151,
       "high_power_W": null,
-      "low_power_W": 3.683413
+      "low_power_W": 3.686745
     },
     {
       "unit_id": "pl19",
-      "active_threshold_W": 9.729668,
+      "active_threshold_W": 9.851668,
       "high_threshold_W": null,
-      "active_power_W": 17.418868,
+      "active_power_W": 17.663825,
       "high_power_W": null,
-      "low_power_W": 2.040468
+      "low_power_W": 2.039512
     },
     {
       "unit_id": "pl21",
-      "active_threshold_W": 26.914898,
+      "active_threshold_W": 26.91493,
       "high_threshold_W": null,
-      "active_power_W": 53.829766,
+      "active_power_W": 53.82983,
       "high_power_W": null,
       "low_power_W": 3.1e-05
     },
     {
       "unit_id": "pl26",
-      "active_threshold_W": 11.466726,
+      "active_threshold_W": 11.467951,
       "high_threshold_W": null,
-      "active_power_W": 22.933433,
+      "active_power_W": 22.935882,
       "high_power_W": null,
       "low_power_W": 2e-05
     },
     {
       "unit_id": "pl27",
-      "active_threshold_W": 11.641349,
+      "active_threshold_W": 11.642016,
       "high_threshold_W": null,
-      "active_power_W": 23.282674,
+      "active_power_W": 23.284008,
       "high_power_W": null,
       "low_power_W": 2.5e-05
     },
     {
       "unit_id": "heater_battery_main",
-      "active_threshold_W": 12.169605,
+      "active_threshold_W": 12.16951,
       "high_threshold_W": null,
-      "active_power_W": 24.216805,
+      "active_power_W": 24.216762,
       "high_power_W": null,
-      "low_power_W": 0.122405
+      "low_power_W": 0.122258
     },
     {
       "unit_id": "heater_star_a_main",
-      "active_threshold_W": 1.260238,
+      "active_threshold_W": 1.28473,
       "high_threshold_W": null,
-      "active_power_W": 2.398963,
+      "active_power_W": 2.447929,
       "high_power_W": null,
-      "low_power_W": 0.121513
+      "low_power_W": 0.121531
     },
     {
       "unit_id": "heater_star_b_main",
-      "active_threshold_W": 4.583642,
+      "active_threshold_W": 4.583177,
       "high_threshold_W": null,
-      "active_power_W": 9.04005,
+      "active_power_W": 9.039195,
       "high_power_W": null,
-      "low_power_W": 0.127235
+      "low_power_W": 0.12716
     },
     {
       "unit_id": "heater_propulsion_main",
-      "active_threshold_W": 4.982182,
+      "active_threshold_W": 4.982177,
       "high_threshold_W": null,
-      "active_power_W": 9.838278,
+      "active_power_W": 9.838223,
       "high_power_W": null,
-      "low_power_W": 0.126085
+      "low_power_W": 0.12613
     }
   ],
   "constant_only_units": [
     {
       "unit_id": "pl0",
-      "active_power_W": 0.571958
+      "active_power_W": 0.572206
     },
     {
       "unit_id": "pl1",
-      "active_power_W": 3.610263
+      "active_power_W": 3.63117
     },
     {
       "unit_id": "pl3",
-      "active_power_W": 1.141285
+      "active_power_W": 1.142054
     },
     {
       "unit_id": "pl5",
-      "active_power_W": 2.603835
+      "active_power_W": 2.60403
     },
     {
       "unit_id": "pl6",
-      "active_power_W": 0.486186
+      "active_power_W": 0.486212
     },
     {
       "unit_id": "pl8",
-      "active_power_W": 1.556208
+      "active_power_W": 1.561961
     },
     {
       "unit_id": "pl11",
-      "active_power_W": 1.995693
+      "active_power_W": 1.995571
     },
     {
       "unit_id": "pl12",
-      "active_power_W": 0.166492
+      "active_power_W": 0.166594
     },
     {
       "unit_id": "pl20",
@@ -146,7 +146,7 @@
     },
     {
       "unit_id": "pl22",
-      "active_power_W": 37.34567
+      "active_power_W": 37.027913
     },
     {
       "unit_id": "pl28",
@@ -158,31 +158,31 @@
     },
     {
       "unit_id": "pl33",
-      "active_power_W": 5e-06
+      "active_power_W": 4e-06
     },
     {
       "unit_id": "heater_ir_camera_main",
-      "active_power_W": 0.127233
+      "active_power_W": 0.127337
     },
     {
       "unit_id": "heater_optical_box_main",
-      "active_power_W": 0.123879
+      "active_power_W": 0.12391
     },
     {
       "unit_id": "heater_router_main",
-      "active_power_W": 0.124896
+      "active_power_W": 0.124956
     },
     {
       "unit_id": "heater_compute_g1_main",
-      "active_power_W": 0.121065
+      "active_power_W": 0.121019
     },
     {
       "unit_id": "heater_compute_yx_main",
-      "active_power_W": 0.120725
+      "active_power_W": 0.120687
     },
     {
       "unit_id": "heater_laser_main",
-      "active_power_W": 0.120674
+      "active_power_W": 0.120588
     }
   ]
 }

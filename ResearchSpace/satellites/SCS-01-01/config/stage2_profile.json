@@ -4,8 +4,8 @@
   "primary": {
     "evaluation_mode": "frozen_snapshot",
     "background_policy": "window_start_snapshot",
-    "unit_model_split": "date_grouped_holdout",
-    "solar_model_split": "date_grouped_holdout",
+    "unit_model_split": "chronological_holdout",
+    "solar_model_split": "chronological_holdout",
     "unit_model_path": "power_model/unit_power_holdout_models.json",
     "solar_model_path": "power_model/batch_validation_holdout_solar_model.json",
     "usage": "任务规划主指标"
@@ -17,6 +17,6 @@
   },
   "split": {
     "unit": "date",
-    "expected_dates": 16
+    "expected_dates": 63
   }
 }

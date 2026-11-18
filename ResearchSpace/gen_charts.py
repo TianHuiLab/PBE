@@ -732,6 +732,245 @@ def stage2_audit_html(profile_root):
     )
 
 
+def _chronological_case_chart(testset_dir, case_id):
+    case_dir = testset_dir / "cases" / case_id
+    predicted_path = case_dir / "predicted_soc.csv"
+    observed_path = case_dir / "observed_soc.csv"
+    if not predicted_path.is_file() or not observed_path.is_file():
+        return ""
+    predicted = phase2_csv(predicted_path)
+    observed = phase2_csv(observed_path)
+    if not predicted or not observed:
+        return ""
+    return line_chart(
+        "时序留出案例：预测 SOC 与实际条件 SOC",
+        {
+            "预测 SOC": (
+                [row.get("t") for row in predicted],
+                [row.get("soc_pct") for row in predicted],
+                "#2554ad",
+            ),
+            "实际条件 SOC": (
+                [row.get("t") for row in observed],
+                [row.get("soc_pct") for row in observed],
+                "#007e80",
+            ),
+        },
+        xname="北京时间",
+        ylabel="SOC (%)",
+        gap_seconds=180,
+        window_start=observed[0].get("t"),
+        window_end=observed[-1].get("t"),
+    ).replace(
+        "<svg ",
+        '<svg data-stage2-case-chart="soc-predicted-vs-observed" '
+        'data-chronological-case-chart="soc-predicted-vs-observed" ',
+        1,
+    )
+
+
+def chronological_phase2_html(profile_root):
+    """Render only future-in-time holdout results for one satellite."""
+    profile_root = Path(profile_root).resolve()
+    summary_path = (
+        profile_root / "power_model" / "chronological_holdout_summary.json"
+    )
+    if not summary_path.is_file():
+        return ""
+    summary = phase2_json(summary_path)
+    satellite_id = summary["satellite_id"]
+    section_id = (
+        "phase2-scs-01-01"
+        if satellite_id == "SCS-01-01" else "phase2-yj-3d"
+    )
+    title = (
+        "三体01星任务能耗与剩余电量预测"
+        if satellite_id == "SCS-01-01"
+        else "云尖3D星任务负载与电池剩余量预测"
+    )
+    evaluation = summary["evaluation"]
+    periods = summary["periods"]
+    models = summary["models"]
+    quality_context = evaluation.get("quality_context", {})
+    cases_path = (
+        profile_root / "stage2_testset" / "evaluation_cases.csv"
+    )
+    cases = phase2_csv(cases_path)
+    metric_rows = []
+    directions = {
+        "soc_abs_error_pp": "↓",
+        "remaining_Ah_abs_error": "↓",
+        "solar_energy_abs_relative_error_pct": "↓",
+        "load_energy_abs_relative_error_pct": "↓",
+    }
+    for key in (
+        "soc_abs_error_pp",
+        "remaining_Ah_abs_error",
+        "solar_energy_abs_relative_error_pct",
+        "load_energy_abs_relative_error_pct",
+    ):
+        item = evaluation["metrics"].get(key)
+        if not item:
+            continue
+        ci = item.get("bootstrap_95_ci") or []
+        ci_text = (
+            f"{_audit_value(ci[0], 3)}–{_audit_value(ci[1], 3)}"
+            if len(ci) == 2 else "—"
+        )
+        metric_rows.append(
+            f'<tr><td>{escape(item["label"])} {directions[key]}</td>'
+            f'<td>{item["n_cases"]}</td>'
+            f'<td>{_audit_value(item["mean"], 3)}</td>'
+            f'<td>{_audit_value(item["median"], 3)}</td>'
+            f'<td>{_audit_value(item["p95"], 3)}</td>'
+            f'<td>{ci_text}</td><td>{escape(item["unit"])}</td></tr>'
+        )
+
+    case_rows = []
+    for row in cases:
+        phase = str(row.get("phase", ""))
+        phase_text = {"sun": "日照", "eclipse": "地影"}.get(phase, phase)
+        solar_error = row.get("solar_energy_relative_error_pct")
+        solar_display = (
+            f'{float(solar_error):+.2f}%'
+            if solar_error not in (None, "") and phase == "sun"
+            else "—"
+        )
+        case_rows.append(
+            f'<tr><td>{escape(str(row.get("case_id", "")))}</td>'
+            f'<td>{escape(str(row.get("date", "")))}</td>'
+            f'<td>{escape(phase_text)}</td>'
+            f'<td>{escape(str(row.get("duration_band", "")))} / '
+            f'{escape(str(row.get("load_band", "")))}</td>'
+            f'<td>{escape(str(row.get("task_count", "")))}</td>'
+            f'<td>{float(row.get("soc_error_pp", 0)):+.3f} pp</td>'
+            f'<td>{solar_display}</td>'
+            f'<td>{float(row.get("load_energy_relative_error_pct", 0)):+.2f}%'
+            '</td></tr>'
+        )
+
+    representative_id = (
+        evaluation.get("case_ids") or ["W01"]
+    )[0]
+    case_svg = _chronological_case_chart(
+        profile_root / "stage2_testset", representative_id
+    )
+    phase_subsets = evaluation.get("phase_subsets", {})
+    phase_detail = (
+        f"日照 {phase_subsets.get('sun', {}).get('n_cases', 0)} 窗，"
+        f"地影 {phase_subsets.get('eclipse', {}).get('n_cases', 0)} 窗"
+    )
+    limitations = "".join(
+        f"<li>{escape(item)}</li>"
+        for item in summary.get("evidence_boundaries", [])
+    )
+    observed_soc_max = quality_context.get(
+        "observed_target_soc_max_pct"
+    )
+    saturation_note = ""
+    if observed_soc_max is not None and float(observed_soc_max) >= 99.9:
+        observed_soc_min = quality_context.get(
+            "observed_target_soc_min_pct"
+        )
+        saturation_note = (
+            '<p class="phase2-warn"><strong>满电段限制：</strong>'
+            f'本次测试观测目标 SOC 为 '
+            f'{float(observed_soc_min):.3f}%–{float(observed_soc_max):.3f}%；'
+            f'预测触顶 {quality_context.get("predicted_ceiling_count", "—")} '
+            '个窗口。低 SOC 误差主要说明满电端有界，不能代表正常'
+            '剩余电量区间的预测精度。</p>'
+        )
+    return (
+        f'<section id="{section_id}" class="phase2-section">'
+        '<div class="section-head"><h2>'
+        f'时序前推验证｜{escape(title)}</h2>'
+        '<p><strong>前面时间训练，后面时间测试。</strong>'
+        '当前口径不是随机或跨日期插值，而是只用截止时间之前的数据训练，'
+        '再对截止时间之后的真实遥测片段执行预测。模型、切分清单和测试窗口'
+        '均保留文件指纹。</p></div>'
+        '<div class="phase2-kpis">'
+        f'<div class="phase2-kpi"><span class="phase2-kpi-label">训练截止</span>'
+        f'<strong class="phase2-kpi-value">{escape(summary["protocol"]["cutoff"])}'
+        '</strong><span class="phase2-kpi-foot">train &lt; cutoff ≤ test</span></div>'
+        f'<div class="phase2-kpi"><span class="phase2-kpi-label">训练观测</span>'
+        f'<strong class="phase2-kpi-value">{periods["train_rows"]:,} 分钟</strong>'
+        f'<span class="phase2-kpi-foot">{periods["train_dates"]} 个有观测日期</span>'
+        '</div>'
+        f'<div class="phase2-kpi"><span class="phase2-kpi-label">后段测试</span>'
+        f'<strong class="phase2-kpi-value">{periods["test_rows"]:,} 分钟</strong>'
+        f'<span class="phase2-kpi-foot">{periods["test_dates"]} 个日期；'
+        f'{escape(phase_detail)}</span></div>'
+        f'<div class="phase2-kpi"><span class="phase2-kpi-label">测试窗口</span>'
+        f'<strong class="phase2-kpi-value">{evaluation["n_cases"]} 个</strong>'
+        f'<span class="phase2-kpi-foot">质检通过 '
+        f'{evaluation.get("qc_clean_cases", 0)} 个</span></div>'
+        '</div>'
+        '<span id="stage2-audit"></span>'
+        '<div class="panel" id="stage2-audit-overview">'
+        '<h3>时序边界与数据切分</h3>'
+        '<div class="table-scroll"><table class="data-table">'
+        '<thead><tr><th>集合</th><th>起点（北京时间）</th>'
+        '<th>末点（北京时间）</th><th>观测分钟</th><th>日期</th></tr></thead>'
+        '<tbody>'
+        f'<tr><td>训练集</td><td>{escape(periods["train_start"])}</td>'
+        f'<td>{escape(periods["train_end_inclusive"])}</td>'
+        f'<td>{periods["train_rows"]:,}</td><td>{periods["train_dates"]}</td></tr>'
+        f'<tr><td>测试集</td><td>{escape(periods["test_start"])}</td>'
+        f'<td>{escape(periods["test_end_inclusive"])}</td>'
+        f'<td>{periods["test_rows"]:,}</td><td>{periods["test_dates"]}</td></tr>'
+        '</tbody></table></div>'
+        '<p class="section-tip">没有随机抽样、没有将测试日期混入训练；'
+        '缺失分钟保持缺失，没有补零或插值。测试段占日历时间约 '
+        f'{float(periods["test_fraction_calendar"]) * 100:.1f}%，'
+        '占实际观测约 '
+        f'{float(periods["test_fraction_observed"]) * 100:.1f}%。</p></div>'
+        '<div class="panel" id="stage2-audit-metrics">'
+        '<h3>后段测试指标</h3>'
+        '<div class="table-scroll"><table class="data-table">'
+        '<thead><tr><th>指标</th><th>窗口</th><th>均值</th><th>中位</th>'
+        '<th>p95</th><th>日期聚类 95% 区间</th><th>单位</th></tr></thead>'
+        f'<tbody>{"".join(metric_rows)}</tbody></table></div>'
+        '<p class="section-tip">误差越小越好；区间只描述本测试时段内'
+        '按日期聚类重采样的不确定性，不是未来月份保证。</p></div>'
+        '<div class="panel"><h3>逐窗口结果</h3>'
+        '<div class="table-scroll"><table class="data-table">'
+        '<thead><tr><th>窗口</th><th>日期</th><th>相位</th>'
+        '<th>时长/负载档</th><th>任务数</th><th>SOC误差</th>'
+        '<th>太阳能量误差</th><th>负载能量误差</th></tr></thead>'
+        f'<tbody>{"".join(case_rows)}</tbody></table></div></div>'
+        + saturation_note
+        + (
+            '<div class="panel" id="stage2-case">'
+            '<h3>代表案例：预测与实际条件 SOC</h3>'
+            f'<figure>{case_svg}<figcaption>'
+            f'{escape(representative_id)} 使用未来时间段内的历史任务提取结果；'
+            '实际条件 SOC 仍是模型代理目标，不是独立硬件 SOC 真值。'
+            '</figcaption></figure></div>'
+            if case_svg else ""
+        )
+        +
+        '<div class="panel"><h3>模型版本与可追溯文件</h3>'
+        '<div class="phase2-meta">'
+        f'<span>单机模型 <b>{escape(str(models["unit_model"]["model_counts"]))}</b></span>'
+        f'<span>单机训练样本 <b>{models["unit_model"].get("retained_rows", "—")}</b></span>'
+        f'<span>太阳阵模型 <b>{escape(str(models["solar_model"].get("model_type")))}</b></span>'
+        f'<span>太阳阵训练样本 <b>{models["solar_model"].get("n_valid_training_samples", "—")}</b></span>'
+        '</div><p>'
+        f'<a href="power_model/chronological_split_summary.json">时序切分摘要</a>　'
+        f'<a href="power_model/chronological_holdout_summary.json">完整验证摘要</a>　'
+        f'<a href="power_model/{escape(models["unit_model"]["path"].split("/")[-1])}">单机模型</a>　'
+        f'<a href="power_model/{escape(models["solar_model"]["path"].split("/")[-1])}">太阳阵模型</a>　'
+        '<a href="stage2_testset/evaluation_summary.json">主评测摘要</a>　'
+        '<a href="stage2_testset/evaluation_cases.csv">逐窗口指标</a>　'
+        '<a href="stage2_testset/manifest.json">测试集清单</a>　'
+        '<a href="unit_training/manifest.json">单机训练包清单</a>　'
+        '<a href="unit_training/README.md">训练数据说明</a>'
+        '</p></div>'
+        '<div class="panel"><h3>结论边界</h3>'
+        f'<ul>{limitations}</ul></div></section>'
+    )
+
+
 def phase2_sections(target=None, report_root=None):
     """读取第二阶段落盘摘要；target 指定只返回对应星别章节。"""
     project_root = Path(__file__).resolve().parent
@@ -746,6 +985,21 @@ def phase2_sections(target=None, report_root=None):
                     project_root / 'satellites' / 'YJ-3D' / 'power_model')
     scs_profile_root = scs_model_dir.parent
     yj_profile_root = yj_model_dir.parent
+    if target == 'SCS':
+        chronological = chronological_phase2_html(scs_profile_root)
+        if chronological:
+            return chronological
+    if target == 'YJ':
+        chronological = chronological_phase2_html(yj_profile_root)
+        if chronological:
+            return chronological
+    if target is None:
+        chronological = (
+            chronological_phase2_html(scs_profile_root)
+            + chronological_phase2_html(yj_profile_root)
+        )
+        if chronological:
+            return chronological
     scs_testset_dir = scs_profile_root / 'stage2_testset'
     yj_testset_dir = yj_profile_root / 'stage2_testset'
     scs_root = ('power_model' if target == 'SCS' and report_root else

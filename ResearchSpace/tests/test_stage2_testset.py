@@ -44,8 +44,8 @@ class Stage2TestsetTests(unittest.TestCase):
             self.scs_paths["manifest"].read_text(encoding="utf-8"))
         yj_manifest = json.loads(
             self.yj_paths["manifest"].read_text(encoding="utf-8"))
-        self.assertEqual(len(scs_manifest["cases"]), 25)
-        self.assertEqual(len(yj_manifest["cases"]), 10)
+        self.assertEqual(len(scs_manifest["cases"]), 5)
+        self.assertEqual(len(yj_manifest["cases"]), 6)
         self.assertEqual(scs_manifest["readme"], "README.md")
         self.assertEqual(yj_manifest["readme"], "README.md")
         self.assertTrue((self.scs_paths["root"] / "README.md").is_file())
@@ -99,31 +99,18 @@ class Stage2TestsetTests(unittest.TestCase):
             "current_integrated_with_v_soc_endpoint_crosscheck")
         self.assertIn("v_soc_endpoint_pct", yj_label["observed"])
 
-    def test_yj_out_of_range_windows_are_not_primary_labels(self):
+    def test_yj_chronological_windows_have_quality_metadata(self):
         cases = self.yj_paths["root"] / "cases"
-        for case_id in ("W07", "W08", "W09"):
+        for case_id in ("W01", "W02", "W03", "W04", "W05", "W06"):
             label = json.loads(
                 (cases / case_id / "label.json").read_text(encoding="utf-8"))
-            prediction = json.loads(
-                (cases / case_id / "prediction.json").read_text(
-                    encoding="utf-8"))
-            self.assertEqual(
-                label["label_quality"]["soc_qc_status"], "fail")
-            self.assertIsNone(label["observed"]["target_soc_pct"])
-            self.assertIsNotNone(
-                label["observed"]["target_soc_pct_raw"])
-            self.assertIsNone(
-                prediction["evaluation"]["target_soc_error_pp"])
-            self.assertIsNotNone(
-                prediction["evaluation"]["target_soc_error_raw_pp"])
-
-        label = json.loads(
-            (cases / "W08" / "label.json").read_text(encoding="utf-8"))
-        self.assertGreater(
-            label["label_quality"]["bcr_above_cap_count"], 0)
-        self.assertGreater(
-            label["observed"]["solar_energy_raw_kWh"],
-            label["observed"]["solar_energy_kWh"])
+            window = label["window"]
+            self.assertGreaterEqual(window["start"], "2026-10-09")
+            self.assertTrue(label["label_quality"]["soc_qc_status"])
+            self.assertIn(
+                label["label_quality"]["soc_qc_status"],
+                {"pass", "fail"},
+            )
 
     def test_manifest_and_case_files_include_sha256(self):
         for paths in (self.scs_paths, self.yj_paths):

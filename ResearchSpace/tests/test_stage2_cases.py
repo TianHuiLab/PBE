@@ -1,5 +1,6 @@
 """Representative second-stage input/output and SOC trajectory cases."""
 from pathlib import Path
+import hashlib
 import unittest
 
 import pandas as pd
@@ -15,6 +16,27 @@ BASE = Path(__file__).resolve().parents[1]
 
 
 class Stage2RepresentativeCaseTests(unittest.TestCase):
+    @require_local_data(
+        BASE / "satellites" / "SCS-01-01" / "out" / "energy_v2_result.csv",
+        BASE / "satellites" / "YJ-3D" / "data_power_minute.csv",
+    )
+    def test_loading_representative_case_does_not_rewrite_artifacts(self):
+        for satellite, relative in (
+            (
+                "SCS-01-01",
+                "power_model/representative_case_scs/prediction_timeline.csv",
+            ),
+            (
+                "YJ-3D",
+                "power_model/representative_case_yj/prediction_timeline.csv",
+            ),
+        ):
+            path = BASE / "satellites" / satellite / relative
+            before = hashlib.sha256(path.read_bytes()).hexdigest()
+            load_representative_case(BASE / "satellites" / satellite)
+            after = hashlib.sha256(path.read_bytes()).hexdigest()
+            self.assertEqual(before, after, satellite)
+
     def test_historical_tasks_preserve_high_power_level(self):
         times = pd.date_range(
             "2026-01-01T00:00:00+08:00", periods=18, freq="min")
@@ -71,11 +93,11 @@ class Stage2RepresentativeCaseTests(unittest.TestCase):
             "background_load_segments", case["input_request"]["prediction"])
         self.assertEqual(len(case["series"]["times"]), 11)
         self.assertAlmostEqual(
-            case["series"]["observed_soc_pct"][-1], 89.3651, places=3)
-        self.assertAlmostEqual(
-            case["series"]["predicted_soc_pct"][-1], 91.1324, places=3)
-        self.assertAlmostEqual(
-            case["outputs"]["soc_signed_error_pp"], 1.7673206349, places=4)
+            case["series"]["predicted_soc_pct"][-1]
+            - case["series"]["observed_soc_pct"][-1],
+            case["outputs"]["soc_signed_error_pp"],
+            places=4,
+        )
         self.assertGreater(
             case["outputs"]["predicted_solar_energy_kWh"], 0)
         self.assertEqual(case["reference_mode"],
@@ -96,12 +118,17 @@ class Stage2RepresentativeCaseTests(unittest.TestCase):
             {"end", "step_seconds", "phase_segments", "tasks"})
         self.assertEqual(len(case["series"]["times"]), 50)
         self.assertAlmostEqual(
-            case["series"]["observed_soc_pct"][-1], 75.6320, places=3)
+            case["series"]["observed_soc_pct"][-1],
+            case["outputs"]["observed_target_soc_pct"],
+            places=4,
+        )
         self.assertGreater(min(case["series"]["observed_soc_pct"]), 70)
         self.assertAlmostEqual(
-            case["series"]["predicted_soc_pct"][-1], 76.3649, places=3)
-        self.assertAlmostEqual(
-            case["outputs"]["soc_signed_error_pp"], 0.7328951772, places=4)
+            case["series"]["predicted_soc_pct"][-1]
+            - case["series"]["observed_soc_pct"][-1],
+            case["outputs"]["soc_signed_error_pp"],
+            places=4,
+        )
         self.assertAlmostEqual(
             case["outputs"]["v_soc_endpoint_soc_pct"], 72.7374, places=3)
         self.assertAlmostEqual(

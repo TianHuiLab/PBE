@@ -221,7 +221,7 @@ def _window_times(rows, start, end, time_key="t"):
     return selected
 
 
-def _case_scs(profile_root):
+def _case_scs(profile_root, *, write_artifacts=False):
     model_dir = profile_root / "power_model"
     start_local = "2026-03-01 10:56:00"
     end_local = "2026-03-01 11:06:00"
@@ -301,24 +301,25 @@ def _case_scs(profile_root):
     case_timeline = case_dir / "prediction_timeline.csv"
     case_observed = case_dir / "observed_soc.csv"
     case_tasks = case_dir / "task_plan.json"
-    _atomic_json(case_input, request)
-    _atomic_json(case_output, summary)
-    _atomic_json(case_tasks, _jsonable({
-        "extraction": (
-            "3-point median smoothing and removal of runs shorter than "
-            "3 minutes from historical component power"),
-        "unit_plan": task_plan,
-    }))
-    case_dir.mkdir(parents=True, exist_ok=True)
-    temp = case_timeline.with_name(case_timeline.name + ".tmp")
-    timeline_frame.to_csv(temp, index=False, encoding="utf-8-sig")
-    temp.replace(case_timeline)
-    temp = case_observed.with_name(case_observed.name + ".tmp")
-    pd.DataFrame({
-        "t": times,
-        "soc_pct": [value * 100 for value in observed],
-    }).to_csv(temp, index=False, encoding="utf-8-sig")
-    temp.replace(case_observed)
+    if write_artifacts:
+        _atomic_json(case_input, request)
+        _atomic_json(case_output, summary)
+        _atomic_json(case_tasks, _jsonable({
+            "extraction": (
+                "3-point median smoothing and removal of runs shorter than "
+                "3 minutes from historical component power"),
+            "unit_plan": task_plan,
+        }))
+        case_dir.mkdir(parents=True, exist_ok=True)
+        temp = case_timeline.with_name(case_timeline.name + ".tmp")
+        timeline_frame.to_csv(temp, index=False, encoding="utf-8-sig")
+        temp.replace(case_timeline)
+        temp = case_observed.with_name(case_observed.name + ".tmp")
+        pd.DataFrame({
+            "t": times,
+            "soc_pct": [value * 100 for value in observed],
+        }).to_csv(temp, index=False, encoding="utf-8-sig")
+        temp.replace(case_observed)
 
     return {
         "schema_version": "1.0",
@@ -383,7 +384,7 @@ def _case_scs(profile_root):
     }
 
 
-def _case_yj(profile_root):
+def _case_yj(profile_root, *, write_artifacts=False):
     model_dir = profile_root / "power_model"
     input_path = model_dir / "validation_sun_20260728_1622.json"
     output_path = model_dir / "validation_sun_20260728_1622_holdout_output.json"
@@ -500,22 +501,23 @@ def _case_yj(profile_root):
     case_timeline = case_dir / "prediction_timeline.csv"
     case_observed = case_dir / "observed_soc_current_integrated.csv"
     case_tasks = case_dir / "task_plan.json"
-    _atomic_json(case_input, request)
-    _atomic_json(case_output, summary)
-    _atomic_json(case_tasks, task_plan)
-    case_dir.mkdir(parents=True, exist_ok=True)
-    temp = case_timeline.with_name(case_timeline.name + ".tmp")
-    timeline_frame.to_csv(temp, index=False, encoding="utf-8-sig")
-    temp.replace(case_timeline)
-    temp = case_observed.with_name(case_observed.name + ".tmp")
-    observed_frame = soc_quality["series"].copy()
-    observed_frame["soc_pct"] = observed_frame["soc_valid_intervals_pct"]
-    observed_frame["battery_voltage_V"] = (
-        observed_rows["battery_voltage_mean"].tolist())
-    observed_frame["battery_current_A"] = (
-        observed_rows["battery_current_mean"].tolist())
-    observed_frame.to_csv(temp, index=False, encoding="utf-8-sig")
-    temp.replace(case_observed)
+    if write_artifacts:
+        _atomic_json(case_input, request)
+        _atomic_json(case_output, summary)
+        _atomic_json(case_tasks, task_plan)
+        case_dir.mkdir(parents=True, exist_ok=True)
+        temp = case_timeline.with_name(case_timeline.name + ".tmp")
+        timeline_frame.to_csv(temp, index=False, encoding="utf-8-sig")
+        temp.replace(case_timeline)
+        temp = case_observed.with_name(case_observed.name + ".tmp")
+        observed_frame = soc_quality["series"].copy()
+        observed_frame["soc_pct"] = observed_frame["soc_valid_intervals_pct"]
+        observed_frame["battery_voltage_V"] = (
+            observed_rows["battery_voltage_mean"].tolist())
+        observed_frame["battery_current_A"] = (
+            observed_rows["battery_current_mean"].tolist())
+        observed_frame.to_csv(temp, index=False, encoding="utf-8-sig")
+        temp.replace(case_observed)
 
     return {
         "schema_version": "1.0",
@@ -616,3 +618,16 @@ def _load_representative_case_cached(profile_root):
 
 def load_representative_case(profile_root):
     return _load_representative_case_cached(str(Path(profile_root).resolve()))
+
+
+def regenerate_representative_case(profile_root):
+    """Explicitly refresh representative artifacts before an audit build."""
+    root = Path(profile_root).resolve()
+    if root.name == "SCS-01-01":
+        case = _case_scs(root, write_artifacts=True)
+    elif root.name == "YJ-3D":
+        case = _case_yj(root, write_artifacts=True)
+    else:
+        raise ValueError(f"没有代表案例配置: {root}")
+    _load_representative_case_cached.cache_clear()
+    return case

@@ -5,12 +5,12 @@
   "solar_target_formula": "P_load + P_charge_est",
   "coverage": {
     "seasons_available": [
+      "SON"
+    ],
+    "seasons_missing": [
       "DJF",
       "MAM",
       "JJA"
-    ],
-    "seasons_missing": [
-      "SON"
     ],
     "duration_bands": [
       "short",
@@ -22,30 +22,87 @@
       "medium": "100..200",
       "high": ">200"
     },
-    "selected_windows": 19,
+    "selected_windows": 3,
     "validation_dates": [
-      "2025-12-27",
-      "2025-12-28",
-      "2025-12-29",
-      "2025-12-30",
-      "2025-12-31",
-      "2026-02-22",
-      "2026-03-01",
-      "2026-03-05",
-      "2026-05-01",
-      "2026-05-02",
-      "2026-05-23",
-      "2026-06-01",
-      "2026-06-02",
-      "2026-06-29",
-      "2026-07-11",
-      "2026-07-13"
+      "2026-09-05",
+      "2026-09-07",
+      "2026-10-30"
     ],
     "missing_cells": [
       {
+        "season": "DJF",
+        "duration_band": "short",
+        "load_band": "low"
+      },
+      {
+        "season": "DJF",
+        "duration_band": "short",
+        "load_band": "medium"
+      },
+      {
+        "season": "DJF",
+        "duration_band": "short",
+        "load_band": "high"
+      },
+      {
+        "season": "DJF",
+        "duration_band": "medium",
+        "load_band": "low"
+      },
+      {
+        "season": "DJF",
+        "duration_band": "medium",
+        "load_band": "medium"
+      },
+      {
+        "season": "DJF",
+        "duration_band": "medium",
+        "load_band": "high"
+      },
+      {
+        "season": "DJF",
+        "duration_band": "long",
+        "load_band": "low"
+      },
+      {
+        "season": "DJF",
+        "duration_band": "long",
+        "load_band": "medium"
+      },
+      {
+        "season": "DJF",
+        "duration_band": "long",
+        "load_band": "high"
+      },
+      {
+        "season": "MAM",
+        "duration_band": "short",
+        "load_band": "low"
+      },
+      {
+        "season": "MAM",
+        "duration_band": "short",
+        "load_band": "medium"
+      },
+      {
+        "season": "MAM",
+        "duration_band": "short",
+        "load_band": "high"
+      },
+      {
         "season": "MAM",
         "duration_band": "medium",
         "load_band": "low"
+      },
+      {
+        "season": "MAM",
+        "duration_band": "medium",
+        "load_band": "medium"
+      },
+      {
+        "season": "MAM",
+        "duration_band": "medium",
+        "load_band": "high"
       },
       {
         "season": "MAM",
@@ -64,8 +121,33 @@
       },
       {
         "season": "JJA",
+        "duration_band": "short",
+        "load_band": "low"
+      },
+      {
+        "season": "JJA",
+        "duration_band": "short",
+        "load_band": "medium"
+      },
+      {
+        "season": "JJA",
+        "duration_band": "short",
+        "load_band": "high"
+      },
+      {
+        "season": "JJA",
         "duration_band": "medium",
         "load_band": "low"
+      },
+      {
+        "season": "JJA",
+        "duration_band": "medium",
+        "load_band": "medium"
+      },
+      {
+        "season": "JJA",
+        "duration_band": "medium",
+        "load_band": "high"
       },
       {
         "season": "JJA",
@@ -89,16 +171,6 @@
       },
       {
         "season": "SON",
-        "duration_band": "short",
-        "load_band": "medium"
-      },
-      {
-        "season": "SON",
-        "duration_band": "short",
-        "load_band": "high"
-      },
-      {
-        "season": "SON",
         "duration_band": "medium",
         "load_band": "low"
       },
@@ -106,11 +178,6 @@
         "season": "SON",
         "duration_band": "medium",
         "load_band": "medium"
-      },
-      {
-        "season": "SON",
-        "duration_band": "medium",
-        "load_band": "high"
       },
       {
         "season": "SON",
@@ -130,135 +197,83 @@
     ]
   },
   "overall": {
-    "n": 19,
-    "soc_signed_error_median_pp": 1.3573185185185133,
-    "soc_abs_error_median_pp": 1.7270206349206174,
-    "soc_abs_error_mae_pp": 1.4601431913116072,
-    "soc_abs_error_p95_pp": 2.7041374074074063,
-    "solar_rmse_median_W": 74.6255281158214,
-    "solar_energy_relative_error_median_pct": -5.839821627556935,
-    "load_energy_relative_error_median_pct": 2.239932835801281
+    "n": 3,
+    "soc_signed_error_median_pp": 1.7522206349206204,
+    "soc_abs_error_median_pp": 1.7522206349206204,
+    "soc_abs_error_mae_pp": 1.3276742504409096,
+    "soc_abs_error_p95_pp": 1.9162006349206195,
+    "solar_rmse_median_W": 35.44553826492324,
+    "solar_energy_relative_error_median_pct": -4.009662223760806,
+    "load_energy_relative_error_median_pct": 0.28795593747954873
   },
   "task_usage": {
-    "windows_with_tasks": 19,
-    "total_task_units": 94,
-    "total_tasks": 254,
+    "windows_with_tasks": 3,
+    "total_task_units": 15,
+    "total_tasks": 35,
     "median_tasks_per_window": 11.0,
     "selected_unit_frequency": {
-      "laser_processor_1": 17,
-      "electric_propulsion_a": 13,
-      "reaction_wheel_1": 11,
-      "reaction_wheel_3": 10,
-      "reaction_wheel_4": 8,
-      "compute_nx1_f": 4,
-      "reaction_wheel_2": 4,
-      "compute_g1": 3,
-      "compute_g2": 3,
-      "cxpd_payload": 3,
-      "electric_propulsion_b": 3,
-      "microwave_1a": 3,
-      "microwave_1b": 3,
-      "transponder_a": 3,
-      "laser_processor_2": 2,
-      "microwave_2a": 2,
-      "compute_nx1_g": 1,
-      "science_payload": 1
+      "electric_propulsion_a": 3,
+      "laser_processor_1": 3,
+      "reaction_wheel_1": 3,
+      "reaction_wheel_4": 3,
+      "reaction_wheel_3": 2,
+      "cxpd_payload": 1
     }
   },
   "by_season": {
-    "DJF": {
-      "n": 9,
-      "soc_signed_error_median_pp": 0.47541851851851114,
-      "soc_abs_error_median_pp": 1.9856814814814827,
-      "soc_abs_error_mae_pp": 1.5395780717225125,
-      "soc_abs_error_p95_pp": 2.5926718518518443,
-      "solar_rmse_median_W": 142.81606486911684,
-      "solar_energy_relative_error_median_pct": -9.990803961497614,
-      "load_energy_relative_error_median_pct": 1.716247305387784
-    },
-    "JJA": {
-      "n": 5,
-      "soc_signed_error_median_pp": 1.3573185185185133,
-      "soc_abs_error_median_pp": 1.3573185185185133,
-      "soc_abs_error_mae_pp": 1.421524126984126,
-      "soc_abs_error_p95_pp": 2.5904789417989393,
-      "solar_rmse_median_W": 88.13160726325737,
-      "solar_energy_relative_error_median_pct": 0.33447883826536084,
-      "load_energy_relative_error_median_pct": 4.296674181005999
-    },
-    "MAM": {
-      "n": 5,
-      "soc_signed_error_median_pp": 1.7270206349206174,
-      "soc_abs_error_median_pp": 1.7270206349206174,
-      "soc_abs_error_mae_pp": 1.3557794708994588,
-      "soc_abs_error_p95_pp": 2.1939406349206148,
-      "solar_rmse_median_W": 46.558148167157285,
-      "solar_energy_relative_error_median_pct": -5.839821627556935,
-      "load_energy_relative_error_median_pct": 1.5963378249018798
+    "SON": {
+      "n": 3,
+      "soc_signed_error_median_pp": 1.7522206349206204,
+      "soc_abs_error_median_pp": 1.7522206349206204,
+      "soc_abs_error_mae_pp": 1.3276742504409096,
+      "soc_abs_error_p95_pp": 1.9162006349206195,
+      "solar_rmse_median_W": 35.44553826492324,
+      "solar_energy_relative_error_median_pct": -4.009662223760806,
+      "load_energy_relative_error_median_pct": 0.28795593747954873
     }
   },
   "by_duration": {
-    "long": {
-      "n": 3,
-      "soc_signed_error_median_pp": 0.26345079365078794,
-      "soc_abs_error_median_pp": 1.9856814814814827,
-      "soc_abs_error_mae_pp": 1.4744798941798882,
-      "soc_abs_error_p95_pp": 2.155444814814803,
-      "solar_rmse_median_W": 142.81606486911684,
-      "solar_energy_relative_error_median_pct": -25.76903445439156,
-      "load_energy_relative_error_median_pct": 2.239932835801281
-    },
     "medium": {
-      "n": 7,
-      "soc_signed_error_median_pp": 1.818020634920614,
-      "soc_abs_error_median_pp": 2.190179365079381,
-      "soc_abs_error_mae_pp": 1.879840816326522,
-      "soc_abs_error_p95_pp": 2.671371375661361,
-      "solar_rmse_median_W": 88.13160726325737,
-      "solar_energy_relative_error_median_pct": -0.695753360954921,
-      "load_energy_relative_error_median_pct": 1.5963378249018798
+      "n": 1,
+      "soc_signed_error_median_pp": 1.9344206349206194,
+      "soc_abs_error_median_pp": 1.9344206349206194,
+      "soc_abs_error_mae_pp": 1.9344206349206194,
+      "soc_abs_error_p95_pp": 1.9344206349206194,
+      "solar_rmse_median_W": 62.068455932936374,
+      "solar_energy_relative_error_median_pct": -10.64800672207079,
+      "load_energy_relative_error_median_pct": -0.4283024557848856
     },
     "short": {
-      "n": 9,
-      "soc_signed_error_median_pp": 0.6794539682539624,
-      "soc_abs_error_median_pp": 0.6794539682539624,
-      "soc_abs_error_mae_pp": 1.1289328042328026,
-      "soc_abs_error_p95_pp": 2.5049585185185186,
-      "solar_rmse_median_W": 46.558148167157285,
-      "solar_energy_relative_error_median_pct": -2.9326245644055957,
-      "load_energy_relative_error_median_pct": 3.2408520825640315
+      "n": 2,
+      "soc_signed_error_median_pp": 0.7279195767195656,
+      "soc_abs_error_median_pp": 1.0243010582010548,
+      "soc_abs_error_mae_pp": 1.0243010582010548,
+      "soc_abs_error_p95_pp": 1.6794286772486637,
+      "solar_rmse_median_W": 34.92048453251756,
+      "solar_energy_relative_error_median_pct": -1.3624472968056285,
+      "load_energy_relative_error_median_pct": 1.9573721974588165
     }
   },
   "by_load": {
     "high": {
-      "n": 7,
-      "soc_signed_error_median_pp": 1.667020634920624,
-      "soc_abs_error_median_pp": 1.7270206349206174,
-      "soc_abs_error_mae_pp": 1.477384882842019,
-      "soc_abs_error_p95_pp": 2.193078253968249,
-      "solar_rmse_median_W": 57.17586159966995,
-      "solar_energy_relative_error_median_pct": -12.030893187095685,
-      "load_energy_relative_error_median_pct": -1.0988916793767445
-    },
-    "low": {
-      "n": 5,
-      "soc_signed_error_median_pp": 2.228118518518518,
-      "soc_abs_error_median_pp": 2.228118518518518,
-      "soc_abs_error_mae_pp": 2.0836959788359755,
-      "soc_abs_error_p95_pp": 2.80646962962962,
-      "solar_rmse_median_W": 172.12411450516447,
-      "solar_energy_relative_error_median_pct": 43.98160798454847,
-      "load_energy_relative_error_median_pct": 5.5583812971776565
+      "n": 2,
+      "soc_signed_error_median_pp": 1.84332063492062,
+      "soc_abs_error_median_pp": 1.84332063492062,
+      "soc_abs_error_mae_pp": 1.84332063492062,
+      "soc_abs_error_p95_pp": 1.9253106349206195,
+      "solar_rmse_median_W": 48.23194336652413,
+      "solar_energy_relative_error_median_pct": -7.328834472915798,
+      "load_energy_relative_error_median_pct": -0.07017325915266845
     },
     "medium": {
-      "n": 7,
-      "soc_signed_error_median_pp": 0.47541851851851114,
-      "soc_abs_error_median_pp": 0.47541851851851114,
-      "soc_abs_error_mae_pp": 0.9975066515495037,
-      "soc_abs_error_p95_pp": 2.2538366666666487,
-      "solar_rmse_median_W": 40.00541647630608,
-      "solar_energy_relative_error_median_pct": 0.33447883826536084,
-      "load_energy_relative_error_median_pct": 3.2408520825640315
+      "n": 1,
+      "soc_signed_error_median_pp": -0.29638148148148913,
+      "soc_abs_error_median_pp": 0.29638148148148913,
+      "soc_abs_error_mae_pp": 0.29638148148148913,
+      "soc_abs_error_p95_pp": 0.29638148148148913,
+      "solar_rmse_median_W": 35.44553826492324,
+      "solar_energy_relative_error_median_pct": 1.284767630149549,
+      "load_energy_relative_error_median_pct": 3.626788457438084
     }
   },
   "evidence_boundaries": [
@@ -272,25 +287,72 @@
   ],
   "holdout_training": {
     "excluded_dates": [
-      "2025-12-27",
-      "2025-12-28",
-      "2025-12-29",
-      "2025-12-30",
-      "2025-12-31",
-      "2026-02-22",
-      "2026-03-01",
-      "2026-03-05",
-      "2026-05-01",
-      "2026-05-02",
-      "2026-05-23",
-      "2026-06-01",
-      "2026-06-02",
-      "2026-06-29",
-      "2026-07-11",
-      "2026-07-13"
+      "2026-09-04",
+      "2026-09-05",
+      "2026-09-06",
+      "2026-09-07",
+      "2026-09-08",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-12",
+      "2026-09-13",
+      "2026-09-14",
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-17",
+      "2026-09-18",
+      "2026-09-19",
+      "2026-09-20",
+      "2026-09-21",
+      "2026-09-22",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-25",
+      "2026-09-26",
+      "2026-09-27",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-03",
+      "2026-10-04",
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-10",
+      "2026-10-11",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-18",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-24",
+      "2026-10-25",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05"
     ],
-    "n_train_rows": 17175,
+    "n_train_rows": 20344,
     "selected_degree": 3,
-    "cv_rmse_W": 128.152885
+    "cv_rmse_W": 128.919964
   }
 }

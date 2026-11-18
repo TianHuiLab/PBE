@@ -1,19 +1,15 @@
 {
   "schema_version": "1.0",
   "satellite_id": "YJ-3D",
-  "generated_at": "2026-11-05T15:56:56+08:00",
-  "n_cases": 10,
+  "generated_at": "2026-11-18T13:43:35+08:00",
+  "n_cases": 6,
   "case_ids": [
     "W01",
     "W02",
     "W03",
     "W04",
     "W05",
-    "W06",
-    "W07",
-    "W08",
-    "W09",
-    "W10"
+    "W06"
   ],
   "readme": "README.md",
   "model_support": "model_support.json",
@@ -26,27 +22,27 @@
     },
     {
       "path": "power_model\\physical_unit_power_minute.csv",
-      "sha256": "cd6f724657ab17d4c5d6b39c628b2de4593faaa44df5ecd2733c1b260a1f1433"
+      "sha256": "b6c0636ba0276b14506c2df9819d8b1d585e68fe2fd5c34b3a18283ba79ebbc8"
     },
     {
       "path": "power_model\\physical_unit_holdout_models.json",
-      "sha256": "b8db28caf82ab7d22b89f778ca66487c3ba7216902583f0c0f1344b441a7457d"
+      "sha256": "26e72927e44a9fb68994c59d288073ea3d741568a045ca3a202faac78e353d00"
     },
     {
       "path": "power_model\\unit_task_holdout_models.json",
-      "sha256": "9efd23b1c45290043cd15b3312928c5be56f01961f1eedeb2dc3d85f6915ea1d"
+      "sha256": "929d66194dc2606d733e25cdb8e85c3d931676ea622c8ac618445d867bef949d"
     },
     {
       "path": "power_model\\physical_unit_components.json",
       "sha256": "3fca990269fcbd4e8820a156fd92dc96fed06ca463250abe80afe1ef7f8695ae"
     },
     {
-      "path": "power_model\\solar_power_model_holdout_20260728.json",
-      "sha256": "1ad8202a46023effd6ce44046982b69e52bc3019b19f46d8829067c00d755ad4"
+      "path": "power_model\\solar_power_model.json",
+      "sha256": "3a0f2cdd93f87a3cb554a032cfe429abc0d316b6344c400bba61fcf1daeab907"
     },
     {
       "path": "power_model\\load_aware_comparison_windows.csv",
-      "sha256": "7f8b0ed5d218c67f2e0471b0add82378cafcf6cc4db478ee562c636b9bdc29f0"
+      "sha256": "78794b1d1ea67b8e013db256ab8b1be7ec882c163a541e20d8475c01cf40a08e"
     },
     {
       "path": "power_model\\v_soc_curve.json",
@@ -62,7 +58,7 @@
     },
     {
       "path": "config\\stage2_profile.json",
-      "sha256": "5975813ec203b29d80b5caf9ad2f1fca664ef6554909844ef52a6352aa42f377"
+      "sha256": "422f7f1f7c56b11dba2608e110eeaea842089df58004d13f7792bc4fc49e88dc"
     },
     {
       "path": "config\\telemetry_params.json",
@@ -74,7 +70,7 @@
     },
     {
       "path": "power_model\\validation_split.json",
-      "sha256": "0b5bb1a746c845a1621af700531e09c835563fdd14c328cbd11f23165564c0e3"
+      "sha256": "4531373d362d6b54b84010fcb96a59793f46e4c2d81d7e3de7cf5d8481a45d1d"
     },
     {
       "path": "power_model\\ab_topology.json",
@@ -84,7 +80,7 @@
   "code": [
     {
       "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\stage2_testset.py",
-      "sha256": "9bb4486a3ee9ab03705090dbbfac7ef246c24b52104c3cc629e8ae0868726b88"
+      "sha256": "016023d50addad9b096c2934bf431914d3f45c76f6dbb1989ffcdfb2de44688e"
     },
     {
       "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\stage2_cases.py",
@@ -112,11 +108,11 @@
     },
     {
       "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\yj3d_power_forecast.py",
-      "sha256": "54fc444d4106bfe53c8b147dfecc8cc6683ee84f13a8cc327e461eeb51dd554b"
+      "sha256": "8351055c316170e40abe13f6284ebc9446795cf0567c52e0ca94f5c403779942"
     },
     {
       "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\stage2_framework.py",
-      "sha256": "f970d2d1add8167794eb2f76b1319ad2a74cefbdfc3824a6e4d6ae3c9d68529c"
+      "sha256": "12b6bf0e4e1b78ebfcc8833c79851b6cf489df620cae0ef7602fc0c2004554d2"
     },
     {
       "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\stage2_quality.py",
@@ -127,10 +123,10 @@
     {
       "case_id": "W01",
       "path": "cases/W01",
-      "task_count": 7,
-      "season": "JJA",
-      "duration_band": "short",
-      "load_band": "low",
+      "task_count": 16,
+      "season": "SON",
+      "duration_band": "long",
+      "load_band": "medium",
       "label_quality": {
         "soc_reference": "current_integrated_with_v_soc_endpoint_crosscheck",
         "usable_for_absolute_soc": false,
@@ -149,31 +145,31 @@
           }
         },
         "bcr_above_cap_count": 0,
-        "bcr_cap_W": 227.915766,
+        "bcr_cap_W": 370.535109,
         "has_v_soc_endpoint": false,
-        "observed_endpoint_saturated": true,
+        "observed_endpoint_saturated": false,
         "solar_energy_reference": "bcr_output",
         "solar_energy_primary_policy": "training_99p9_winsor_cap",
         "load_energy_reference": "bus_measure",
         "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
       },
       "sha256": {
-        "input.json": "d108ebf4d073af7fb62615439e289f7c325ebdeb8b38b5e903693c71f5be0dd8",
-        "label.json": "e6f1addde02c6d84de1b9b6df701f1bbf709688a5c4d0f9f0f855c4affc047e1",
-        "prediction.json": "c6cd494dad3336d06a87c76d2e0dd61b92c9f5eeb4f4abc57bde445f9c572443",
-        "predicted_soc.csv": "a3077e847c886e02846be924292e43d1c95ab2c31a94120771fadc0418e8fe3d",
-        "observed_soc.csv": "05016d92e79c821ccc8cb5bbbd596a5535398e964e2a73ade9571d776055329f",
-        "task_plan.json": "a6c1fab5991645e4595a7909f0e1eabf0389e67a85dff0a3a4403ccdadef353c",
-        "metadata.json": "9f63cb8915c2d85ca5418947955244eea48a90e07447731678850da9c398ed55"
+        "input.json": "89b42984faa2c0298abb4d634a14911278d744ac1b298ce5b93c04ff2991f824",
+        "label.json": "39ad172b8a8a7e8adc210eef74486c21254edd7fbd7047ca48bddb979ff24799",
+        "prediction.json": "a660c6ef9a01e0c8cb9a73990781a8b91d96e66f38be8368c5110e444d5bba74",
+        "predicted_soc.csv": "04a9447ba10874cae4c86ec8bb96dd247f3d106a281c78f7d7d9c14a6868042d",
+        "observed_soc.csv": "97eacf6998628607ef9a5451e1d6a49424015e0c61c901d9d9f6173c3f737224",
+        "task_plan.json": "1c8000bbceda3ce8ff40dd66a61b956715e3939bc8f38d8c9c70e8c40ca32189",
+        "metadata.json": "cec7d9f8fe75aecb476c68ab315908252265ce1d80743b6e27beebe5a3342941"
       }
     },
     {
       "case_id": "W02",
       "path": "cases/W02",
-      "task_count": 15,
-      "season": "JJA",
-      "duration_band": "medium",
-      "load_band": "low",
+      "task_count": 17,
+      "season": "SON",
+      "duration_band": "long",
+      "load_band": "medium",
       "label_quality": {
         "soc_reference": "current_integrated_with_v_soc_endpoint_crosscheck",
         "usable_for_absolute_soc": false,
@@ -186,14 +182,14 @@
           "soc": {},
           "load": {},
           "solar": {
-            "above_cap": 7,
+            "above_cap": 0,
             "missing": 0,
             "gap": 0
           }
         },
-        "bcr_above_cap_count": 7,
-        "bcr_cap_W": 227.915766,
-        "has_v_soc_endpoint": true,
+        "bcr_above_cap_count": 0,
+        "bcr_cap_W": 370.535109,
+        "has_v_soc_endpoint": false,
         "observed_endpoint_saturated": false,
         "solar_energy_reference": "bcr_output",
         "solar_energy_primary_policy": "training_99p9_winsor_cap",
@@ -201,20 +197,20 @@
         "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
       },
       "sha256": {
-        "input.json": "c98af4f65422a68ead7fb54506c0469159a6413ca8c0bb6d4317420981f52965",
-        "label.json": "a466fe08ea5a5470ed3db172c5c72bb6da5cc6f55188ce6be4d87c336d1e0a3d",
-        "prediction.json": "576e9c8317ee589a3044ddebdb4e47629328f0cf1c965eec364445e3afecf8be",
-        "predicted_soc.csv": "3740ff771657580c7408e2fc2db2fd5a58e46445c29f58d0b53bc79655dba9d6",
-        "observed_soc.csv": "096665c334d516628d5afb3f17957063c31573656c5222b9806b3a241304a92e",
-        "task_plan.json": "a2e94dfe13a741cfbeecff594b866d045c297e0dbf95b0970d726aa1588a6aa0",
-        "metadata.json": "700952689a4161f70a7a5337d9af50894eb812d293d62ae441d2b9ccd70e7e4c"
+        "input.json": "3516c2f9fd8fb6e99348d0c3f495a76ff9755318139d109956dc392396271541",
+        "label.json": "a792f522afca6254a106d0d63988fbfda6127ca62de829cbd8754aaf7ae5655b",
+        "prediction.json": "7c9f676c42c5692b79372d7822ac07dabaedae8a27f342bf43e283545b328a40",
+        "predicted_soc.csv": "04120e9006b3c2d2605e350984cc33047d90e8328997d57569c9179c7c147b5f",
+        "observed_soc.csv": "e3d97ebd80eba1133761a47ff03b183d448ec3db4d9d8a2ed2fb18759f1d7f0d",
+        "task_plan.json": "4167583715fe777df55cbb3b8ba69c621b785c497664695cc66da67010284677",
+        "metadata.json": "99d251cab426954ecbcdb301a22467cd652ffc6f52d2d5e115b718347e1e17d5"
       }
     },
     {
       "case_id": "W03",
       "path": "cases/W03",
-      "task_count": 28,
-      "season": "JJA",
+      "task_count": 13,
+      "season": "SON",
       "duration_band": "long",
       "load_band": "medium",
       "label_quality": {
@@ -235,31 +231,31 @@
           }
         },
         "bcr_above_cap_count": 0,
-        "bcr_cap_W": 227.915766,
+        "bcr_cap_W": 370.535109,
         "has_v_soc_endpoint": false,
-        "observed_endpoint_saturated": true,
+        "observed_endpoint_saturated": false,
         "solar_energy_reference": "bcr_output",
         "solar_energy_primary_policy": "training_99p9_winsor_cap",
         "load_energy_reference": "bus_measure",
         "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
       },
       "sha256": {
-        "input.json": "794bbe063bed0a3589a2a171ce1dac2636235e187e2ad0cdd04326f5488241fc",
-        "label.json": "4af8111f747ba97fc5913ee03b961f83dd04cc5412204168560dcf4fcbd81779",
-        "prediction.json": "341532611e7d658bf04b6a2b9c31db15587bd0d092f3162ee8679a914e53712b",
-        "predicted_soc.csv": "443332ed38f1fd5f18cb62f743d9e627919577152101e4f3fbe47c967addc172",
-        "observed_soc.csv": "67cc286fe987659a520356d309b21c171ac07825a25547b7101da7dfaac2b344",
-        "task_plan.json": "295982fdd82bab1bba0ca92114ff007df2792693bbc2e2f8a77e4171e0a54ef1",
-        "metadata.json": "8f3dfd403c957433f11f4c16a9d666afae44d34e96b486234d9f297f6b5a52dd"
+        "input.json": "ec2874a82767f2d2032ad8510b146fee9366b9622ad0a78159b037ad1219254d",
+        "label.json": "37ab994afbf0f432e1e2cca230f68f98a19a6ed0689d28261db1fe1b4a5934f1",
+        "prediction.json": "13fcb55121991ea022c3771c981c1bc481a776521a0b4ff882a60a8a656f535f",
+        "predicted_soc.csv": "a2bc182341cd1368607c89cb559fff630cdb56d19c330bfafa649b6cb2598579",
+        "observed_soc.csv": "bec6980825d6f06ebc5783d3a1d06a7bc609fdaaf9625219f108f85f10768b8b",
+        "task_plan.json": "d88da7f65dad47b9104debcf3d76fa402b46ac1b26fc9ef207abc9f237fb3ab5",
+        "metadata.json": "6ca35a6b399f6b7b6f810531f9b6e0bbb29aec772326ca73b46929ba5dfc5904"
       }
     },
     {
       "case_id": "W04",
       "path": "cases/W04",
-      "task_count": 26,
-      "season": "JJA",
+      "task_count": 19,
+      "season": "SON",
       "duration_band": "long",
-      "load_band": "high",
+      "load_band": "medium",
       "label_quality": {
         "soc_reference": "current_integrated_with_v_soc_endpoint_crosscheck",
         "usable_for_absolute_soc": false,
@@ -278,255 +274,28 @@
           }
         },
         "bcr_above_cap_count": 0,
-        "bcr_cap_W": 227.915766,
+        "bcr_cap_W": 370.535109,
         "has_v_soc_endpoint": false,
-        "observed_endpoint_saturated": true,
+        "observed_endpoint_saturated": false,
         "solar_energy_reference": "bcr_output",
         "solar_energy_primary_policy": "training_99p9_winsor_cap",
         "load_energy_reference": "bus_measure",
         "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
       },
       "sha256": {
-        "input.json": "2a25976fedbf109d62c2c1e41905206626c9da4106b7c9317c34ab58658ef2ba",
-        "label.json": "a6af8a1f05d1f5771d43afb5e44ad1b394a0748efeaca3d081a561f681274d74",
-        "prediction.json": "8df76fcbd33c2f3d6c9b9dbade1cb42c5824f835228cfa62bb8e3da1de2490ce",
-        "predicted_soc.csv": "ae320751ad4858a337e44d534442ffc41d96c2a2f8529a5f2e75fec766611943",
-        "observed_soc.csv": "9b98515012a276c0654b9071e8d62c467b20db2139a52ac92148914c78d9383b",
-        "task_plan.json": "111c7154b3780323749fd78bfb074772b46c4d2fe10294e979427c04896642e2",
-        "metadata.json": "117eaef69329b6fb2474c5a7e7b5c6c468819dec664079a5e41518d667a1e85c"
+        "input.json": "322ef4d300d80f6311098da0f33e77ca7ea5456fa7adc71928b06d18cd811d7a",
+        "label.json": "905f68bb3f1c1d481e378271c4b3346da737830a0061f6d8ec7a8f68dd205d6e",
+        "prediction.json": "4cc7f83f8a72e254660bf81ba601641ccd652f87020a7da2be57234d30ae2263",
+        "predicted_soc.csv": "e16e856c9b7434cf75ff8a8c80adb0a89e63da0d07fb9fba20701a381c07f43f",
+        "observed_soc.csv": "1445474db1797c04856a5a9ecd89987a59ad6a00ea0adb26d4ec60e0fdb9305f",
+        "task_plan.json": "2a3f22c51e2b3593cfd0d8776f93cfabbdb644bf2317e99afe59577e54f90866",
+        "metadata.json": "483f7f7369b2673d5039843db3b30c87ce3adb9598b9e86637ca8c1361fcf9f2"
       }
     },
     {
       "case_id": "W05",
       "path": "cases/W05",
-      "task_count": 26,
-      "season": "JJA",
-      "duration_band": "medium",
-      "load_band": "medium",
-      "label_quality": {
-        "soc_reference": "current_integrated_with_v_soc_endpoint_crosscheck",
-        "usable_for_absolute_soc": false,
-        "usable_for_trend": true,
-        "qc_status": "pass",
-        "soc_qc_status": "pass",
-        "solar_qc_status": "pass",
-        "load_qc_status": "pass",
-        "quality_reasons": {
-          "soc": {},
-          "load": {},
-          "solar": {
-            "above_cap": 0,
-            "missing": 0,
-            "gap": 0
-          }
-        },
-        "bcr_above_cap_count": 0,
-        "bcr_cap_W": 227.915766,
-        "has_v_soc_endpoint": false,
-        "observed_endpoint_saturated": true,
-        "solar_energy_reference": "bcr_output",
-        "solar_energy_primary_policy": "training_99p9_winsor_cap",
-        "load_energy_reference": "bus_measure",
-        "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
-      },
-      "sha256": {
-        "input.json": "fc5862e3f9fe9b60d9677ba81c062955c321c3ba6e8f18b65ffbf6ad1cabc826",
-        "label.json": "3b856a19c282062c945bd8987c6d82dafd2a5662529a9b0c7aab83ee2fde242f",
-        "prediction.json": "e6819dacf7dcddf1c46d8a40f18c8cd0438a9afeb42dd4e6377d1e4a8f034716",
-        "predicted_soc.csv": "08e4794084250e7d721e1b43fd1cb9b93a2f036a3528df74c05e9728f7e91a43",
-        "observed_soc.csv": "86037309e543de464b6e3dde69f1aced964ca04295f5556f880d18339934d8c1",
-        "task_plan.json": "20beef822e67be51760204b2c5bfb3efd5d780f73f98583008ebdb8d4fbf336f",
-        "metadata.json": "94d045833b7286aa3bf072fe7aa6d407fe8e3887c2f447afd501b2ca4a61e326"
-      }
-    },
-    {
-      "case_id": "W06",
-      "path": "cases/W06",
-      "task_count": 21,
-      "season": "JJA",
-      "duration_band": "short",
-      "load_band": "high",
-      "label_quality": {
-        "soc_reference": "current_integrated_with_v_soc_endpoint_crosscheck",
-        "usable_for_absolute_soc": false,
-        "usable_for_trend": true,
-        "qc_status": "pass",
-        "soc_qc_status": "pass",
-        "solar_qc_status": "pass",
-        "load_qc_status": "pass",
-        "quality_reasons": {
-          "soc": {},
-          "load": {},
-          "solar": {
-            "above_cap": 0,
-            "missing": 0,
-            "gap": 0
-          }
-        },
-        "bcr_above_cap_count": 0,
-        "bcr_cap_W": 227.915766,
-        "has_v_soc_endpoint": false,
-        "observed_endpoint_saturated": false,
-        "solar_energy_reference": "bcr_output",
-        "solar_energy_primary_policy": "training_99p9_winsor_cap",
-        "load_energy_reference": "bus_measure",
-        "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
-      },
-      "sha256": {
-        "input.json": "30e4d504a368a90ba8589b6179c1f6e8fafa72d512c1f47d6081b30d474bf69e",
-        "label.json": "1ce639dd205cf4d8b3521f16843e12ed45445ecfbeec2c227e277799f6736472",
-        "prediction.json": "11959065dbd0667d8dbc3822eed4d0acffa85cb9fa6054517619ca98e115cc46",
-        "predicted_soc.csv": "efc38bca1b420d96b5a50c9c84f494af1156b0b2d711e6fb9f97d6aca138d091",
-        "observed_soc.csv": "f130293fb9bf3e7c83ca869250454d7002629ddbe38760b4f798be32f90a4d13",
-        "task_plan.json": "dd5940b47462d74f612dd61249b84f01980eed158e7b26ea41c85ac84c6744f9",
-        "metadata.json": "758997c67eed9e89fd233b06b9194c52389364294f9a8f00010a2d50940b269c"
-      }
-    },
-    {
-      "case_id": "W07",
-      "path": "cases/W07",
-      "task_count": 27,
-      "season": "SON",
-      "duration_band": "medium",
-      "load_band": "high",
-      "label_quality": {
-        "soc_reference": "current_integrated_with_v_soc_endpoint_crosscheck",
-        "usable_for_absolute_soc": false,
-        "usable_for_trend": true,
-        "qc_status": "fail",
-        "soc_qc_status": "fail",
-        "solar_qc_status": "pass",
-        "load_qc_status": "fail",
-        "quality_reasons": {
-          "soc": {
-            "range_violation": 2
-          },
-          "load": {
-            "range_violation": 2
-          },
-          "solar": {
-            "above_cap": 0,
-            "missing": 0,
-            "gap": 0
-          }
-        },
-        "bcr_above_cap_count": 0,
-        "bcr_cap_W": 227.915766,
-        "has_v_soc_endpoint": false,
-        "observed_endpoint_saturated": false,
-        "solar_energy_reference": "bcr_output",
-        "solar_energy_primary_policy": "training_99p9_winsor_cap",
-        "load_energy_reference": "bus_measure",
-        "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
-      },
-      "sha256": {
-        "input.json": "f7629dc714a76aa1be957d37c69cef82b99ae8bf41f9121a2be90a9cbc8429bd",
-        "label.json": "ff5bf690171041dadb056d116c87bc85df6cdd52b858897c83be074199b38bc1",
-        "prediction.json": "b338288e4beba32c5278a623d47e9d05249d0c9ea5a63747140b3ccbce192ac4",
-        "predicted_soc.csv": "dea972b27cfcad2876972723bd57e83945525fdde913232d01a64b40711926bd",
-        "observed_soc.csv": "ad6c146cd0834aab14c270e7a7ad1c2d717db8298b9ff3c45670a09538452002",
-        "task_plan.json": "3de574040bb6e92c5bc8cc31953264458b084f5cb4f097585b56f6e9c03a6231",
-        "metadata.json": "46ef9305a52550a64633c31cb9de04b571da326c51b16671cd25dff3d472c98c"
-      }
-    },
-    {
-      "case_id": "W08",
-      "path": "cases/W08",
-      "task_count": 15,
-      "season": "SON",
-      "duration_band": "medium",
-      "load_band": "medium",
-      "label_quality": {
-        "soc_reference": "current_integrated_with_v_soc_endpoint_crosscheck",
-        "usable_for_absolute_soc": false,
-        "usable_for_trend": true,
-        "qc_status": "fail",
-        "soc_qc_status": "fail",
-        "solar_qc_status": "pass",
-        "load_qc_status": "fail",
-        "quality_reasons": {
-          "soc": {
-            "range_violation": 4
-          },
-          "load": {
-            "range_violation": 6
-          },
-          "solar": {
-            "above_cap": 3,
-            "missing": 0,
-            "gap": 0
-          }
-        },
-        "bcr_above_cap_count": 3,
-        "bcr_cap_W": 227.915766,
-        "has_v_soc_endpoint": false,
-        "observed_endpoint_saturated": false,
-        "solar_energy_reference": "bcr_output",
-        "solar_energy_primary_policy": "training_99p9_winsor_cap",
-        "load_energy_reference": "bus_measure",
-        "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
-      },
-      "sha256": {
-        "input.json": "d9d9b43d5c0828e344ea06ca55128cc330c4485c8c7d509df2ff1c5f96b4bec3",
-        "label.json": "7be3160c7a08ee4ae01eb7c6bd75fd6076b442e7af3090d4093d96041b82d6ca",
-        "prediction.json": "0a3301b0c101eef4550dcb6057f91b5b4bda5c0383b6f3f31876426df4f7424f",
-        "predicted_soc.csv": "ce968b7b6237b8ba3eecf64fa999d850da8fbe4a52ad860680484ec8301b0a40",
-        "observed_soc.csv": "a1f14544d98cc1cda93c86e31445a6ffc590f4c1e3455c9d52c4bc5cc6ddb685",
-        "task_plan.json": "9dd59be033e51d6d7a87e0da921b646c7ccec734b732c5a4226a23bff879377f",
-        "metadata.json": "b9993d304c27ed7278b8fd07e9c8294eac316d97647627ec6a80bc641019860c"
-      }
-    },
-    {
-      "case_id": "W09",
-      "path": "cases/W09",
-      "task_count": 14,
-      "season": "SON",
-      "duration_band": "short",
-      "load_band": "high",
-      "label_quality": {
-        "soc_reference": "current_integrated_with_v_soc_endpoint_crosscheck",
-        "usable_for_absolute_soc": false,
-        "usable_for_trend": true,
-        "qc_status": "fail",
-        "soc_qc_status": "fail",
-        "solar_qc_status": "pass",
-        "load_qc_status": "fail",
-        "quality_reasons": {
-          "soc": {
-            "range_violation": 8
-          },
-          "load": {
-            "range_violation": 9
-          },
-          "solar": {
-            "above_cap": 0,
-            "missing": 0,
-            "gap": 0
-          }
-        },
-        "bcr_above_cap_count": 0,
-        "bcr_cap_W": 227.915766,
-        "has_v_soc_endpoint": false,
-        "observed_endpoint_saturated": false,
-        "solar_energy_reference": "bcr_output",
-        "solar_energy_primary_policy": "training_99p9_winsor_cap",
-        "load_energy_reference": "bus_measure",
-        "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
-      },
-      "sha256": {
-        "input.json": "9d611d6730d41896967ad2a4db68f8fd4ffa12fce58f6a515d0e8ecafd9951d3",
-        "label.json": "6e665b8c7f27573addd09d16f748a38b1a1effb9c126c2c4491e86afe894e42c",
-        "prediction.json": "e4385454824683467f74865c4a0d0c63eabcfb98adbd3a7eb251c2b8000b3853",
-        "predicted_soc.csv": "705517648f10191765a5c7cc185e470e39a3505c6f523ec2149481ad1c425675",
-        "observed_soc.csv": "4bad536cbfcc51781ff7a06e556dee9d1384221077648b20c26aa0dcfb88a4d0",
-        "task_plan.json": "a106b08e92186fa7b79aa95292787ba76bac058728018c6458da16af5c93269c",
-        "metadata.json": "bcbd07f5466c1664ec17cb751b6b426ddf2677ed4f6e349c5c01123408c22de6"
-      }
-    },
-    {
-      "case_id": "W10",
-      "path": "cases/W10",
-      "task_count": 37,
+      "task_count": 13,
       "season": "SON",
       "duration_band": "long",
       "load_band": "medium",
@@ -548,7 +317,7 @@
           }
         },
         "bcr_above_cap_count": 0,
-        "bcr_cap_W": 227.915766,
+        "bcr_cap_W": 370.535109,
         "has_v_soc_endpoint": false,
         "observed_endpoint_saturated": false,
         "solar_energy_reference": "bcr_output",
@@ -557,13 +326,56 @@
         "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
       },
       "sha256": {
-        "input.json": "bcb36b84eb0b2e2ce9b367f13e94f35410292289f0f0c9822d1186636b24e913",
-        "label.json": "5d9d5bf6f35688eb0090d340c948e4832447155b5c08ea4ff7b4140742951fac",
-        "prediction.json": "5b7f80627f1cc270a8e7959c4cfa1daa10e25555f902edd4b4f7ce07c9379cec",
-        "predicted_soc.csv": "b049e2322c35ffac5ab8ecee438af1b9a13759205455c69cfadba33937386bd1",
-        "observed_soc.csv": "b9e2d26f771b01bf3b4bc7bff4edbb8b7aa5f70e94582ff1132892f645d871b7",
-        "task_plan.json": "0d45b917bcb61c8667c3d6650b762914d85214da96e0c3dd7416f09199d01d83",
-        "metadata.json": "6eb3311e1cb9e23084950cc62bfe49f9e4396e8a6e014b82fe1f809a73dd9009"
+        "input.json": "45af88dd14111a22653e7901addafbffdec417571a12b7fafe53edec0bec3c68",
+        "label.json": "e522a9caeb3947accd4faa27ed0c3765d922a1e77d524aca98012847277b6020",
+        "prediction.json": "f45aeb45d94e897f9089cffe4d7bc4292134c2080d4e2af38a868f8c8e7086a0",
+        "predicted_soc.csv": "55474fca6739ecb63b9a90599b6cb8dfc6a4bf90bf4f79101d66dfd9365cf350",
+        "observed_soc.csv": "644116c5bf9d9eea3b63e2da04bc2969420d4fa40c5558f6112c9c541762d6e2",
+        "task_plan.json": "8ad0eec0263cf2d1ed4d88059cb00ebd6a60bfd40e1d821553bcbfd631fac9a0",
+        "metadata.json": "9421bdd301ea342e54eb7f1432d4de690138ad223186499c7deb34b679cf5cf5"
+      }
+    },
+    {
+      "case_id": "W06",
+      "path": "cases/W06",
+      "task_count": 18,
+      "season": "SON",
+      "duration_band": "long",
+      "load_band": "medium",
+      "label_quality": {
+        "soc_reference": "current_integrated_with_v_soc_endpoint_crosscheck",
+        "usable_for_absolute_soc": false,
+        "usable_for_trend": true,
+        "qc_status": "pass",
+        "soc_qc_status": "pass",
+        "solar_qc_status": "pass",
+        "load_qc_status": "pass",
+        "quality_reasons": {
+          "soc": {},
+          "load": {},
+          "solar": {
+            "above_cap": 0,
+            "missing": 0,
+            "gap": 0
+          }
+        },
+        "bcr_above_cap_count": 0,
+        "bcr_cap_W": 370.535109,
+        "has_v_soc_endpoint": false,
+        "observed_endpoint_saturated": false,
+        "solar_energy_reference": "bcr_output",
+        "solar_energy_primary_policy": "training_99p9_winsor_cap",
+        "load_energy_reference": "bus_measure",
+        "notes": "SOC按初始V-SOC锚点加TMEA006积分，仅当全部区间通过量程、时间连续性、相位和冻结检查时形成主标签；原始值和有效区间条件值均保留。BCR主能量使用训练同口径缩尾，原始尖峰保留为诊断指标"
+      },
+      "sha256": {
+        "input.json": "846a7518c606d407b50dbb26eeb5e100424e56562a7f35f8dc3816a6fb199877",
+        "label.json": "501e17780abda09ed13fc7d93b155583f93229f1124de6b5045c92dc27d2615d",
+        "prediction.json": "82daca8bf8ecacee00f4ed59efa8b049ce2f98a619de29dbc268fcc5a2f04854",
+        "predicted_soc.csv": "58b3a7fd663249d927d30a3b9ca9cba64718e67c2ee4e10f32906ccef92d6592",
+        "observed_soc.csv": "c6e6eff8e4f9210a19674007e78e2e7e227075e35f4ff68efbdca3ef1903ad2d",
+        "task_plan.json": "dfadbfaf857a350de0892e910567df9e8a026fcc6bf11e52724bc32964733acc",
+        "metadata.json": "05e9e1cf65bbc29d3ce393675be4c6ac324e58afa5b27b90615426951f927eb4"
       }
     }
   ]

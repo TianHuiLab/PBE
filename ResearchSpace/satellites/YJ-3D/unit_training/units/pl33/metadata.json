@@ -23,7 +23,7 @@
     "model_type": "constant",
     "usable_for_prediction": true,
     "evidence_level": "observed_minute_proxy_constant",
-    "active_power_W": 5e-06,
+    "active_power_W": 4e-06,
     "low_power_W": null,
     "high_power_W": null,
     "active_threshold_W": null,
@@ -37,63 +37,63 @@
       {
         "id": "constant",
         "label": "单一功率观测层",
-        "n": 97826,
+        "n": 78161,
         "fraction": 1.0,
         "power_p05_W": 2e-06,
-        "power_p50_W": 5e-06,
-        "power_p95_W": 1e-05
+        "power_p50_W": 4e-06,
+        "power_p95_W": 1.1e-05
       }
     ],
     "modes": {},
     "polynomial": {
       "degree": 2,
-      "episodes": 31,
-      "active_samples": 97789,
+      "episodes": 42,
+      "active_samples": 78115,
       "time_unit": "hours_since_active_episode_start",
       "selected": false,
       "runtime_clip_W": [
         2e-06,
-        1e-05
+        1.1e-05
       ],
       "coefficients_W_per_hour_power": [
-        6.885e-06,
-        -2.3e-08,
-        0.0
+        5.7157e-05,
+        -9.31e-07,
+        3e-09
       ],
       "support_hours": [
         0.0,
-        367.133333
+        343.033333
       ],
-      "monotonic_within_support": true,
-      "endpoint_guard_passed": true,
+      "monotonic_within_support": false,
+      "endpoint_guard_passed": false,
       "endpoint_mae_tolerance": 1.1,
-      "endpoint_polynomial_mae_W": 0.000837,
-      "endpoint_constant_mae_W": 0.000837,
+      "endpoint_polynomial_mae_W": 6e-06,
+      "endpoint_constant_mae_W": 4e-06,
       "cross_validation": {
         "method": "episode-grouped-deterministic-folds",
         "folds": 5,
-        "raw_polynomial_rmse_W": 6.3e-05,
-        "polynomial_rmse_W": 6.3e-05,
-        "clipped_polynomial_rmse_W": 6.3e-05,
-        "constant_rmse_W": 6.3e-05,
-        "relative_improvement": -5.1e-05
+        "raw_polynomial_rmse_W": 0.000715,
+        "polynomial_rmse_W": 0.000408,
+        "clipped_polynomial_rmse_W": 0.000408,
+        "constant_rmse_W": 0.000409,
+        "relative_improvement": 0.000631
       },
       "extrapolation_policy": "clamp_to_support",
       "runtime_clip_policy": "active_band_p05_p95",
-      "reason": "多项式在留出运行片段上的截断后误差改善不足 10%"
+      "reason": "多项式在留出运行片段上的截断后误差改善不足 10%；支撑区间内预测非单调，端点稳定性不足；片段首末位置误差超过恒定基线 10% 容差"
     },
     "outlier_filter": {
       "method": "configured_max_power",
-      "upper_limit_W": 0.01593888,
+      "upper_limit_W": 0.023397574,
       "robust_quantile": null,
       "robust_multiplier": null,
-      "raw_nonnegative_samples": 104246,
-      "valid_samples": 104242,
-      "outlier_samples": 4,
-      "invalid_samples": 3491,
-      "raw_p99_W": 2.1013e-05,
-      "raw_tail_W": 2.1013e-05,
-      "raw_max_W": 0.021646222
+      "raw_nonnegative_samples": 104265,
+      "valid_samples": 104265,
+      "outlier_samples": 0,
+      "invalid_samples": 3472,
+      "raw_p99_W": 2.1189e-05,
+      "raw_tail_W": 2.1189e-05,
+      "raw_max_W": 0.022329923
     },
     "warnings": [
       "未建立经确认的同机状态映射；按任务计划的 on/mode 选择功率",
@@ -114,33 +114,33 @@
   },
   "counts": {
     "source_rows": 107737,
-    "valid_rows": 104242,
-    "raw_valid_rows": 104246,
-    "excluded_rows": 3495,
-    "missing_or_non_numeric_rows": 3491,
+    "valid_rows": 104265,
+    "raw_valid_rows": 104265,
+    "excluded_rows": 3472,
+    "missing_or_non_numeric_rows": 3472,
     "negative_power_rows": 0,
-    "above_power_limit_rows": 4,
+    "above_power_limit_rows": 0,
     "zero_power_rows": 61,
-    "train_rows": 97833,
-    "eval_rows": 6409,
-    "validation_overlap_rows": 505,
+    "train_rows": 97834,
+    "eval_rows": 6431,
+    "validation_overlap_rows": 276,
     "active_rows": null,
     "low_rows": null,
     "high_power_rows": null,
     "active_episodes": null,
-    "missing_fraction_source": 0.03244,
+    "missing_fraction_source": 0.032227,
     "source_time_start": "2026-07-24T09:11:00",
     "source_time_end": "2026-10-27T23:59:00",
     "train_time_start": "2026-07-25T00:00:00",
     "train_time_end": "2026-10-27T23:59:00",
     "eval_time_start": "2026-07-24T09:11:00",
     "eval_time_end": "2026-09-12T17:44:00",
-    "validation_overlap_time_start": "2026-07-24T09:11:00",
-    "validation_overlap_time_end": "2026-09-12T17:44:00",
+    "validation_overlap_time_start": "2026-10-11T14:29:00",
+    "validation_overlap_time_end": "2026-10-24T15:38:00",
     "p05_W": 2e-06,
     "p50_W": 5e-06,
     "p95_W": 1e-05,
-    "mean_W": 1.6e-05
+    "mean_W": 2e-05
   },
   "artifacts": {
     "train": "train.csv",

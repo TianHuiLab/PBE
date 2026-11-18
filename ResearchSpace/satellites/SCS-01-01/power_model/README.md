@@ -9,7 +9,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| [unit_power_holdout_models.json](unit_power_holdout_models.json) | 排除16个验证日期后训练的25个单机模型；主评测使用 |
+| [unit_power_holdout_models.json](unit_power_holdout_models.json) | 排除63个截止后测试日期、仅用前段数据训练的25个单机模型 |
 | [unit_power_holdout_summary.csv](unit_power_holdout_summary.csv) | 留出单机的一行摘要 |
 | [unit_power_holdout_report.md](unit_power_holdout_report.md) | 留出单机逐项分析、输入输出说明和证据边界 |
 | [validation_split.json](validation_split.json) | 16个整日留出日期及来源 |
@@ -36,16 +36,27 @@
 | [representative_case_scs/](representative_case_scs/) | 云尖同构的简化输入：时间、相位、2条历史提取任务；太阳阵由留出模型内部计算 |
 | [完整标准化测试集](../stage2_testset/README.md) | 25个冻结快照窗口（19阳照+6地影）的简化输入、标签、预测和哈希 |
 | [stage2_testset/evaluation_summary.json](../stage2_testset/evaluation_summary.json) | 主评测、按相位分栏和按日期聚类bootstrap |
-| [batch_validation_report.md](batch_validation_report.md) | 19个历史逐分钟背景回放窗口；仅作上界/诊断 |
+| [batch_validation_report.md](batch_validation_report.md) | 当前截止后阳照窗口和历史背景回放诊断 |
 | [batch_validation_summary.json](batch_validation_summary.json) | 历史背景回放总体及分层摘要 |
 | [batch_validation_windows.csv](batch_validation_windows.csv) | 历史背景回放窗口的SOC、太阳能量和负载误差 |
-| [batch_validation_holdout_solar_model.json](batch_validation_holdout_solar_model.json) | 扩展数据训练且排除16个验证日期的太阳阵模型 |
+| [batch_validation_holdout_solar_model.json](batch_validation_holdout_solar_model.json) | 仅用截止前数据训练、排除63个测试日期的太阳阵模型 |
 | [v_soc_directional_provisional_report.md](v_soc_directional_provisional_report.md) | 充电/放电方向V-SOC条件校准与A/B结论 |
 | [v_soc_directional_provisional.json](v_soc_directional_provisional.json) | 方向V-SOC候选曲线，不替换生产单曲线 |
 | [unit_power_model.py](../../../unit_power_model.py) | 校准、简化入口、任务语义展开和电池预测 |
 | [future_forecast_runtime.py](../../../future_forecast_runtime.py) | ClickHouse精确分钟遥测快照适配器 |
 | [solar_power_provider.py](../../../solar_power_provider.py) | 历史多项式、eclipse-only和外部太阳阵功率模块接口 |
 | [solar_power_calibration.py](../../../solar_power_calibration.py) | 从历史结果校准太阳阵多项式 |
+
+## 当前时序验证口径（2026-11-18）
+
+- 协议：`chronological_holdout`，训练严格早于 `2026-09-04T00:00:00`，
+  测试严格不早于该截止时间。
+- 训练集：20,344 个观测分钟；测试集：813 个观测分钟、63 个有观测日期。
+- 测试窗口：3 个阳照 + 2 个地影；窗口结果见
+  [chronological_holdout_summary.json](chronological_holdout_summary.json)。
+- 单机、太阳阵和任务模型均排除全部测试日期；缺失分钟不插值、不补零。
+- 本文件后续有关“16个验证日期/25个历史窗口”的描述是上一版跨日期留出结果，
+  保留作历史追溯，不再代表当前主验证口径。
 
 ## 模型选择
 
@@ -69,7 +80,7 @@
 `TMD059×TMD067` 计算，数传上注改按12 V轨 `TMD062×TMD056` 计算。
 25个负载通道均配置筛选上限，在拟合前过滤超限野值；上限是建模包络，不是铭牌功率。
 拟合数据已扩展至 `2026-11-05T09:45:00`（北京时间），并整日排除
-`validation_split.json` 中的16个验证日期。
+`validation_split.json` 中的63个截止后测试日期。
 
 ## 预测输入
 
@@ -240,10 +251,10 @@ def build_profile(start, end, step_seconds, snapshot=None):
 观测代理能量0.2224 kWh，低15.02%。误差分解显示闭环结果存在负载误差的部分抵消，
 详见[验证报告](solar_validation_20251229_0539_report.md)。
 
-冻结快照主评测使用同一16个验证日期下的19个阳照窗口，并增加6个地影窗口。
+当前冻结快照主评测使用截止后3个阳照窗口，并增加2个地影窗口。
 25窗口SOC MAE为1.9516个百分点，其中阳照1.2778、地影4.0853；
 太阳能量MAE（阳照适用）22.928%，负载能量MAE 15.5210%。
-历史逐分钟背景回放仍保留19个阳照窗口，其SOC MAE为1.4601个百分点，
+上一版历史逐分钟背景回放保留19个阳照窗口，其SOC MAE为1.4601个百分点，
 但该口径提前使用未来背景，只作为上界/诊断值，不与主指标混用。
 方向V-SOC候选中充电/放电中位电压差0.4725 V，但充电SOC映射MAE由1.8688恶化到
 2.9080个百分点，因此**不替换生产曲线**。

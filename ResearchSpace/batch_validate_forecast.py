@@ -765,10 +765,14 @@ def main() -> int:
     windows, coverage = select_validation_windows(
         result, allowed_dates=holdout_dates, min_minutes=args.min_minutes,
         max_per_stratum=args.max_per_stratum)
-    validation_dates = {
+    selected_dates = {
         pd.Timestamp(value).date() for value in coverage["validation_dates"]}
+    holdout_dates = {
+        pd.Timestamp(value).date() for value in (holdout_dates or [])
+    }
+    training_excluded_dates = holdout_dates or selected_dates
     training = result.loc[
-        ~result["t"].dt.date.isin(validation_dates),
+        ~result["t"].dt.date.isin(training_excluded_dates),
         ["t", "phase", "P_load", "P_solar", "P_charge_est"]
     ].copy()
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -778,7 +782,8 @@ def main() -> int:
         training_path, satellite_id="SCS-01-01")
     solar_model["training_split"] = {
         "method": "exclude_whole_dates",
-        "excluded_dates": sorted(str(value) for value in validation_dates),
+        "excluded_dates": sorted(
+            str(value) for value in training_excluded_dates),
         "source_rows": int(len(result)),
         "retained_rows": int(len(training)),
         "excluded_rows": int(len(result) - len(training)),
@@ -798,7 +803,8 @@ def main() -> int:
         design=design, min_minutes=args.min_minutes,
         max_per_stratum=args.max_per_stratum, components=components)
     summary["holdout_training"] = {
-        "excluded_dates": sorted(str(value) for value in validation_dates),
+        "excluded_dates": sorted(
+            str(value) for value in training_excluded_dates),
         "n_train_rows": int(len(training)),
         "selected_degree": int(solar_model["selected_degree"]),
         "cv_rmse_W": solar_model["cross_validation"]["selected_rmse_W"],
@@ -810,7 +816,7 @@ def main() -> int:
     write_validation_split(
         args.out_dir.parent,
         satellite_id=solar_model["satellite_id"],
-        dates=summary["coverage"]["validation_dates"],
+        dates=sorted(str(value) for value in training_excluded_dates),
         source="power_model/batch_validation_summary.json",
     )
     report_path = args.out_dir / "batch_validation_report.md"

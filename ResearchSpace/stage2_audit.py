@@ -16,7 +16,7 @@ import re
 import statistics
 from zoneinfo import ZoneInfo
 
-from stage2_cases import load_representative_case
+from stage2_cases import load_representative_case, regenerate_representative_case
 from stage2_framework import (
     audit_metric_from_summary,
     load_profile_contract,
@@ -1214,6 +1214,7 @@ def _atomic_json(path, value):
 def write_stage2_outputs(profile_root, satellite_id=None):
     """Regenerate stage2_audit.json and stage2_manifest.json."""
     root = Path(profile_root).resolve()
+    regenerate_representative_case(root)
     audit = build_stage2_audit(root, satellite_id=satellite_id)
     input_paths = [root / path for path in audit["input_files"]]
     code_paths = [Path(path) for path in audit["code_files"]]

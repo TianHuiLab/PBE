@@ -3,15 +3,15 @@
   "case_id": "W03",
   "satellite_id": "SCS-01-01",
   "window": {
-    "start": "2025-12-27T23:13:00+08:00",
-    "end": "2025-12-27T23:23:00+08:00"
+    "start": "2026-09-21T21:58:00+08:00",
+    "end": "2026-09-21T22:08:00+08:00"
   },
   "observed": {
-    "target_soc_pct": 83.01587301587298,
-    "remaining_Ah": 53.96031746031744,
-    "remaining_energy_nominal_kWh": 1.5108888888888883,
-    "solar_energy_kWh": 0.03191385583333334,
-    "load_energy_kWh": 0.03191385583333334
+    "target_soc_pct": 74.14285714285717,
+    "remaining_Ah": 48.19285714285716,
+    "remaining_energy_nominal_kWh": 1.3494000000000004,
+    "solar_energy_kWh": 0.042411522856833334,
+    "load_energy_kWh": 0.042411522856833334
   },
   "label_quality": {
     "soc_reference": "v_soc_minute_mapping",

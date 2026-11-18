@@ -3,19 +3,19 @@
   "case_id": "W03",
   "satellite_id": "YJ-3D",
   "window": {
-    "start": "2026-08-01T21:49:00+08:00",
-    "end": "2026-08-01T23:09:00+08:00"
+    "start": "2026-10-16T19:27:00+08:00",
+    "end": "2026-10-16T20:12:00+08:00"
   },
   "observed": {
-    "target_soc_pct": 100.0,
-    "target_soc_pct_raw": 100.0,
-    "target_soc_pct_valid_intervals_only": 100.0,
-    "remaining_Ah": 37.69,
-    "remaining_energy_nominal_kWh": 0.9524263,
-    "solar_energy_kWh": 0.17621790362917472,
-    "solar_energy_raw_kWh": 0.17621790362917472,
-    "load_energy_kWh": 0.1407109993166001,
-    "load_energy_raw_kWh": 0.1407109993166001,
+    "target_soc_pct": 99.96433502384765,
+    "target_soc_pct_raw": 99.96433502384765,
+    "target_soc_pct_valid_intervals_only": 99.96433502384765,
+    "remaining_Ah": 37.676557870488175,
+    "remaining_energy_nominal_kWh": 0.9520866173872362,
+    "solar_energy_kWh": 0.08176614000631588,
+    "solar_energy_raw_kWh": 0.08176614000631588,
+    "load_energy_kWh": 0.07908037868691216,
+    "load_energy_raw_kWh": 0.07908037868691216,
     "v_soc_endpoint_pct": null
   },
   "label_quality": {
@@ -36,9 +36,9 @@
       }
     },
     "bcr_above_cap_count": 0,
-    "bcr_cap_W": 227.915766,
+    "bcr_cap_W": 370.535109,
     "has_v_soc_endpoint": false,
-    "observed_endpoint_saturated": true,
+    "observed_endpoint_saturated": false,
     "solar_energy_reference": "bcr_output",
     "solar_energy_primary_policy": "training_99p9_winsor_cap",
     "load_energy_reference": "bus_measure",

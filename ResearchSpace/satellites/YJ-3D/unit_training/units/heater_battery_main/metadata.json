@@ -16,10 +16,10 @@
     "model_type": "constant",
     "usable_for_prediction": true,
     "evidence_level": "observed_minute_proxy_constant",
-    "active_power_W": 24.216805,
-    "low_power_W": 0.122405,
+    "active_power_W": 24.216762,
+    "low_power_W": 0.122258,
     "high_power_W": null,
-    "active_threshold_W": 12.169605,
+    "active_threshold_W": 12.16951,
     "high_threshold_W": null,
     "physical_branches": [],
     "aggregation_mode": null,
@@ -27,59 +27,59 @@
       {
         "id": "low",
         "label": "低功率观测层",
-        "n": 61703,
-        "fraction": 0.630362,
-        "power_p05_W": 0.119899,
-        "power_p50_W": 0.122405,
-        "power_p95_W": 0.126403
+        "n": 50073,
+        "fraction": 0.637726,
+        "power_p05_W": 0.119575,
+        "power_p50_W": 0.122258,
+        "power_p95_W": 0.126466
       },
       {
         "id": "active",
         "label": "工作功率观测层",
-        "n": 36182,
-        "fraction": 0.369638,
-        "power_p05_W": 22.796196,
-        "power_p50_W": 24.216805,
-        "power_p95_W": 24.25544
+        "n": 28445,
+        "fraction": 0.362274,
+        "power_p05_W": 22.355421,
+        "power_p50_W": 24.216762,
+        "power_p95_W": 24.257539
       }
     ],
     "modes": {},
     "polynomial": {
       "degree": 2,
-      "episodes": 1976,
-      "active_samples": 36164,
+      "episodes": 1575,
+      "active_samples": 28413,
       "time_unit": "hours_since_active_episode_start",
       "selected": false,
       "runtime_clip_W": [
-        22.796196,
-        24.25544
+        22.355421,
+        24.257539
       ],
       "coefficients_W_per_hour_power": [
-        22.716633972,
-        25.506983097,
-        -87.807970384
+        22.696706455,
+        25.114227326,
+        -86.024621703
       ],
       "support_hours": [
         0.0,
-        0.366667
+        0.4
       ],
       "monotonic_within_support": false,
-      "endpoint_guard_passed": false,
+      "endpoint_guard_passed": true,
       "endpoint_mae_tolerance": 1.1,
-      "endpoint_polynomial_mae_W": 1.516249,
-      "endpoint_constant_mae_W": 0.993058,
+      "endpoint_polynomial_mae_W": 3.25252,
+      "endpoint_constant_mae_W": 4.523034,
       "cross_validation": {
         "method": "episode-grouped-deterministic-folds",
         "folds": 5,
-        "raw_polynomial_rmse_W": 1.479652,
-        "polynomial_rmse_W": 1.494995,
-        "clipped_polynomial_rmse_W": 1.494995,
-        "constant_rmse_W": 1.648628,
-        "relative_improvement": 0.093189
+        "raw_polynomial_rmse_W": 1.502885,
+        "polynomial_rmse_W": 1.499778,
+        "clipped_polynomial_rmse_W": 1.499778,
+        "constant_rmse_W": 1.669848,
+        "relative_improvement": 0.101848
       },
       "extrapolation_policy": "clamp_to_support",
       "runtime_clip_policy": "active_band_p05_p95",
-      "reason": "多项式在留出运行片段上的截断后误差改善不足 10%；支撑区间内预测非单调，端点稳定性不足；片段首末位置误差超过恒定基线 10% 容差"
+      "reason": "支撑区间内预测非单调，端点稳定性不足"
     },
     "outlier_filter": {
       "method": "configured_max_power",
@@ -97,7 +97,7 @@
     "warnings": [
       "检测到低功率层与工作功率层；任务计划必须明确 on/mode",
       "未建立经确认的同机状态映射；按任务计划的 on/mode 选择功率",
-      "已过滤 13 个超过配置筛选上限（29.2 W）的遥测野值"
+      "已过滤 77 个超过配置筛选上限（29.2 W）的遥测野值"
     ]
   },
   "sample_contract": {
@@ -122,7 +122,7 @@
     "zero_power_rows": 0,
     "train_rows": 97885,
     "eval_rows": 6764,
-    "validation_overlap_rows": 528,
+    "validation_overlap_rows": 276,
     "active_rows": 38618,
     "low_rows": 66031,
     "high_power_rows": null,
@@ -134,8 +134,8 @@
     "train_time_end": "2026-10-27T23:59:00",
     "eval_time_start": "2026-07-24T09:11:00",
     "eval_time_end": "2026-09-12T22:00:00",
-    "validation_overlap_time_start": "2026-07-24T09:11:00",
-    "validation_overlap_time_end": "2026-09-12T17:44:00",
+    "validation_overlap_time_start": "2026-10-11T14:29:00",
+    "validation_overlap_time_end": "2026-10-24T15:38:00",
     "p05_W": 0.120243,
     "p50_W": 0.123802,
     "p95_W": 24.242251,

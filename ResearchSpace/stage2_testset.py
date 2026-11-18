@@ -8,6 +8,8 @@ from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
+import re
+import shutil
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -731,6 +733,16 @@ def write_testset(profile_root, output_dir=None):
     schema_dir = output / "schema"
     cases_dir.mkdir(parents=True, exist_ok=True)
     schema_dir.mkdir(parents=True, exist_ok=True)
+    active_case_ids = {case["case_id"] for case in cases}
+    for stale in cases_dir.iterdir():
+        if not stale.is_dir() or re.fullmatch(r"W\d+", stale.name) is None:
+            continue
+        if stale.name in active_case_ids:
+            continue
+        resolved = stale.resolve()
+        if resolved.parent != cases_dir:
+            raise ValueError(f"拒绝清理测试集目录外的路径: {resolved}")
+        shutil.rmtree(resolved)
     _atomic_json(schema_dir / "input.schema.json", _input_schema())
     _atomic_json(schema_dir / "label.schema.json", _label_schema())
     _atomic_json(schema_dir / "case.schema.json", _case_schema())
@@ -791,10 +803,35 @@ def write_testset(profile_root, output_dir=None):
                 f"{expected_dates} 个日期，实际 {len(split['dates'])}")
         primary["validation_split"] = {
             "split_unit": split["split_unit"],
+            **{
+                key: split[key]
+                for key in (
+                    "split_protocol",
+                    "cutoff",
+                    "train_start",
+                    "train_end_inclusive",
+                    "test_start",
+                    "test_end_inclusive",
+                    "train_rows",
+                    "test_rows",
+                    "random_sampling",
+                )
+                if key in split
+            },
             "n_dates": len(split["dates"]),
             "dates": split["dates"],
             "source": split["source"],
         }
+    chronological_note = ""
+    if split and split.get("split_protocol") == "chronological_holdout":
+        chronological_note = (
+            "## 时序切分\n\n"
+            f"- 截止时间：`{split.get('cutoff', '—')}`；"
+            "训练使用截止前数据，测试使用截止后数据。\n"
+            f"- 测试真实观测：`{split.get('test_rows', '—')}` 分钟、"
+            f"`{split.get('test_dates', '—')}` 个有观测日期。\n"
+            "- 缺失分钟不插值、不补零，也未按分钟随机抽样。"
+        )
     evaluation_path, evaluation_cases_path = write_evaluation_summary(
         output,
         cases,
@@ -869,6 +906,8 @@ def write_testset(profile_root, output_dir=None):
 主指标使用 `{contract["primary"]["evaluation_mode"]}`，背景策略为
 `{contract["primary"]["background_policy"]}`。共享评测按日期聚类bootstrap，
 同日多窗口不会被视为完全独立样本。
+
+{chronological_note}
 """)
     return {
         "root": output,

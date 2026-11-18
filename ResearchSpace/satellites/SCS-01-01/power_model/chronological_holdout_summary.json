@@ -1,0 +1,227 @@
+{
+  "schema_version": "2.0",
+  "artifact": "chronological_power_model_holdout",
+  "satellite_id": "SCS-01-01",
+  "generated_at": "2026-11-18T13:38:08+08:00",
+  "protocol": {
+    "name": "前面时间训练，后面时间测试",
+    "split_protocol": "chronological_holdout",
+    "cutoff": "2026-09-04T00:00:00",
+    "train_rule": "train < cutoff",
+    "test_rule": "test >= cutoff",
+    "date_overlap_count": 0,
+    "random_sampling": false,
+    "missing_policy": "observed rows are retained by chronology; missing minutes are not filled, interpolated, or randomly resampled"
+  },
+  "periods": {
+    "train_start": "2025-12-26T00:05:00",
+    "train_end_inclusive": "2026-09-03T11:00:00",
+    "test_start": "2026-09-04T10:29:00",
+    "test_end_inclusive": "2026-11-05T09:45:00",
+    "train_rows": 20344,
+    "test_rows": 813,
+    "train_dates": 194,
+    "test_dates": 63,
+    "test_fraction_calendar": 0.198491408,
+    "test_fraction_observed": 0.038426998
+  },
+  "models": {
+    "unit_model": {
+      "path": "power_model/unit_power_holdout_models.json",
+      "sha256": "e5fe5186cfa4b6be6f1ff75bed9365fe93cbfafa87f863c8fb247063ca715fd8",
+      "model_counts": {
+        "constant": 23,
+        "polynomial": 1,
+        "mode_constant": 1
+      },
+      "source_rows": 21157,
+      "retained_rows": 20344,
+      "excluded_rows": 813,
+      "time_start": "2025-12-26T00:05:00",
+      "time_end": "2026-09-03T11:00:00",
+      "excluded_date_count": 63
+    },
+    "solar_model": {
+      "path": "power_model/batch_validation_holdout_solar_model.json",
+      "sha256": "6fb79bf8a973bfa86217618b1386d5379bcf19952ca463b83190498f290e216f",
+      "model_type": "polynomial",
+      "selected_degree": 3,
+      "n_valid_training_samples": 13445,
+      "time_start": "2025-12-26T00:12:00",
+      "time_end": "2026-09-03T11:00:00",
+      "cv_rmse_W": 128.919964,
+      "excluded_date_count": 63
+    }
+  },
+  "evaluation": {
+    "n_cases": 5,
+    "effective_dates": 5,
+    "case_ids": [
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W05"
+    ],
+    "phase_subsets": {
+      "sun": {
+        "n_cases": 3,
+        "effective_dates": 3
+      },
+      "eclipse": {
+        "n_cases": 2,
+        "effective_dates": 2
+      }
+    },
+    "qc_clean_cases": 5,
+    "metrics": {
+      "soc_abs_error_pp": {
+        "label": "条件目标 SOC 绝对误差",
+        "unit": "pp",
+        "n_cases": 5,
+        "effective_dates": 5,
+        "mean": 1.123424550264548,
+        "median": 0.9236571428571665,
+        "p95": 1.99914063492063,
+        "bootstrap_95_ci": [
+          0.5044211640211586,
+          1.7424279365079371
+        ]
+      },
+      "soc_signed_error_pp": {
+        "label": "条件目标 SOC 有符号误差",
+        "unit": "pp",
+        "n_cases": 5,
+        "effective_dates": 5,
+        "mean": 1.034951957671956,
+        "median": 0.9236571428571665,
+        "p95": 1.99914063492063,
+        "bootstrap_95_ci": [
+          0.32574790740741816,
+          1.7424279365079371
+        ]
+      },
+      "remaining_Ah_abs_error": {
+        "label": "剩余容量绝对误差",
+        "unit": "Ah",
+        "n_cases": 5,
+        "effective_dates": 5,
+        "mean": 0.7302259576719561,
+        "median": 0.6003771428571583,
+        "p95": 1.2994414126984097,
+        "bootstrap_95_ci": [
+          0.3278737566137531,
+          1.132578158730159
+        ]
+      },
+      "solar_energy_abs_relative_error_pct": {
+        "label": "太阳能量绝对相对误差",
+        "unit": "%",
+        "n_cases": 3,
+        "effective_dates": 3,
+        "mean": 5.314197789329985,
+        "median": 4.009198587288861,
+        "p95": 9.984244006358056,
+        "bootstrap_95_ci": [
+          1.2852568388909051,
+          10.64813794181019
+        ]
+      },
+      "load_energy_abs_relative_error_pct": {
+        "label": "负载能量绝对相对误差",
+        "unit": "%",
+        "n_cases": 5,
+        "effective_dates": 5,
+        "mean": 5.856856228654748,
+        "median": 5.411380976197115,
+        "p95": 10.866317003477542,
+        "bootstrap_95_ci": [
+          2.6900521598094826,
+          9.398648518141906
+        ]
+      }
+    },
+    "quality_context": {
+      "observed_target_soc_min_pct": 74.142857,
+      "observed_target_soc_max_pct": 91.481481,
+      "predicted_ceiling_count": null,
+      "observed_non_saturated_windows": null
+    }
+  },
+  "cases": [
+    {
+      "case_id": "W01",
+      "start": "2026-09-05T10:09:00+08:00",
+      "end": "2026-09-05T10:19:00+08:00",
+      "phase": "sun",
+      "duration_minutes": 10,
+      "task_count": 2,
+      "soc_signed_error_pp": 1.8604206349206291,
+      "solar_energy_abs_relative_error_pct": 4.009198587288861,
+      "load_energy_abs_relative_error_pct": 5.728510994981244,
+      "qc_status": "pass"
+    },
+    {
+      "case_id": "W02",
+      "start": "2026-09-07T11:08:00+08:00",
+      "end": "2026-09-07T11:18:00+08:00",
+      "phase": "sun",
+      "duration_minutes": 10,
+      "task_count": 4,
+      "soc_signed_error_pp": -0.2211814814814801,
+      "solar_energy_abs_relative_error_pct": 1.2852568388909051,
+      "load_energy_abs_relative_error_pct": 0.8640645687862007,
+      "qc_status": "pass"
+    },
+    {
+      "case_id": "W03",
+      "start": "2026-09-21T21:58:00+08:00",
+      "end": "2026-09-21T22:08:00+08:00",
+      "phase": "eclipse",
+      "duration_minutes": 10,
+      "task_count": 0,
+      "soc_signed_error_pp": 0.5780428571428331,
+      "solar_energy_abs_relative_error_pct": 100.0,
+      "load_energy_abs_relative_error_pct": 5.129556097707567,
+      "qc_status": "pass"
+    },
+    {
+      "case_id": "W04",
+      "start": "2026-10-24T20:56:00+08:00",
+      "end": "2026-10-24T21:07:00+08:00",
+      "phase": "eclipse",
+      "duration_minutes": 11,
+      "task_count": 4,
+      "soc_signed_error_pp": 0.9236571428571664,
+      "solar_energy_abs_relative_error_pct": 100.0,
+      "load_energy_abs_relative_error_pct": 12.150768505601617,
+      "qc_status": "pass"
+    },
+    {
+      "case_id": "W05",
+      "start": "2026-10-30T09:54:00+08:00",
+      "end": "2026-10-30T10:05:00+08:00",
+      "phase": "sun",
+      "duration_minutes": 11,
+      "task_count": 4,
+      "soc_signed_error_pp": 2.0338206349206303,
+      "solar_energy_abs_relative_error_pct": 10.64813794181019,
+      "load_energy_abs_relative_error_pct": 5.411380976197115,
+      "qc_status": "pass"
+    }
+  ],
+  "artifacts": {
+    "split": "power_model/validation_split.json",
+    "split_summary": "power_model/chronological_split_summary.json",
+    "evaluation_summary": "stage2_testset/evaluation_summary.json",
+    "evaluation_cases": "stage2_testset/evaluation_cases.csv",
+    "testset_manifest": "stage2_testset/manifest.json",
+    "unit_training_manifest": "unit_training/manifest.json"
+  },
+  "evidence_boundaries": [
+    "测试集为截止时间后的真实观测片段，缺失分钟不插值、不补零；指标只覆盖实际存在的观测",
+    "模型训练严格使用截止时间之前的数据；截止后日期全部从单机、太阳阵和任务模型拟合中排除",
+    "SOC 是条件目标：三体01星来自 TMD019 与设计 V-SOC 曲线，不是独立硬件 SOC 真值",
+    "测试窗口数量受截止后遥测时段、工况和连续片段约束，不能把当前误差外推为全季节或全寿命保证"
+  ]
+}

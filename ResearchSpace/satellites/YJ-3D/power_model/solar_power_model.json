@@ -4,10 +4,10 @@
   "model_type": "load_aware_linear",
   "selected_degree": 1,
   "coefficients_W_per_hour_power": [
-    120.769122928,
-    -0.044811007
+    122.376700049,
+    -0.053931109
   ],
-  "constant_power_W": 113.419038,
+  "constant_power_W": 114.85141,
   "target_definition": {
     "formula": "Σ(V_BCR_out,j × I_BCR_out,j)",
     "p_solar_basis": "sum of eight same-source BCR output voltage × current channels, positive output only",
@@ -21,42 +21,71 @@
   },
   "support_hours": [
     0.0,
-    367.133333
+    343.033333
   ],
   "extrapolation_policy": "clamp_to_support",
   "shadow_power_W": 0.0,
   "training": {
-    "n_valid_sun_samples": 101466,
-    "sun_segments": 228,
+    "n_valid_sun_samples": 76467,
+    "sun_segments": 218,
     "shadow_samples_in_source": 1714,
     "time_start": "2026-07-24T09:12:00",
-    "time_end": "2026-10-27T05:21:00",
+    "time_end": "2026-10-08T23:59:00",
     "winsor_quantile": 0.999,
-    "winsor_cap_W": 365.873572
+    "winsor_cap_W": 370.535109
+  },
+  "training_split": {
+    "method": "exclude_whole_dates",
+    "excluded_dates": [
+      "2026-10-09",
+      "2026-10-10",
+      "2026-10-11",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-18",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-24",
+      "2026-10-25",
+      "2026-10-26",
+      "2026-10-27"
+    ],
+    "source_rows": 103504,
+    "retained_rows": 78493,
+    "excluded_rows": 25011,
+    "source_time_start": "2026-07-24T09:12:00",
+    "source_time_end": "2026-10-27T05:21:00"
   },
   "target_stats_W": {
     "min": 0.000604,
-    "p05": 90.730887,
-    "p50": 113.419038,
-    "p95": 160.95612,
-    "p99": 197.473705,
-    "max": 10565.315894
+    "p05": 90.643072,
+    "p50": 114.85141,
+    "p95": 168.3494,
+    "p99": 202.916371,
+    "max": 5598.553039
   },
   "cross_validation": {
     "method": "sunlight-episode-grouped-deterministic-folds",
     "folds": 5,
-    "constant_rmse_W": 24.510985,
+    "constant_rmse_W": 26.641459,
     "candidate_rmse_W": {
-      "1": 24.071362,
-      "2": 24.169205,
-      "3": 25.821465
+      "1": 31.558238,
+      "2": 88.23699,
+      "3": 505.030045
     },
-    "selected_rmse_W": 14.309685,
+    "selected_rmse_W": 20.54958,
     "feature_candidate_rmse_W": {
-      "time_load_active_count": 14.172373,
-      "time_load_task_power": 13.963263,
-      "time_load_task_power_active_count": 13.464741,
-      "time_plus_load": 14.309685
+      "time_load_active_count": 16.620662,
+      "time_load_task_power": 19.657217,
+      "time_load_task_power_active_count": 15.217313,
+      "time_plus_load": 20.54958
     },
     "selected_model": "load_aware_linear"
   },
@@ -70,24 +99,24 @@
   ],
   "source": {
     "file": "satellites\\YJ-3D\\power_model\\solar_training_data.csv",
-    "sha256": "a24468d7c8b5ab416f30f24a2713a13a3a5ab92dcfd1763bd73b8f211f721bba"
+    "sha256": "987232cd2537339af0881d068b7bba29b2ab1cea07c81c07338aad306684e3c0"
   },
   "model_code": {
     "file": "solar_power_calibration.py",
-    "sha256": "130f91ec0c87d7d7f85331ed113324d8815445cf909eca3c0e6300dd909b2a94"
+    "sha256": "c59f6802be1fdf8a4e73af5b15ebd2545b9592dbb8a0cd2a3545d3ae0055d92b"
   },
   "feature_model": {
     "features": [
       "elapsed_hours",
       "load_W"
     ],
-    "intercept": 14.994881184,
+    "intercept": 14.548062982,
     "coefficients": [
-      -0.027010914,
-      0.939215902
+      -0.032719213,
+      0.951020226
     ],
     "time_term_degree": 1,
-    "target_clip_W": 365.873572,
+    "target_clip_W": 370.535143,
     "selection": "time_plus_load",
     "selection_policy": "fixed policy selected by integrated holdout forecast"
   },

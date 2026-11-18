@@ -23,10 +23,10 @@
     "model_type": "constant",
     "usable_for_prediction": true,
     "evidence_level": "observed_minute_proxy_constant",
-    "active_power_W": 11.974853,
-    "low_power_W": 3.683413,
+    "active_power_W": 11.974151,
+    "low_power_W": 3.686745,
     "high_power_W": null,
-    "active_threshold_W": 7.829133,
+    "active_threshold_W": 7.830448,
     "high_threshold_W": null,
     "physical_branches": [
       "pl17_a",
@@ -37,37 +37,37 @@
       {
         "id": "low",
         "label": "低功率观测层",
-        "n": 82414,
-        "fraction": 0.842507,
-        "power_p05_W": 3.637129,
-        "power_p50_W": 3.683413,
-        "power_p95_W": 3.845254
+        "n": 65432,
+        "fraction": 0.836085,
+        "power_p05_W": 3.638183,
+        "power_p50_W": 3.686745,
+        "power_p95_W": 3.895282
       },
       {
         "id": "active",
         "label": "工作功率观测层",
-        "n": 15406,
-        "fraction": 0.157493,
-        "power_p05_W": 11.538643,
-        "power_p50_W": 11.974853,
-        "power_p95_W": 12.146593
+        "n": 12828,
+        "fraction": 0.163915,
+        "power_p05_W": 11.451587,
+        "power_p50_W": 11.974151,
+        "power_p95_W": 12.196021
       }
     ],
     "modes": {},
     "polynomial": {
       "degree": 2,
-      "episodes": 831,
-      "active_samples": 15378,
+      "episodes": 696,
+      "active_samples": 12780,
       "time_unit": "hours_since_active_episode_start",
       "selected": false,
       "runtime_clip_W": [
-        11.538643,
-        12.146593
+        11.451587,
+        12.196021
       ],
       "coefficients_W_per_hour_power": [
-        11.842232296,
-        0.163122582,
-        -0.024569691
+        11.8617709,
+        0.129331906,
+        -0.020476009
       ],
       "support_hours": [
         0.0,
@@ -76,16 +76,16 @@
       "monotonic_within_support": false,
       "endpoint_guard_passed": true,
       "endpoint_mae_tolerance": 1.1,
-      "endpoint_polynomial_mae_W": 1.303829,
-      "endpoint_constant_mae_W": 1.383219,
+      "endpoint_polynomial_mae_W": 0.513266,
+      "endpoint_constant_mae_W": 0.548575,
       "cross_validation": {
         "method": "episode-grouped-deterministic-folds",
         "folds": 5,
-        "raw_polynomial_rmse_W": 0.547116,
-        "polynomial_rmse_W": 0.547022,
-        "clipped_polynomial_rmse_W": 0.547022,
-        "constant_rmse_W": 0.556776,
-        "relative_improvement": 0.01752
+        "raw_polynomial_rmse_W": 0.617012,
+        "polynomial_rmse_W": 0.617012,
+        "clipped_polynomial_rmse_W": 0.617012,
+        "constant_rmse_W": 0.623006,
+        "relative_improvement": 0.009621
       },
       "extrapolation_policy": "clamp_to_support",
       "runtime_clip_policy": "active_band_p05_p95",
@@ -131,7 +131,7 @@
     "zero_power_rows": 0,
     "train_rows": 97820,
     "eval_rows": 6546,
-    "validation_overlap_rows": 506,
+    "validation_overlap_rows": 276,
     "active_rows": 16849,
     "low_rows": 87517,
     "high_power_rows": null,
@@ -143,8 +143,8 @@
     "train_time_end": "2026-10-27T23:59:00",
     "eval_time_start": "2026-07-24T09:11:00",
     "eval_time_end": "2026-09-12T17:44:00",
-    "validation_overlap_time_start": "2026-07-24T09:11:00",
-    "validation_overlap_time_end": "2026-09-12T17:44:00",
+    "validation_overlap_time_start": "2026-10-11T14:29:00",
+    "validation_overlap_time_end": "2026-10-24T15:38:00",
     "p05_W": 3.639555,
     "p50_W": 3.692421,
     "p95_W": 11.99597,

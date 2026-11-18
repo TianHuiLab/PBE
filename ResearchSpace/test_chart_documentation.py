@@ -459,10 +459,10 @@ class ChartDocumentationTests(unittest.TestCase):
         scs_root = BASE / 'satellites' / 'SCS-01-01'
         yj_root = BASE / 'satellites' / 'YJ-3D'
         required = [
-            scs_root / 'power_model/batch_validation_summary.json',
-            scs_root / 'power_model/solar_power_model.json',
-            yj_root / 'power_model/load_aware_comparison_summary.json',
-            yj_root / 'power_model/unit_task_validation_summary.json',
+            scs_root / 'power_model/chronological_holdout_summary.json',
+            scs_root / 'power_model/chronological_split_summary.json',
+            yj_root / 'power_model/chronological_holdout_summary.json',
+            yj_root / 'power_model/chronological_split_summary.json',
         ]
         if not all(path.is_file() for path in required):
             self.skipTest('需要两星第二阶段机器可读摘要')
@@ -472,35 +472,30 @@ class ChartDocumentationTests(unittest.TestCase):
         self.assertNotIn('id="phase2-yj-3d"', scs_html)
         self.assertIn('id="phase2-yj-3d"', yj_html)
         self.assertNotIn('id="phase2-scs-01-01"', yj_html)
-        self.assertIn('25 个冻结快照窗口', scs_html)
-        self.assertIn('历史逐分钟背景回放', scs_html)
+        self.assertIn('前面时间训练，后面时间测试', scs_html)
+        self.assertIn('没有随机抽样', scs_html)
+        self.assertIn('2026-09-04T00:00:00', scs_html)
+        self.assertIn('2026-10-09T00:00:00', yj_html)
         self.assertIn(
             'href="stage2_testset/evaluation_summary.json"', scs_html)
         self.assertIn(
-            'href="power_model/extended_data_coverage.json"', scs_html)
-        yj_evaluation = self.module.phase2_json(
-            yj_root / 'stage2_testset/evaluation_summary.json')
-        expected_task_total = sum(
-            int(case.get('task_count', 0))
-            for case in yj_evaluation['cases'])
-        self.assertIn(
-            f'{expected_task_total} 条物理单机历史任务', yj_html)
-        self.assertIn('条件 SOC / 任务规划级', scs_html)
-        self.assertIn('本页指标不能用于两星“谁更准”的排名', yj_html)
+            'href="power_model/chronological_split_summary.json"', scs_html)
+        self.assertIn('href="unit_training/manifest.json"', yj_html)
+        self.assertIn('满电段限制', yj_html)
         self.assertNotIn('飞行级 SOC/SOH 已验证', scs_html + yj_html)
 
         expected = {
-            'scs': ({'scs-solar-cv', 'scs-soc-scatter'}, scs_html, scs_root),
-            'yj': ({'yj-solar-cv', 'yj-target-soc-ab',
-                    'yj-soc-errors', 'yj-solar-errors'}, yj_html, yj_root),
+            'scs': (scs_html, scs_root),
+            'yj': (yj_html, yj_root),
         }
-        for name, (chart_ids, html, page_root) in expected.items():
-            charts = re.findall(
-                r'<svg[^>]*data-phase2-chart="([^"]+)"[\s\S]*?</svg>', html)
-            self.assertEqual(set(charts), chart_ids, name)
-            for svg in re.findall(
-                    r'<svg[^>]*data-phase2-chart="[^"]+"[\s\S]*?</svg>', html):
-                ET.fromstring(svg)
+        for name, (html, page_root) in expected.items():
+            self.assertEqual(
+                html.count('data-chronological-case-chart='), 1, name)
+            svg = re.search(
+                r'<svg[^>]*data-chronological-case-chart='
+                r'"soc-predicted-vs-observed"[\s\S]*?</svg>', html)
+            self.assertIsNotNone(svg, name)
+            ET.fromstring(svg.group())
             for href in set(re.findall(r'href="([^"]+)"', html)):
                 if href.startswith('#'):
                     continue
@@ -563,31 +558,20 @@ class ChartDocumentationTests(unittest.TestCase):
             for selector in ('id="stage2-audit"',
                              'id="stage2-audit-overview"',
                              'id="stage2-audit-metrics"',
-                             'href="power_model/stage2_manifest.json"',
-                             'href="power_model/stage2_audit.json"',
+                             'href="power_model/chronological_holdout_summary.json"',
+                             'href="power_model/chronological_split_summary.json"',
+                             'href="stage2_testset/evaluation_summary.json"',
                              'href="stage2_testset/manifest.json"',
                              'href="unit_training/manifest.json"',
                              'href="unit_training/README.md"'):
                 self.assertTrue(selector in html, f'{satellite}: {selector}')
-            if satellite == 'YJ':
-                for selector in ('id="stage2-audit-saturation"',
-                                 'id="stage2-audit-background"',
-                                 'id="stage2-audit-ab"',
-                                 'id="stage2-audit-solar-structure"',
-                                 'id="stage2-audit-bcr"'):
-                    self.assertTrue(selector in html, selector)
-            else:
-                self.assertNotIn('id="stage2-audit-saturation"', html)
-                for selector in (
-                    'active/high 与运行截断',
-                    'power_level: "high"',
-                    '二阶候选因支撑区间非单调被拒绝',
-                    'high 层通道',
-                    'id="scs-unit-model-audit"',
-                    '筛选上限覆盖',
-                    '所有分档样本数现覆盖全部有效样本',
-                ):
-                    self.assertTrue(selector in html, f'{satellite}: {selector}')
+            for selector in (
+                    '时序前推验证',
+                    '后段测试指标',
+                    '日期聚类 95% 区间',
+                    '模型版本与可追溯文件',
+                    '误差越小越好'):
+                self.assertTrue(selector in html, f'{satellite}: {selector}')
 
     def test_stage2_reports_show_representative_input_output_and_soc_curve(self):
         cases = (
@@ -602,20 +586,15 @@ class ChartDocumentationTests(unittest.TestCase):
             html = page.read_text(encoding='utf-8')
             for selector in (
                     'id="stage2-case"',
-                    'id="stage2-case-input"',
-                    'id="stage2-case-output"',
                     'data-stage2-case-chart="soc-predicted-vs-observed"'):
                 self.assertTrue(selector in html, f'{label}: {selector}')
             self.assertIn('预测 SOC', html)
             self.assertIn('实际条件 SOC', html)
-            self.assertIn('模型输入', html)
-            self.assertIn('模型输出', html)
+            self.assertIn('逐窗口结果', html)
+            self.assertIn('代表案例', html)
             if label == 'YJ':
-                self.assertTrue(
-                    '使用历史提取的15条任务' in html, 'YJ task-aware case')
                 self.assertTrue('TMEA006' in html, 'YJ current integration')
-                self.assertTrue('V-SOC 端点' in html, 'YJ V-SOC crosscheck')
-                self.assertIn('红色虚线 = V-SOC 端点 72.737%', html)
+                self.assertIn('满电段限制', html)
                 chart_match = re.search(
                     r'<svg[^>]*data-stage2-case-chart='
                     r'"soc-predicted-vs-observed"[\s\S]*?</svg>', html)
@@ -623,15 +602,9 @@ class ChartDocumentationTests(unittest.TestCase):
                 chart_root = ET.fromstring(chart_match.group())
                 self.assertEqual(
                     len(chart_root.findall(f'.//{SVG}path')), 2)
-                self.assertTrue(any(
-                    line.get('stroke') == '#dc4667'
-                    for line in chart_root.findall(f'.//{SVG}line')))
             else:
-                self.assertTrue(
-                    '2条历史提取任务' in html, 'SCS task-aware case')
-                self.assertTrue(
-                    '不提供太阳阵功率' in html, 'SCS simplified contract')
-                self.assertTrue('phase_segments' in html, 'SCS phase input')
+                self.assertIn('TMD019', html)
+                self.assertIn('设计 V-SOC 曲线', html)
 
 
 if __name__ == '__main__':

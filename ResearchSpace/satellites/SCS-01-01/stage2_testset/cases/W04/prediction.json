@@ -11,52 +11,48 @@
     "model_code_sha256": "6f1ac16f27aff426987d84bd4bcd34ba980128f9fb1e8199d9c42f7632ff289c"
   },
   "window": {
-    "start": "2025-12-28T14:37:00+08:00",
-    "end": "2025-12-28T14:49:00+08:00",
-    "duration_hours": 0.2,
+    "start": "2026-10-24T20:56:00+08:00",
+    "end": "2026-10-24T21:07:00+08:00",
+    "duration_hours": 0.183333,
     "step_seconds_max": 60
   },
   "initial_state": {
-    "time": "2025-12-28T14:37:00+08:00",
-    "soc": 0.914815,
+    "time": "2026-10-24T20:56:00+08:00",
+    "soc": 0.830159,
     "soc_source": "battery_voltage_mapped_by_v_soc_curve",
-    "battery_voltage_V": 28.39,
-    "remaining_Ah": 59.462963,
-    "remaining_energy_nominal_kWh": 1.664963
+    "battery_voltage_V": 27.79,
+    "remaining_Ah": 53.960317,
+    "remaining_energy_nominal_kWh": 1.510889
   },
   "target_end_state": {
-    "time": "2025-12-28T14:49:00+08:00",
-    "soc": 0.947821,
-    "remaining_Ah": 61.608378,
-    "remaining_energy_nominal_kWh": 1.725035,
-    "available_to_soc_floor_Ah": 58.358378,
-    "available_to_soc_floor_nominal_kWh": 1.634035,
-    "battery_voltage_from_v_soc_V": 28.746469,
-    "soc_half_spread_from_power_models": 0.000475
+    "time": "2026-10-24T21:07:00+08:00",
+    "soc": 0.807808,
+    "remaining_Ah": 52.507502,
+    "remaining_energy_nominal_kWh": 1.47021,
+    "available_to_soc_floor_Ah": 49.257502,
+    "available_to_soc_floor_nominal_kWh": 1.37921,
+    "battery_voltage_from_v_soc_V": 27.649189,
+    "soc_half_spread_from_power_models": 0.000122
   },
   "minimum_state": {
-    "soc": 0.914815,
-    "time": "2025-12-28T14:37:00+08:00",
-    "remaining_Ah": 59.462963
+    "soc": 0.807808,
+    "time": "2026-10-24T21:07:00+08:00",
+    "remaining_Ah": 52.507502
   },
   "energy": {
-    "solar_to_bus_kWh": 0.079082,
-    "load_kWh": 0.017152,
-    "battery_charge_bus_kWh": 0.061929,
-    "battery_discharge_stored_kWh": 0.0,
+    "solar_to_bus_kWh": 0.0,
+    "load_kWh": 0.039458,
+    "battery_charge_bus_kWh": 0.0,
+    "battery_discharge_stored_kWh": 0.040679,
     "unserved_energy_at_floor_kWh": 0.0,
-    "model_power_empirical_spread_kWh": 0.000865,
+    "model_power_empirical_spread_kWh": 0.000222,
     "unit_energy_kWh": {
-      "laser_processor_1": 0.006382,
-      "reaction_wheel_1": 0.000431,
-      "reaction_wheel_2": 0.00055,
-      "reaction_wheel_3": 0.000568
+      "reaction_wheel_1": 0.000411,
+      "reaction_wheel_4": 0.000356
     },
     "unit_model_power_empirical_spread_kWh": {
-      "laser_processor_1": 0.00055,
-      "reaction_wheel_1": 0.000119,
-      "reaction_wheel_2": 0.000515,
-      "reaction_wheel_3": 0.000406
+      "reaction_wheel_1": 0.000144,
+      "reaction_wheel_4": 0.000169
     }
   },
   "limits": {
@@ -101,39 +97,37 @@
     "task_semantics": "run_mode applies on [start,end); after_mode applies from end until the next task for that unit or prediction end; omitted after_mode restores the current telemetry-derived power"
   },
   "derived_state": {
-    "snapshot_time": "2025-12-28T14:37:00+08:00",
-    "battery_voltage_V": 28.39,
-    "bus_voltage_V": 28.6,
-    "total_load_W": 85.5712,
-    "phase": "日照",
+    "snapshot_time": "2026-10-24T20:56:00+08:00",
+    "battery_voltage_V": 27.79,
+    "bus_voltage_V": 27.6,
+    "total_load_W": 243.432,
+    "phase": "地影",
     "current_task_unit_power_W": {
-      "laser_processor_1": 34.034,
-      "reaction_wheel_1": 1.716,
-      "reaction_wheel_2": 1.716,
-      "reaction_wheel_3": 2.002
+      "reaction_wheel_1": 16.19292,
+      "reaction_wheel_4": 16.19292
     },
-    "background_load_W": 46.10320000000001,
+    "background_load_W": 211.04616,
     "solar_source": "historical_polynomial",
     "solar_bus_transfer_efficiency": 1.0,
     "solar_load_following_charge_margin_W": null,
     "solar_provider_file": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\SCS-01-01\\power_model\\batch_validation_holdout_solar_model.json",
-    "solar_provider_file_sha256": "4a6b9babe85a07a70c9aa4a382e85aa5a0cafa5ec53df5cb6a03bd7e39e7c590",
+    "solar_provider_file_sha256": "6fb79bf8a973bfa86217618b1386d5379bcf19952ca463b83190498f290e216f",
     "phase_segments": [
       {
-        "start": "2025-12-28T14:37:00+08:00",
-        "end": "2025-12-28T14:49:00+08:00",
-        "phase": "sun"
+        "start": "2026-10-24T20:56:00+08:00",
+        "end": "2026-10-24T21:07:00+08:00",
+        "phase": "eclipse"
       }
     ]
   },
   "snapshot": {
     "provider": "SCS historical exact-minute snapshot",
-    "selected_time": "2025-12-28T14:37:00"
+    "selected_time": "2026-10-24T20:56:00"
   },
   "evaluation": {
-    "target_soc_error_pp": 2.889507407407393,
-    "remaining_Ah_error": 1.8781798148148054,
-    "solar_energy_relative_error_pct": 101.27138725353069,
-    "load_energy_relative_error_pct": 0.5008303095941499
+    "target_soc_error_pp": 0.9236571428571665,
+    "remaining_Ah_error": 0.6003771428571583,
+    "solar_energy_relative_error_pct": -100.0,
+    "load_energy_relative_error_pct": -12.150768505601617
   }
 }

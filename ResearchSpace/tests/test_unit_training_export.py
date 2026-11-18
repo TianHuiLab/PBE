@@ -86,7 +86,7 @@ class UnitTrainingExportTests(unittest.TestCase):
         manifest = json.loads(
             self.scs["manifest"].read_text(encoding="utf-8"))
         self.assertTrue(manifest["has_independent_unit_holdout"])
-        self.assertEqual(len(manifest["excluded_dates"]), 16)
+        self.assertEqual(len(manifest["excluded_dates"]), 63)
         readme = (self.scs["root"] / "README.md").read_text(encoding="utf-8")
         self.assertNotIn("当前没有独立单机留出", readme)
         self.assertIn("整日留出日期未进入", readme)
@@ -104,6 +104,10 @@ class UnitTrainingExportTests(unittest.TestCase):
         self.assertFalse(train_dates & excluded)
         self.assertTrue(eval_dates)
         self.assertTrue(eval_dates <= excluded)
+        self.assertLess(
+            pd.to_datetime(train["timestamp"]).max(),
+            pd.to_datetime(evaluation["timestamp"]).min(),
+        )
         overlap = pd.read_csv(
             base / "validation_overlap.csv", encoding="utf-8-sig")
         self.assertGreater(len(overlap), 0)

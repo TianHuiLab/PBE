@@ -3,12 +3,12 @@
   "case_id": "W01",
   "satellite_id": "SCS-01-01",
   "split": "validation",
-  "season": "DJF",
+  "season": "SON",
   "duration_band": "short",
-  "load_band": "medium",
+  "load_band": "high",
   "duration_minutes": 10,
-  "task_count": 0,
-  "task_state": "no_stable_state_change",
+  "task_count": 2,
+  "task_state": "stable_transitions_extracted",
   "task_units_unavailable_at_start": [
     "electric_propulsion_b",
     "microwave_1a"
@@ -18,6 +18,6 @@
   "solar_power": "computed_by_holdout_degree3_model",
   "evaluation_mode": "frozen_snapshot",
   "background_policy": "window_start_snapshot",
-  "unit_model_split": "date_grouped_holdout",
+  "unit_model_split": "chronological_holdout",
   "label_artifact": "observed_soc.csv"
 }

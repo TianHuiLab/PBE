@@ -5,17 +5,17 @@
     {
       "unit_id": "electric_propulsion_a",
       "active_threshold_W": 4.711,
-      "high_threshold_W": 55.787001,
+      "high_threshold_W": 36.304891,
       "active_power_W": 6.44,
-      "high_power_W": 215.194928,
+      "high_power_W": 186.050394,
       "low_power_W": 2.982
     },
     {
       "unit_id": "electric_propulsion_b",
       "active_threshold_W": 10.342,
-      "high_threshold_W": 55.787001,
+      "high_threshold_W": 54.924832,
       "active_power_W": 13.916,
-      "high_power_W": 215.194928,
+      "high_power_W": 208.68,
       "low_power_W": 6.768
     },
     {
@@ -28,9 +28,9 @@
     },
     {
       "unit_id": "router_main",
-      "active_threshold_W": 13.8895,
+      "active_threshold_W": 13.873828,
       "high_threshold_W": null,
-      "active_power_W": 27.495,
+      "active_power_W": 27.463656,
       "high_power_W": null,
       "low_power_W": 0.284
     },
@@ -68,25 +68,25 @@
     },
     {
       "unit_id": "microwave_1a",
-      "active_threshold_W": 74.629,
+      "active_threshold_W": 74.64295,
       "high_threshold_W": null,
       "active_power_W": 91.448,
       "high_power_W": null,
-      "low_power_W": 57.81
+      "low_power_W": 57.8379
     },
     {
       "unit_id": "microwave_1b",
-      "active_threshold_W": 3.39,
+      "active_threshold_W": 3.402,
       "high_threshold_W": null,
-      "active_power_W": 5.36,
+      "active_power_W": 5.384,
       "high_power_W": null,
       "low_power_W": 1.42
     },
     {
       "unit_id": "microwave_2a",
-      "active_threshold_W": 30.017892,
+      "active_threshold_W": 30.008762,
       "high_threshold_W": null,
-      "active_power_W": 59.183784,
+      "active_power_W": 59.165525,
       "high_power_W": null,
       "low_power_W": 0.852
     },
@@ -100,9 +100,9 @@
     },
     {
       "unit_id": "laser_processor_1",
-      "active_threshold_W": 36.243,
+      "active_threshold_W": 36.292,
       "high_threshold_W": null,
-      "active_power_W": 42.742,
+      "active_power_W": 42.84,
       "high_power_W": null,
       "low_power_W": 29.744
     },
@@ -116,43 +116,43 @@
     },
     {
       "unit_id": "reaction_wheel_1",
-      "active_threshold_W": 2.38353,
+      "active_threshold_W": 2.29515,
       "high_threshold_W": null,
-      "active_power_W": 3.06306,
+      "active_power_W": 2.8863,
       "high_power_W": null,
       "low_power_W": 1.704
     },
     {
       "unit_id": "reaction_wheel_2",
-      "active_threshold_W": 3.792,
+      "active_threshold_W": 3.592595,
       "high_threshold_W": null,
-      "active_power_W": 5.88,
+      "active_power_W": 5.48119,
       "high_power_W": null,
       "low_power_W": 1.704
     },
     {
       "unit_id": "reaction_wheel_3",
-      "active_threshold_W": 3.41027,
+      "active_threshold_W": 3.33877,
       "high_threshold_W": null,
-      "active_power_W": 5.11654,
+      "active_power_W": 4.97354,
       "high_power_W": null,
       "low_power_W": 1.704
     },
     {
       "unit_id": "reaction_wheel_4",
-      "active_threshold_W": 2.410001,
+      "active_threshold_W": 2.375,
       "high_threshold_W": null,
-      "active_power_W": 3.124,
+      "active_power_W": 3.058,
       "high_power_W": null,
-      "low_power_W": 1.696002
+      "low_power_W": 1.692
     },
     {
       "unit_id": "cxpd_payload",
-      "active_threshold_W": 12.912,
+      "active_threshold_W": 12.907,
       "high_threshold_W": null,
       "active_power_W": 24.424,
       "high_power_W": null,
-      "low_power_W": 1.4
+      "low_power_W": 1.39
     },
     {
       "unit_id": "science_payload",
@@ -178,7 +178,7 @@
     },
     {
       "unit_id": "uplink",
-      "active_power_W": 9.27792
+      "active_power_W": 9.3024
     },
     {
       "unit_id": "fiber_gyro",

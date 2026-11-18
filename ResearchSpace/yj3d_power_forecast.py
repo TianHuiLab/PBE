@@ -216,13 +216,15 @@ def calibrate_load_aware_solar_model(
         target_definition: dict,
         max_gap_minutes: float = 5.0,
         feature_policy: str | None = None,
+        exclude_dates: list[str] | tuple[str, ...] | None = None,
 ) -> dict:
     """Fit a time-linear BCR model with future load/task-state features."""
     path = Path(result_csv)
     baseline = calibrate_solar_power_model(
         path, satellite_id="YJ-3D",
         target_definition=target_definition,
-        target_column="P_solar_target")
+        target_column="P_solar_target",
+        exclude_dates=exclude_dates)
     frame = pd.read_csv(path)
     required = {
         "t", "phase", "P_load", "P_solar_target",
@@ -235,6 +237,17 @@ def calibrate_load_aware_solar_model(
     if frame["t"].isna().any() or frame["t"].duplicated().any():
         raise ValueError("负载感知太阳阵训练时间含无效或重复值")
     frame = frame.sort_values("t").reset_index(drop=True)
+    if exclude_dates:
+        excluded = {
+            pd.Timestamp(value).strftime("%Y-%m-%d")
+            for value in exclude_dates
+            if str(value).strip()
+        }
+        frame = frame.loc[
+            ~frame["t"].dt.strftime("%Y-%m-%d").isin(excluded)
+        ].reset_index(drop=True)
+        if frame.empty:
+            raise ValueError("排除验证日期后负载感知太阳阵训练数据为空")
     phase = frame["phase"].astype(str).str.strip().map({
         "日照": "sun", "阳照": "sun", "阳照区": "sun", "sun": "sun",
         "地影": "eclipse", "阴影": "eclipse", "阴影区": "eclipse",
@@ -1006,6 +1019,7 @@ def build_yj3d_power_artifacts(
         unit_minute_csv: str | Path,
         unit_model_json: str | Path,
         output_dir: str | Path,
+        exclude_dates: list[str] | tuple[str, ...] | None = None,
 ) -> tuple[dict, dict]:
     (profile_dir, power_minute_csv, bcr_minute_csv,
      unit_minute_csv, unit_model_json, output_dir) = (
@@ -1049,6 +1063,7 @@ def build_yj3d_power_artifacts(
         training_path,
         target_definition=target_definition,
         feature_policy="time_plus_load",
+        exclude_dates=exclude_dates,
     )
     model["bus_transfer_efficiency"] = 1.0
     model["bus_transfer_efficiency_model"] = {
@@ -1107,6 +1122,7 @@ def main() -> int:
     solar.add_argument("--unit-minute", type=Path, required=True)
     solar.add_argument("--unit-model", type=Path, required=True)
     solar.add_argument("--out-dir", type=Path, required=True)
+    solar.add_argument("--exclude-dates-file", type=Path)
     args = parser.parse_args()
     if args.command == "fetch-units":
         output = args.out_dir / "unit_power_minute.csv"
@@ -1119,10 +1135,16 @@ def main() -> int:
             args.profile_dir, output, chunk_days=args.chunk_days)
         print(f"已保存 {len(frame)} 行 BCR输出分钟数据: {output}")
     else:
+        from unit_power_model import load_excluded_dates
+        exclude_dates = (
+            load_excluded_dates(args.exclude_dates_file)
+            if args.exclude_dates_file else []
+        )
         model, curve = build_yj3d_power_artifacts(
             args.profile_dir, args.power_minute,
             args.bcr_minute, args.unit_minute,
-            args.unit_model, args.out_dir)
+            args.unit_model, args.out_dir,
+            exclude_dates=exclude_dates)
         print(
             f"太阳阵模型 degree={model['selected_degree']}，"
             f"CV RMSE={model['cross_validation']['selected_rmse_W']} W；"

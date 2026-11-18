@@ -11,65 +11,55 @@
     "model_code_sha256": "6f1ac16f27aff426987d84bd4bcd34ba980128f9fb1e8199d9c42f7632ff289c"
   },
   "window": {
-    "start": "2026-08-05T17:02:00+08:00",
-    "end": "2026-08-05T17:58:00+08:00",
-    "duration_hours": 0.933333,
+    "start": "2026-10-22T00:24:00+08:00",
+    "end": "2026-10-22T01:09:00+08:00",
+    "duration_hours": 0.75,
     "step_seconds_max": 60
   },
   "initial_state": {
-    "time": "2026-08-05T17:02:00+08:00",
+    "time": "2026-10-22T00:24:00+08:00",
     "soc": 1.0,
     "soc_source": "battery_voltage_mapped_by_v_soc_curve",
-    "battery_voltage_V": 28.732094,
+    "battery_voltage_V": 28.75523052941176,
     "remaining_Ah": 37.69,
     "remaining_energy_nominal_kWh": 0.952426
   },
   "target_end_state": {
-    "time": "2026-08-05T17:58:00+08:00",
+    "time": "2026-10-22T01:09:00+08:00",
     "soc": 1.0,
     "remaining_Ah": 37.69,
     "remaining_energy_nominal_kWh": 0.952426,
     "available_to_soc_floor_Ah": 37.69,
     "available_to_soc_floor_nominal_kWh": 0.952426,
     "battery_voltage_from_v_soc_V": 28.18,
-    "soc_half_spread_from_power_models": 0.000993
+    "soc_half_spread_from_power_models": 0.00095
   },
   "minimum_state": {
     "soc": 1.0,
-    "time": "2026-08-05T17:02:00+08:00",
+    "time": "2026-10-22T00:24:00+08:00",
     "remaining_Ah": 37.69
   },
   "energy": {
-    "solar_to_bus_kWh": 0.107596,
-    "load_kWh": 0.101732,
+    "solar_to_bus_kWh": 0.080686,
+    "load_kWh": 0.073378,
     "battery_charge_bus_kWh": 0.0,
     "battery_discharge_stored_kWh": 0.0,
     "unserved_energy_at_floor_kWh": 0.0,
-    "model_power_empirical_spread_kWh": 0.000946,
+    "model_power_empirical_spread_kWh": 0.000904,
     "unit_energy_kWh": {
-      "pl13": 0.004137,
-      "pl17": 0.005096,
-      "pl19": 0.006774,
-      "pl27": 0.00194,
-      "heater_battery_main": 0.007343,
-      "heater_star_a_main": 0.000113,
-      "heater_star_b_main": 0.005318,
-      "heater_propulsion_main": 0.005136
+      "pl19": 0.002571,
+      "heater_battery_main": 0.006517,
+      "heater_star_b_main": 0.0047
     },
     "unit_model_power_empirical_spread_kWh": {
-      "pl13": 0.000112,
-      "pl17": 3.1e-05,
-      "pl19": 0.00089,
-      "pl27": 5.7e-05,
-      "heater_battery_main": 0.0001,
-      "heater_star_a_main": 0.0,
-      "heater_star_b_main": 0.000275,
-      "heater_propulsion_main": 4e-06
+      "pl19": 0.000866,
+      "heater_battery_main": 0.000124,
+      "heater_star_b_main": 0.000229
     }
   },
   "limits": {
     "floor_limited_seconds": 0.0,
-    "ceiling_limited_seconds": 3360.0
+    "ceiling_limited_seconds": 2700.0
   },
   "assumptions": {
     "battery_capacity_Ah": 37.69,
@@ -109,48 +99,43 @@
     "task_semantics": "run_mode applies on [start,end); after_mode applies from end until the next task for that unit or prediction end; omitted after_mode restores the current telemetry-derived power"
   },
   "derived_state": {
-    "snapshot_time": "2026-08-05T17:02:00+08:00",
-    "battery_voltage_V": 28.732094,
-    "bus_voltage_V": 28.446003,
-    "total_load_W": 170.92749090928478,
+    "snapshot_time": "2026-10-22T00:24:00+08:00",
+    "battery_voltage_V": 28.75523052941176,
+    "bus_voltage_V": 28.474774470588237,
+    "total_load_W": 115.27826976120244,
     "phase": "日照",
     "current_task_unit_power_W": {
-      "heater_battery_main": 0.119899902645,
-      "heater_propulsion_main": 9.813330560942996,
-      "heater_star_a_main": 0.122687610939,
-      "heater_star_b_main": 9.014481458693998,
-      "pl13": 16.784003030600182,
-      "pl17": 12.160330570483438,
-      "pl19": 29.02465225955283,
-      "pl27": 23.307398204845075
+      "heater_battery_main": 24.219019544208624,
+      "heater_star_b_main": 9.026006594445503,
+      "pl19": 2.579804516354121
     },
-    "background_load_W": 70.58070731058227,
+    "background_load_W": 79.4534391061942,
     "solar_source": "historical_polynomial",
     "solar_bus_transfer_efficiency": 1.0,
     "solar_load_following_charge_margin_W": null,
-    "solar_provider_file": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\solar_power_model_holdout_20260728.json",
-    "solar_provider_file_sha256": "1ad8202a46023effd6ce44046982b69e52bc3019b19f46d8829067c00d755ad4",
+    "solar_provider_file": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\solar_power_model.json",
+    "solar_provider_file_sha256": "3a0f2cdd93f87a3cb554a032cfe429abc0d316b6344c400bba61fcf1daeab907",
     "phase_segments": [
       {
-        "start": "2026-08-05T17:02:00+08:00",
-        "end": "2026-08-05T17:58:00+08:00",
+        "start": "2026-10-22T00:24:00+08:00",
+        "end": "2026-10-22T01:09:00+08:00",
         "phase": "sun"
       }
     ]
   },
   "snapshot": {
     "provider": "YJ3DHistoricalSnapshotProvider",
-    "selected_time_beijing": "2026-08-05T17:02:00"
+    "selected_time_beijing": "2026-10-22T00:24:00"
   },
   "evaluation": {
-    "target_soc_error_pp": 0.0,
-    "remaining_Ah_error": 0.0,
-    "target_soc_error_raw_pp": 0.0,
-    "remaining_Ah_error_raw": 0.0,
-    "target_soc_error_valid_intervals_only_pp": 0.0,
-    "solar_energy_relative_error_pct": -10.30438860744617,
-    "solar_energy_relative_error_raw_pct": -10.30438860744617,
-    "load_energy_relative_error_pct": -3.8887834694218317,
-    "load_energy_relative_error_raw_pct": -3.8887834694218317
+    "target_soc_error_pp": 0.04237477668034728,
+    "remaining_Ah_error": 0.01597105333082289,
+    "target_soc_error_raw_pp": 0.04237477668034728,
+    "remaining_Ah_error_raw": 0.01597105333082289,
+    "target_soc_error_valid_intervals_only_pp": 0.04237477668034728,
+    "solar_energy_relative_error_pct": 0.5708948263910085,
+    "solar_energy_relative_error_raw_pct": 0.5708948263910085,
+    "load_energy_relative_error_pct": -5.232132523886325,
+    "load_energy_relative_error_raw_pct": -5.232132523886325
   }
 }

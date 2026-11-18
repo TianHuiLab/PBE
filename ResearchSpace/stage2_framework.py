@@ -196,6 +196,12 @@ def write_validation_split(profile_root, *, satellite_id, dates, source):
         raise ValueError("验证日期不能为空")
     path = root / "power_model" / "validation_split.json"
     path.parent.mkdir(parents=True, exist_ok=True)
+    previous = {}
+    if path.is_file():
+        try:
+            previous = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous = {}
     document = {
         "schema_version": SCHEMA_VERSION,
         "satellite_id": satellite_id,
@@ -205,6 +211,29 @@ def write_validation_split(profile_root, *, satellite_id, dates, source):
         "dates": normalized,
         "source": str(source),
     }
+    for key in (
+        "split_protocol",
+        "train_fraction_target",
+        "calendar_boundary_policy",
+        "cutoff",
+        "train_start",
+        "train_end_inclusive",
+        "test_start",
+        "test_end_inclusive",
+        "source_rows",
+        "train_rows",
+        "test_rows",
+        "train_dates",
+        "test_dates",
+        "test_fraction_calendar",
+        "test_fraction_observed",
+        "source_sha256",
+        "date_overlap_count",
+        "random_sampling",
+        "missing_policy",
+    ):
+        if key in previous:
+            document[key] = previous[key]
     temp = path.with_name(path.name + ".tmp")
     temp.write_text(
         json.dumps(document, ensure_ascii=False, indent=2),

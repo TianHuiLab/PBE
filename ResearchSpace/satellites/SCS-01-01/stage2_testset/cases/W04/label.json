@@ -3,15 +3,15 @@
   "case_id": "W04",
   "satellite_id": "SCS-01-01",
   "window": {
-    "start": "2025-12-28T14:37:00+08:00",
-    "end": "2025-12-28T14:49:00+08:00"
+    "start": "2026-10-24T20:56:00+08:00",
+    "end": "2026-10-24T21:07:00+08:00"
   },
   "observed": {
-    "target_soc_pct": 91.8925925925926,
-    "remaining_Ah": 59.73018518518519,
-    "remaining_energy_nominal_kWh": 1.6724451851851854,
-    "solar_energy_kWh": 0.03929122816666667,
-    "load_energy_kWh": 0.01706652566666667
+    "target_soc_pct": 79.85714285714283,
+    "remaining_Ah": 51.907142857142844,
+    "remaining_energy_nominal_kWh": 1.4533999999999996,
+    "solar_energy_kWh": 0.044915589275833334,
+    "load_energy_kWh": 0.044915589275833334
   },
   "label_quality": {
     "soc_reference": "v_soc_minute_mapping",
@@ -19,10 +19,10 @@
     "usable_for_trend": true,
     "qc_status": "pass",
     "soc_qc_status": "pass",
-    "solar_qc_status": "pass",
+    "solar_qc_status": "not_applicable",
     "load_qc_status": "pass",
     "quality_reasons": {},
-    "solar_energy_applicability": "sunlight_proxy",
+    "solar_energy_applicability": "not_applicable_eclipse",
     "solar_energy_reference": "scheme_b_proxy",
     "load_energy_reference": "tmd018_minute_power",
     "notes": "SOC为TMD019逐分钟电压映射；方案B太阳能量与TMD018负载均为条件参考，不是独立硬件真值"

@@ -188,7 +188,7 @@ class Stage2FrameworkIntegrationTests(unittest.TestCase):
             summary["primary"]["evaluation_mode"], "frozen_snapshot")
         self.assertEqual(
             summary["primary"]["unit_model_split"],
-            "date_grouped_holdout",
+            "chronological_holdout",
         )
         self.assertEqual(manifest["evaluation_summary"],
                          "evaluation_summary.json")
@@ -196,13 +196,13 @@ class Stage2FrameworkIntegrationTests(unittest.TestCase):
             summary["subsets"]["all"]["metrics"][
                 "soc_abs_error_pp"
             ]["n_cases"],
-            25,
+            5,
         )
-        self.assertEqual(summary["subsets"]["sun"]["n_cases"], 19)
-        self.assertEqual(summary["subsets"]["eclipse"]["n_cases"], 6)
-        self.assertEqual(summary["subsets"]["qc_clean"]["n_cases"], 25)
+        self.assertEqual(summary["subsets"]["sun"]["n_cases"], 3)
+        self.assertEqual(summary["subsets"]["eclipse"]["n_cases"], 2)
+        self.assertEqual(summary["subsets"]["qc_clean"]["n_cases"], 5)
 
-    def test_scs_unit_model_and_validation_split_use_the_same_16_dates(self):
+    def test_scs_unit_model_and_validation_split_use_chronological_dates(self):
         root = BASE / "satellites" / "SCS-01-01"
         split = load_validation_split(root)
         model = json.loads(
@@ -212,7 +212,9 @@ class Stage2FrameworkIntegrationTests(unittest.TestCase):
             (root / "stage2_testset" / "cases" / "W01" /
              "metadata.json").read_text(encoding="utf-8"))
 
-        self.assertEqual(len(split["dates"]), 16)
+        self.assertEqual(split["split_protocol"], "chronological_holdout")
+        self.assertEqual(split["cutoff"], "2026-09-04T00:00:00")
+        self.assertEqual(len(split["dates"]), 63)
         self.assertEqual(
             model["training_split"]["excluded_dates"],
             split["dates"],
@@ -224,7 +226,7 @@ class Stage2FrameworkIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(
             metadata["unit_model_split"],
-            "date_grouped_holdout",
+            "chronological_holdout",
         )
 
         solar = json.loads(
@@ -235,8 +237,10 @@ class Stage2FrameworkIntegrationTests(unittest.TestCase):
             solar["training_split"]["excluded_dates"],
             split["dates"],
         )
-        self.assertTrue(
-            solar["training"]["time_end"].startswith("2026-11-05"))
+        self.assertLess(
+            solar["training"]["time_end"],
+            split["cutoff"],
+        )
 
 
 if __name__ == "__main__":
