@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "satellite_id": "SCS-01-01",
+  "timezone": "Asia/Shanghai",
+  "frame": "ECI_J2000_APPROX",
+  "_note": "仅用于进阶入口闭环示例的合成轨道、姿态与太阳阵参数；不是 SCS-01-01 在轨定轨、姿态或阵列标定结果。",
+  "orbit": {
+    "type": "keplerian",
+    "epoch": "2026-11-18T14:00:00+08:00",
+    "semi_major_axis_m": 7078137.0,
+    "eccentricity": 0.0,
+    "inclination_deg": 50.0,
+    "raan_deg": 0.0,
+    "argument_of_perigee_deg": 0.0,
+    "mean_anomaly_at_epoch_deg": 0.0
+  },
+  "sun": {
+    "type": "analytic_low_precision"
+  },
+  "attitude": {
+    "mode": "sun_tracking"
+  },
+  "solar_arrays": [
+    {
+      "id": "synthetic_main_array",
+      "area_m2": 2.2,
+      "cell_efficiency": 0.3,
+      "packing_factor": 0.9,
+      "optical_transmission": 0.95,
+      "mismatch_factor": 0.98,
+      "temperature_factor": 0.95,
+      "degradation_factor": 0.98,
+      "mppt_efficiency": 0.96,
+      "wiring_efficiency": 0.98,
+      "bus_transfer_efficiency": 0.97
+    }
+  ],
+  "shadow": {
+    "model": "angular_disc_overlap_conical",
+    "earth_radius_m": 6378137.0,
+    "sun_radius_m": 695700000.0,
+    "transition_scan_seconds": 1.0,
+    "phase_epsilon": 0.000001
+  },
+  "power": {
+    "solar_constant_W_m2": 1361.1,
+    "load_following_charge_margin_W": null
+  },
+  "calibration": {
+    "mode": "none",
+    "factor": 1.0
+  }
+}

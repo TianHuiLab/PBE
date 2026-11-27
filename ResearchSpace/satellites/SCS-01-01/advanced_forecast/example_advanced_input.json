@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "satellite_id": "SCS-01-01",
+  "timezone": "Asia/Shanghai",
+  "time": "2026-11-18T14:00:00+08:00",
+  "current_state": {
+    "time": "2026-11-18T14:00:00+08:00",
+    "battery_soc": 0.72,
+    "battery_voltage_V": 27.0,
+    "bus_voltage_V": 28.0,
+    "total_load_W": 220.0,
+    "task_unit_power_W": {
+      "compute_nx1_f": 0.278,
+      "science_payload": 2.3115,
+      "router_main": 0.278,
+      "laser_processor_1": 46.3148
+    },
+    "telemetry_phase": "阳照区",
+    "provenance": {
+      "type": "synthetic_current_state_for_example",
+      "note": "当前状态为样例固定值，不来自实时遥测；未来光照不读取该相位。"
+    }
+  },
+  "prediction": {
+    "end": "2026-11-18T15:10:00+08:00",
+    "step_seconds": 60,
+    "tasks": [
+      {
+        "name": "科学载荷数传",
+        "start": "2026-11-18T14:10:00+08:00",
+        "end": "2026-11-18T14:20:00+08:00",
+        "unit": "science_payload",
+        "run_mode": "数传状态",
+        "after_mode": "restore"
+      },
+      {
+        "name": "智算任务A",
+        "start": "2026-11-18T14:18:00+08:00",
+        "end": "2026-11-18T14:32:00+08:00",
+        "unit": "compute_nx1_f",
+        "run_mode": "active",
+        "after_mode": "off"
+      },
+      {
+        "name": "路由转发",
+        "start": "2026-11-18T14:28:00+08:00",
+        "end": "2026-11-18T14:45:00+08:00",
+        "unit": "router_main",
+        "run_mode": "active",
+        "after_mode": "restore"
+      },
+      {
+        "name": "激光处理",
+        "start": "2026-11-18T14:50:00+08:00",
+        "end": "2026-11-18T15:00:00+08:00",
+        "unit": "laser_processor_1",
+        "run_mode": "active",
+        "after_mode": "restore"
+      }
+    ]
+  },
+  "assumptions": {
+    "battery_capacity_Ah": 65.0,
+    "nominal_voltage_V": 28.0,
+    "eta_charge": 0.97,
+    "eta_discharge": 0.97,
+    "soc_floor": 0.05
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-01T21:29:00+08:00",
+  "battery_soc": 0.858174603174603,
+  "battery_voltage_V": 27.9665,
+  "bus_voltage_V": 27.8,
+  "total_load_W": 227.37064000000004,
+  "task_unit_power_W": {
+    "reaction_wheel_1": 2.89398,
+    "reaction_wheel_3": 4.8233,
+    "reaction_wheel_4": 5.39598
+  },
+  "background_load_W": 214.25738000000004,
+  "telemetry_phase": "地影",
+  "provenance": {
+    "source": "energy_v2_result.csv exact start minute",
+    "task_origin": "retrospective_reconstructed_plan"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "pbe-pro-yj3d-soc-floor-40",
+  "benchmark_id": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40",
+  "benchmark_version": "1.0-socfloor40",
+  "display_name": "PBE_Pro YJ-3D 曲线预测基准 v1 · SOC 运营下限 40%",
+  "output_slug": "v1-socfloor40",
+  "satellite_id": "YJ-3D",
+  "scope": "YJ-3D chronological-holdout operational forecast",
+  "soc_floor": 0.4,
+  "rated_capacity_Ah": 37.69,
+  "nominal_voltage_V": 25.27,
+  "floor_energy_kWh": 0.38097052,
+  "eta_charge": 1.0,
+  "eta_discharge": 1.0,
+  "efficiency_status": "provisional_unverified_design_assumption",
+  "comparison_policy": "new_satellite_policy_baseline",
+  "notes": [
+    "40% is an operational planning floor, not a battery design minimum or SOH conclusion.",
+    "The 1.0 charge/discharge efficiencies are provisional design assumptions for YJ-3D and are not validated hardware efficiencies.",
+    "Solar-array availability is BCR output-side bus power and per-step energy; it is not added to battery stored energy.",
+    "The historical YJ-3D design floor of 0% remains unchanged in design_params.json.",
+    "This benchmark is not directly comparable with SCS-01-01 because SOC labels, BCR/solar reference, capacity, voltage, task support and holdout windows differ."
+  ]
+}

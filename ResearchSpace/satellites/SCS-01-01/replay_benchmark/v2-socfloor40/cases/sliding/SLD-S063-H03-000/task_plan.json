@@ -1,0 +1,85 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "electric_propulsion_a": [
+      {
+        "start": "2026-10-17T09:25:00",
+        "end": "2026-10-17T09:26:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-17T09:26:00",
+        "end": "2026-10-17T09:28:00",
+        "mode": "idle"
+      }
+    ],
+    "laser_processor_1": [
+      {
+        "start": "2026-10-17T09:25:00",
+        "end": "2026-10-17T09:27:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-10-17T09:27:00",
+        "end": "2026-10-17T09:28:00",
+        "mode": "active"
+      }
+    ],
+    "reaction_wheel_1": [
+      {
+        "start": "2026-10-17T09:25:00",
+        "end": "2026-10-17T09:27:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-10-17T09:27:00",
+        "end": "2026-10-17T09:28:00",
+        "mode": "active"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-10-17T09:25:00",
+      "end": "2026-10-17T09:26:00",
+      "unit": "electric_propulsion_a",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-17T09:26:00",
+      "end": "2026-10-17T09:28:00",
+      "unit": "electric_propulsion_a",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-17T09:25:00",
+      "end": "2026-10-17T09:27:00",
+      "unit": "laser_processor_1",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-17T09:27:00",
+      "end": "2026-10-17T09:28:00",
+      "unit": "laser_processor_1",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-17T09:25:00",
+      "end": "2026-10-17T09:27:00",
+      "unit": "reaction_wheel_1",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-17T09:27:00",
+      "end": "2026-10-17T09:28:00",
+      "unit": "reaction_wheel_1",
+      "run_mode": "active",
+      "after_mode": "active"
+    }
+  ]
+}

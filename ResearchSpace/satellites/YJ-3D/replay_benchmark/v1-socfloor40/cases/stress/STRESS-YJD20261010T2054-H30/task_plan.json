@@ -1,0 +1,159 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "pl17": [
+      {
+        "start": "2026-10-10T20:54:00",
+        "end": "2026-10-10T20:58:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-10-10T20:58:00",
+        "end": "2026-10-10T21:18:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-10T21:18:00",
+        "end": "2026-10-10T21:24:00",
+        "mode": "idle"
+      }
+    ],
+    "pl19": [
+      {
+        "start": "2026-10-10T20:54:00",
+        "end": "2026-10-10T21:01:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-10T21:01:00",
+        "end": "2026-10-10T21:24:00",
+        "mode": "idle"
+      }
+    ],
+    "heater_battery_main": [
+      {
+        "start": "2026-10-10T20:54:00",
+        "end": "2026-10-10T21:09:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-10T21:09:00",
+        "end": "2026-10-10T21:24:00",
+        "mode": "idle"
+      }
+    ],
+    "heater_star_b_main": [
+      {
+        "start": "2026-10-10T20:54:00",
+        "end": "2026-10-10T21:01:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-10T21:01:00",
+        "end": "2026-10-10T21:05:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-10-10T21:05:00",
+        "end": "2026-10-10T21:15:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-10T21:15:00",
+        "end": "2026-10-10T21:20:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-10-10T21:20:00",
+        "end": "2026-10-10T21:24:00",
+        "mode": "active"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-10-10T20:54:00",
+      "end": "2026-10-10T20:58:00",
+      "unit": "pl17",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-10T20:58:00",
+      "end": "2026-10-10T21:18:00",
+      "unit": "pl17",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-10T21:18:00",
+      "end": "2026-10-10T21:24:00",
+      "unit": "pl17",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-10T20:54:00",
+      "end": "2026-10-10T21:01:00",
+      "unit": "pl19",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-10T21:01:00",
+      "end": "2026-10-10T21:24:00",
+      "unit": "pl19",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-10T20:54:00",
+      "end": "2026-10-10T21:09:00",
+      "unit": "heater_battery_main",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-10T21:09:00",
+      "end": "2026-10-10T21:24:00",
+      "unit": "heater_battery_main",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-10T20:54:00",
+      "end": "2026-10-10T21:01:00",
+      "unit": "heater_star_b_main",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-10T21:01:00",
+      "end": "2026-10-10T21:05:00",
+      "unit": "heater_star_b_main",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-10T21:05:00",
+      "end": "2026-10-10T21:15:00",
+      "unit": "heater_star_b_main",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-10T21:15:00",
+      "end": "2026-10-10T21:20:00",
+      "unit": "heater_star_b_main",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-10T21:20:00",
+      "end": "2026-10-10T21:24:00",
+      "unit": "heater_star_b_main",
+      "run_mode": "active",
+      "after_mode": "active"
+    }
+  ]
+}

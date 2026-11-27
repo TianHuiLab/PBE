@@ -1,0 +1,73 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "laser_processor_1": [
+      {
+        "start": "2026-10-05T11:50:00",
+        "end": "2026-10-05T11:52:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-10-05T11:52:00",
+        "end": "2026-10-05T11:53:00",
+        "mode": "active"
+      }
+    ],
+    "reaction_wheel_1": [
+      {
+        "start": "2026-10-05T11:50:00",
+        "end": "2026-10-05T11:52:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-10-05T11:52:00",
+        "end": "2026-10-05T11:53:00",
+        "mode": "active"
+      }
+    ],
+    "reaction_wheel_3": [
+      {
+        "start": "2026-10-05T11:50:00",
+        "end": "2026-10-05T11:53:00",
+        "mode": "idle"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-10-05T11:50:00",
+      "end": "2026-10-05T11:52:00",
+      "unit": "laser_processor_1",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-05T11:52:00",
+      "end": "2026-10-05T11:53:00",
+      "unit": "laser_processor_1",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-05T11:50:00",
+      "end": "2026-10-05T11:52:00",
+      "unit": "reaction_wheel_1",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-05T11:52:00",
+      "end": "2026-10-05T11:53:00",
+      "unit": "reaction_wheel_1",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-05T11:50:00",
+      "end": "2026-10-05T11:53:00",
+      "unit": "reaction_wheel_3",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    }
+  ]
+}

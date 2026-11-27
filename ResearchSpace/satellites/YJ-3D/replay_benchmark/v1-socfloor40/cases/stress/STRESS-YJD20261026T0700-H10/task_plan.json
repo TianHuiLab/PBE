@@ -1,0 +1,97 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "pl16": [
+      {
+        "start": "2026-10-26T07:00:00",
+        "end": "2026-10-26T07:04:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-26T07:04:00",
+        "end": "2026-10-26T07:10:00",
+        "mode": "idle"
+      }
+    ],
+    "pl26": [
+      {
+        "start": "2026-10-26T07:00:00",
+        "end": "2026-10-26T07:06:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-26T07:06:00",
+        "end": "2026-10-26T07:10:00",
+        "mode": "idle"
+      }
+    ],
+    "heater_star_b_main": [
+      {
+        "start": "2026-10-26T07:00:00",
+        "end": "2026-10-26T07:01:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-26T07:01:00",
+        "end": "2026-10-26T07:05:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-10-26T07:05:00",
+        "end": "2026-10-26T07:10:00",
+        "mode": "active"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-10-26T07:00:00",
+      "end": "2026-10-26T07:04:00",
+      "unit": "pl16",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-26T07:04:00",
+      "end": "2026-10-26T07:10:00",
+      "unit": "pl16",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-26T07:00:00",
+      "end": "2026-10-26T07:06:00",
+      "unit": "pl26",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-26T07:06:00",
+      "end": "2026-10-26T07:10:00",
+      "unit": "pl26",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-26T07:00:00",
+      "end": "2026-10-26T07:01:00",
+      "unit": "heater_star_b_main",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-26T07:01:00",
+      "end": "2026-10-26T07:05:00",
+      "unit": "heater_star_b_main",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-26T07:05:00",
+      "end": "2026-10-26T07:10:00",
+      "unit": "heater_star_b_main",
+      "run_mode": "active",
+      "after_mode": "active"
+    }
+  ]
+}

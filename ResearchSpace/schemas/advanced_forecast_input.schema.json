@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.tianji/pbe/advanced_forecast_input.schema.json",
+  "title": "PBE 进阶未来能源预测输入",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "satellite_id",
+    "time",
+    "current_state",
+    "prediction"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "satellite_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timezone": {
+      "type": "string",
+      "default": "Asia/Shanghai"
+    },
+    "time": {
+      "type": "string",
+      "description": "当前状态时刻，带时区且对齐整分钟"
+    },
+    "current_state": {
+      "$ref": "#/$defs/current_state"
+    },
+    "prediction": {
+      "$ref": "#/$defs/prediction"
+    },
+    "assumptions": {
+      "$ref": "#/$defs/assumptions"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "current_state": {
+      "type": "object",
+      "required": [
+        "time",
+        "total_load_W",
+        "task_unit_power_W"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "battery_soc"
+          ]
+        },
+        {
+          "required": [
+            "battery_voltage_V"
+          ]
+        }
+      ],
+      "properties": {
+        "time": {
+          "type": "string"
+        },
+        "battery_soc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "0..1；若与电压同时提供，SOC 作为 bookkeeping 初值"
+        },
+        "battery_voltage_V": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bus_voltage_V": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "total_load_W": {
+          "type": "number",
+          "minimum": 0
+        },
+        "task_unit_power_W": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          },
+          "description": "当前时刻每个未来任务单机的实测或已核验功率；缺失时入口报错"
+        },
+        "telemetry_phase": {
+          "type": "string",
+          "description": "仅作当前上下文，未来光照必须由 orbit_solar_config 自动计算"
+        },
+        "provenance": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "prediction": {
+      "type": "object",
+      "required": [
+        "end",
+        "tasks"
+      ],
+      "properties": {
+        "end": {
+          "type": "string",
+          "description": "预测结束时刻，半开窗口 [time,end)"
+        },
+        "step_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 3600,
+          "multipleOf": 60,
+          "default": 60
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "not": {
+        "required": [
+          "phase_segments"
+        ]
+      }
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "unit"
+          ],
+          "not": {
+            "required": [
+              "units"
+            ]
+          }
+        },
+        {
+          "required": [
+            "units"
+          ],
+          "not": {
+            "required": [
+              "unit"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string",
+          "description": "跨日任务必须写完整日期时间"
+        },
+        "end": {
+          "type": "string",
+          "description": "run_mode 在 [start,end) 生效"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "units": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              }
+            }
+          ]
+        },
+        "run_mode": {
+          "type": "string",
+          "default": "active"
+        },
+        "after_mode": {
+          "type": "string",
+          "default": "restore"
+        },
+        "power_level": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "assumptions": {
+      "type": "object",
+      "properties": {
+        "battery_capacity_Ah": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "nominal_voltage_V": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "eta_charge": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "eta_discharge": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "soc_floor": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

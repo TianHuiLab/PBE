@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "run_id": "baseline-w01-w05-20261118",
+  "files": {
+    "series_csv": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\SCS-01-01\\replay_evaluation\\current\\replay_series.csv",
+      "sha256": "ea638fa2ca47fa11337f01b63f261f6f9f8b5619b9944b132f9cc02093fab931",
+      "bytes": 129342
+    },
+    "metrics_csv": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\SCS-01-01\\replay_evaluation\\current\\replay_metrics.csv",
+      "sha256": "73b36297af01ebc40e32e38d76746e46193a522d9ed3a85975f7b83c8fa31577",
+      "bytes": 10048
+    },
+    "summary_json": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\SCS-01-01\\replay_evaluation\\current\\replay_summary.json",
+      "sha256": "8d0c57cf50aa54394c9164ac2532682968eb471fc2df2b9b47afd2c3dbc235f5",
+      "bytes": 55032
+    },
+    "report_html": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\SCS-01-01\\replay_evaluation\\current\\replay_report.html",
+      "sha256": "e64997d726d8aecbed63f2067935a77159f4ef7dfef09f122a040c4ebe79e2b9",
+      "bytes": 115967
+    }
+  },
+  "provenance": {
+    "repo_commit": "1ce635e07e08fe3ded9cd7fa96b3165d445084ad",
+    "code_sha256": {
+      "replay_advanced_forecast.py": "3e44f6545ce9a603c776fac669498bfd3408d9868a2f9fcda55e90e24bcde8a4",
+      "unit_power_model.py": "782410bc5bc4dc84edb59c3dda36ad1ef9e96d25d1c34da6f7b00b6911374e0e",
+      "solar_power_provider.py": "20a82a80c180ab08deca6c935b231d5cd9e2cbdcccd67737ca41d4ce694eb884",
+      "stage2_cases.py": "2a74338bddc5059155827c1b4e668de5d55ea6e05f43785bcff40db2edfa5207"
+    },
+    "inputs_sha256": {
+      "energy_v2_result.csv": "d606a8efbc09fd93cf2389e7f10a9a59a011594a1ddc87ebde33875f1402179f",
+      "energy_v2_components.csv": "fffec9169c1e7a60cd45fbb93991f11af92e1713d129db4b9fb1eddaa675e8bd",
+      "unit_power_model": "e5fe5186cfa4b6be6f1ff75bed9365fe93cbfafa87f863c8fb247063ca715fd8",
+      "solar_power_model": "6fb79bf8a973bfa86217618b1386d5379bcf19952ca463b83190498f290e216f",
+      "v_soc_curve": "f57f798697eb1b7f2feaa9a2039664f4d379ebeea39a65784e1bb5a5dbd37aef",
+      "design_params": "f0aef1f55efd203a2768d366dc637139251b5570f3c43daa3604a8c2c961026c"
+    },
+    "paths": {
+      "profile_root": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\SCS-01-01",
+      "result": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\SCS-01-01\\out\\energy_v2_result.csv",
+      "components": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\SCS-01-01\\out\\energy_v2_components.csv",
+      "unit_model": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\SCS-01-01\\power_model\\unit_power_holdout_models.json",
+      "solar_model": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\SCS-01-01\\power_model\\batch_validation_holdout_solar_model.json"
+    }
+  }
+}

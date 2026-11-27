@@ -1,0 +1,21 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "microwave_1b": [
+      {
+        "start": "2026-09-10T10:16:00",
+        "end": "2026-09-10T10:19:00",
+        "mode": "active"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-09-10T10:16:00",
+      "end": "2026-09-10T10:19:00",
+      "unit": "microwave_1b",
+      "run_mode": "active",
+      "after_mode": "active"
+    }
+  ]
+}

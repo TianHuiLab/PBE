@@ -1,0 +1,16 @@
+{
+  "time": "2026-09-10T10:16:00+08:00",
+  "battery_soc": 0.8936507936507938,
+  "battery_voltage_V": 28.19,
+  "bus_voltage_V": 28.3882,
+  "total_load_W": 291.98115346,
+  "task_unit_power_W": {
+    "microwave_1b": 4.1759042200000005
+  },
+  "background_load_W": 287.80524923999997,
+  "telemetry_phase": "日照",
+  "provenance": {
+    "source": "energy_v2_result.csv exact start minute",
+    "task_origin": "retrospective_reconstructed_plan"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "time": "2026-10-26T07:00:00+08:00",
+  "battery_voltage_V": 28.72499447058824,
+  "battery_soc_initial_v_soc": 1.0,
+  "bus_voltage_V": 28.436545215686277,
+  "total_load_W": 185.9246608328736,
+  "task_unit_power_W": {
+    "heater_star_b_main": 8.995528615997953,
+    "pl16": 11.494261095056531,
+    "pl26": 17.332351376990783
+  },
+  "background_load_W": 148.10251974482833,
+  "phase_raw": "日照",
+  "phase_kind": "sun",
+  "v_soc_boundary": {
+    "soc": 1.0,
+    "lower_boundary": false,
+    "upper_boundary": true,
+    "curve_min_V": 21.0,
+    "curve_max_V": 28.18
+  },
+  "provenance": {
+    "source": "YJ data_power_minute + physical_unit_power_minute",
+    "task_origin": "retrospective_reconstructed_plan"
+  }
+}

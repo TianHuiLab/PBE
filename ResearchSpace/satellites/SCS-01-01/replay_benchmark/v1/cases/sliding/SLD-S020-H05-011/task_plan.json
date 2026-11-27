@@ -1,0 +1,59 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "reaction_wheel_2": [
+      {
+        "start": "2026-09-16T20:32:00",
+        "end": "2026-09-16T20:34:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-09-16T20:34:00",
+        "end": "2026-09-16T20:37:00",
+        "mode": "idle"
+      }
+    ],
+    "reaction_wheel_4": [
+      {
+        "start": "2026-09-16T20:32:00",
+        "end": "2026-09-16T20:34:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-09-16T20:34:00",
+        "end": "2026-09-16T20:37:00",
+        "mode": "idle"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-09-16T20:32:00",
+      "end": "2026-09-16T20:34:00",
+      "unit": "reaction_wheel_2",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-09-16T20:34:00",
+      "end": "2026-09-16T20:37:00",
+      "unit": "reaction_wheel_2",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-09-16T20:32:00",
+      "end": "2026-09-16T20:34:00",
+      "unit": "reaction_wheel_4",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-09-16T20:34:00",
+      "end": "2026-09-16T20:37:00",
+      "unit": "reaction_wheel_4",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    }
+  ]
+}

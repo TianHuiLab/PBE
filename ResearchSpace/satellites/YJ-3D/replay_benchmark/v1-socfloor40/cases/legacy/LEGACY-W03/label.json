@@ -1,0 +1,35 @@
+{
+  "case_id": "LEGACY-W03",
+  "split": "legacy_reference",
+  "window": {
+    "start": "2026-10-16T19:27:00+08:00",
+    "end": "2026-10-16T20:12:00+08:00"
+  },
+  "observed": {
+    "terminal_soc_pct": 99.96433502384765,
+    "minimum_soc_pct": 99.9319107001162,
+    "remaining_Ah": 37.676557870488175,
+    "remaining_energy_nominal_kWh": 0.9520866173872362,
+    "available_to_floor_Ah": 22.600557870488178,
+    "available_to_floor_nominal_kWh": 0.5711160973872362,
+    "minimum_available_to_floor_Ah": 22.588337142873794,
+    "minimum_available_to_floor_nominal_kWh": 0.5708072796004208,
+    "endpoint_v_soc_pct": 100.0,
+    "soc_saturated_state_count": 14,
+    "soc_saturated_charging_count": 10
+  },
+  "policy": {
+    "policy_id": "pbe-pro-yj3d-soc-floor-40",
+    "soc_floor": 0.4,
+    "floor_energy_kWh": 0.38097052000000003
+  },
+  "label_quality": {
+    "status": "pass",
+    "conditional": true,
+    "warnings": [
+      "V-SOC 表仅代表 7.84 A 放电曲线附近的条件映射",
+      "充电滞回、温度、倍率与老化未建模",
+      "SOC 是条件历史标签，不是独立飞行级绝对 SOC 真值"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "reaction_wheel_3": [
+      {
+        "start": "2026-10-23T21:15:00",
+        "end": "2026-10-23T21:23:00",
+        "mode": "idle"
+      }
+    ],
+    "reaction_wheel_4": [
+      {
+        "start": "2026-10-23T21:15:00",
+        "end": "2026-10-23T21:23:00",
+        "mode": "idle"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-10-23T21:15:00",
+      "end": "2026-10-23T21:23:00",
+      "unit": "reaction_wheel_3",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-23T21:15:00",
+      "end": "2026-10-23T21:23:00",
+      "unit": "reaction_wheel_4",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    }
+  ]
+}

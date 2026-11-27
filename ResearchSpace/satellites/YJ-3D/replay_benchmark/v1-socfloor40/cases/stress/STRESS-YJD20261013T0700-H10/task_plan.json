@@ -1,0 +1,33 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "pl17": [
+      {
+        "start": "2026-10-13T07:00:00",
+        "end": "2026-10-13T07:05:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-13T07:05:00",
+        "end": "2026-10-13T07:10:00",
+        "mode": "idle"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-10-13T07:00:00",
+      "end": "2026-10-13T07:05:00",
+      "unit": "pl17",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-13T07:05:00",
+      "end": "2026-10-13T07:10:00",
+      "unit": "pl17",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    }
+  ]
+}

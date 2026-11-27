@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.tianji/pbe/advanced_forecast_output.schema.json",
+  "title": "PBE 进阶未来能源预测摘要输出",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "model_version",
+    "satellite_id",
+    "status",
+    "window",
+    "initial_state",
+    "target_end_state",
+    "minimum_state",
+    "energy",
+    "assumptions",
+    "limits",
+    "warnings",
+    "evidence",
+    "input_contract",
+    "derived_state",
+    "phase_summary",
+    "orbit_summary",
+    "curves",
+    "power_path_contract",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0-advanced"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "satellite_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "completed_with_warnings",
+        "completed_with_shortfall"
+      ]
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "window": {
+      "$ref": "#/$defs/window"
+    },
+    "initial_state": {
+      "$ref": "#/$defs/state"
+    },
+    "target_end_state": {
+      "$ref": "#/$defs/state"
+    },
+    "minimum_state": {
+      "type": "object",
+      "required": [
+        "soc",
+        "time",
+        "remaining_Ah",
+        "available_to_soc_floor_Ah",
+        "available_to_soc_floor_nominal_kWh",
+        "lighting_phase"
+      ],
+      "properties": {
+        "soc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "time": {
+          "type": "string"
+        },
+        "remaining_Ah": {
+          "type": "number",
+          "minimum": 0
+        },
+        "available_to_soc_floor_Ah": {
+          "type": "number",
+          "minimum": 0
+        },
+        "available_to_soc_floor_nominal_kWh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sun_illumination_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "lighting_phase": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "energy": {
+      "type": "object",
+      "required": [
+        "solar_array_dc_mpp_kWh",
+        "solar_array_bus_available_kWh",
+        "solar_to_bus_accepted_kWh",
+        "load_kWh",
+        "battery_charge_bus_kWh",
+        "battery_charge_to_storage_kWh",
+        "battery_discharge_stored_kWh",
+        "battery_discharge_to_bus_kWh",
+        "battery_net_storage_change_kWh",
+        "shadow_load_kWh",
+        "sunlit_load_kWh",
+        "unserved_energy_at_floor_kWh",
+        "unit_energy_kWh",
+        "unit_model_power_empirical_spread_kWh"
+      ],
+      "properties": {
+        "solar_array_dc_mpp_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "solar_array_bus_available_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "solar_to_bus_accepted_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "load_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "battery_charge_bus_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "battery_charge_to_storage_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "battery_discharge_stored_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "battery_discharge_to_bus_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "battery_net_storage_change_kWh": {
+          "type": "number"
+        },
+        "shadow_load_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "sunlit_load_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "unserved_energy_at_floor_kWh": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "unit_energy_kWh": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/nonnegative"
+          }
+        },
+        "unit_model_power_empirical_spread_kWh": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/nonnegative"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "assumptions": {
+      "type": "object"
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "floor_limited_seconds",
+        "ceiling_limited_seconds"
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "orbit_input_status",
+        "solar_geometry_status",
+        "solar_array_model_status",
+        "battery_model_status",
+        "phase_source_status",
+        "not_modeled"
+      ]
+    },
+    "input_contract": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "phase_source",
+        "phase_segments_user_supplied",
+        "time_semantics"
+      ],
+      "properties": {
+        "phase_segments_user_supplied": {
+          "const": false
+        }
+      }
+    },
+    "derived_state": {
+      "type": "object",
+      "required": [
+        "background_load_W",
+        "solar_source",
+        "phase_segments",
+        "automatic_phase",
+        "current_telemetry_phase_used"
+      ],
+      "properties": {
+        "automatic_phase": {
+          "const": true
+        },
+        "current_telemetry_phase_used": {
+          "const": false
+        }
+      }
+    },
+    "phase_summary": {
+      "type": "object",
+      "required": [
+        "duration",
+        "transition_count",
+        "shadow_model"
+      ]
+    },
+    "orbit_summary": {
+      "type": "object",
+      "required": [
+        "frame",
+        "orbit_type",
+        "sun_model",
+        "attitude_mode",
+        "phase_transitions"
+      ]
+    },
+    "curves": {
+      "type": "object",
+      "required": [
+        "battery_capacity",
+        "available_energy",
+        "unit_power"
+      ]
+    },
+    "power_path_contract": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "outputs": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "nonnegative": {
+      "type": "number",
+      "minimum": 0
+    },
+    "window": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "duration_hours",
+        "step_seconds_max"
+      ],
+      "properties": {
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "duration_hours": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "step_seconds_max": {
+          "type": "integer",
+          "minimum": 60
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "time",
+        "soc",
+        "remaining_Ah",
+        "remaining_energy_nominal_kWh"
+      ],
+      "properties": {
+        "time": {
+          "type": "string"
+        },
+        "soc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "remaining_Ah": {
+          "type": "number",
+          "minimum": 0
+        },
+        "remaining_energy_nominal_kWh": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

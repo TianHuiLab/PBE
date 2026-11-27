@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBE_Pro Curve Benchmark v2 · SOC floor 40%</title>
+<style>
+body { margin:0; font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+       background:#f4f6f7; color:#263238; }
+main { max-width:1280px; margin:0 auto; padding:28px; }
+section { background:white; border-radius:10px; padding:18px;
+           margin:18px 0; box-shadow:0 2px 12px rgba(38,50,56,.07); }
+h1,h2,h3 { margin-top:0; }
+table { border-collapse:collapse; width:100%; font-size:12px; }
+th,td { border-bottom:1px solid #eceff1; padding:7px; text-align:left; }
+th { background:#eceff1; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.card { background:white; border-radius:9px; padding:14px;
+         box-shadow:0 2px 10px rgba(38,50,56,.06); }
+.card b { display:block; font-size:12px; color:#607d8b; }
+.card span { font-size:20px; font-weight:650; }
+.note { background:#fff8e1; border-left:4px solid #f9a825;
+         padding:12px 14px; }
+.curve { margin:18px 0; border-top:1px solid #eceff1; padding-top:14px; }
+svg { width:100%; height:auto; }
+</style>
+</head><body><main>
+<h1>PBE_Pro Curve Benchmark v2 · SOC floor 40%</h1>
+<p>SCS-01-01 · run_id <code>curve-benchmark-v2-socfloor40-20261119</code> · 冻结模型，无测试集调参。</p>
+<div class="note">
+<b>主集可做主要效果判断。</b> `core_nonoverlap` 每个连续段只取一个窗口，
+82 段互不重叠。`sliding_stress` 共 1166 个窗口，
+互相重叠，只用于覆盖与稳定性压力检查，不报告独立样本置信区间。
+`legacy_reference` 的 W01–W05 单独展示，不重复计入主汇总。
+<br><b>当前运营 SOC 下限：40%</b>。太阳阵可用能力是母线侧 W/逐步 Wh；
+蓄电池可用能力是高于 floor 的存储 kWh/Ah，两者不相加。
+</div>
+<div class="cards">
+  <div class="card"><b>核心窗口</b><span>82</span></div>
+  <div class="card"><b>日期覆盖</b><span>63</span></div>
+  <div class="card"><b>滑动窗口</b><span>1166</span></div>
+  <div class="card"><b>运营下限</b><span>40%</span></div>
+</div>
+<section><h2>CORE-S020 专题页</h2><p><a href="cases/core/CORE-S020/case_report.html">打开 CORE-S020 的 SOC、蓄电池可用电量和太阳阵曲线</a></p></section>
+<section><h2>覆盖范围</h2>
+<p>Core phase: {&quot;eclipse&quot;: 19, &quot;mixed&quot;: 3, &quot;sun&quot;: 60};
+horizons: {&quot;5&quot;: 1, &quot;6&quot;: 1, &quot;7&quot;: 12, &quot;8&quot;: 12, &quot;9&quot;: 22, &quot;10&quot;: 34};
+load: {&quot;high&quot;: 25, &quot;low&quot;: 24, &quot;medium&quot;: 33};
+task change: {&quot;multi_transition&quot;: 33, &quot;quiet&quot;: 19, &quot;single_transition&quot;: 30}.</p>
+<p>Sliding phase: {&quot;eclipse&quot;: 320, &quot;mixed&quot;: 16, &quot;sun&quot;: 830};
+horizons: {&quot;3&quot;: 567, &quot;5&quot;: 403, &quot;8&quot;: 160, &quot;10&quot;: 36};
+load: {&quot;high&quot;: 387, &quot;low&quot;: 315, &quot;medium&quot;: 464};
+task change: {&quot;multi_transition&quot;: 181, &quot;quiet&quot;: 585, &quot;single_transition&quot;: 400}.</p>
+</section>
+<section><h2>主集指标：日期等权均值、95% 日期聚类 Bootstrap、窗口分布</h2>
+<table><thead><tr><th>metric ↓</th><th>forcing date mean [95% CI]</th><th>forcing median</th><th>forcing P95</th><th>n</th><th>planning date mean [95% CI]</th><th>planning median</th><th>planning P95</th><th>n</th></tr><tr><td>soc_curve_mae_pp ↓</td><td>0.9368 [0.8525, 1.0315]</td><td>0.9098</td><td>2.0454</td><td>82</td><td>0.8416 [0.7578, 0.9399]</td><td>0.7638</td><td>2.0458</td><td>82</td></tr><tr><td>soc_curve_rmse_pp ↓</td><td>1.1072 [1.0094, 1.2129]</td><td>1.0647</td><td>2.6331</td><td>82</td><td>1.0072 [0.9099, 1.1174]</td><td>0.9367</td><td>2.7467</td><td>82</td></tr><tr><td>soc_curve_p95_abs_error_pp ↓</td><td>1.7550 [1.6022, 1.9225]</td><td>1.6965</td><td>4.2359</td><td>82</td><td>1.6341 [1.4816, 1.8032]</td><td>1.5272</td><td>4.2359</td><td>82</td></tr><tr><td>soc_curve_max_abs_error_pp ↓</td><td>1.8552 [1.6890, 2.0364]</td><td>1.7757</td><td>4.3532</td><td>82</td><td>1.7390 [1.5730, 1.9219]</td><td>1.6102</td><td>4.3532</td><td>82</td></tr><tr><td>soc_curve_nrmse_pct ↓</td><td>1.1072 [1.0094, 1.2129]</td><td>1.0647</td><td>2.6331</td><td>82</td><td>1.0072 [0.9099, 1.1174]</td><td>0.9367</td><td>2.7467</td><td>82</td></tr><tr><td>terminal_soc_abs_error_pp ↓</td><td>1.5690 [1.3656, 1.7824]</td><td>1.5388</td><td>4.1594</td><td>82</td><td>1.4479 [1.2474, 1.6575]</td><td>1.4198</td><td>4.1594</td><td>82</td></tr><tr><td>minimum_soc_abs_error_pp ↓</td><td>0.4837 [0.2677, 0.7286]</td><td>0.0000</td><td>3.0737</td><td>82</td><td>0.4815 [0.2648, 0.7259]</td><td>0.0000</td><td>3.0737</td><td>82</td></tr><tr><td>available_energy_curve_rmse_kWh ↓</td><td>0.0202 [0.0184, 0.0221]</td><td>0.0194</td><td>0.0479</td><td>82</td><td>0.0183 [0.0166, 0.0203]</td><td>0.0170</td><td>0.0500</td><td>82</td></tr><tr><td>available_energy_curve_nrmse_pct ↓</td><td>1.1072 [1.0094, 1.2129]</td><td>1.0647</td><td>2.6331</td><td>82</td><td>1.0072 [0.9099, 1.1174]</td><td>0.9367</td><td>2.7467</td><td>82</td></tr><tr><td>solar_power_rmse_W ↓</td><td>0.0000 [0.0000, 0.0000]</td><td>0.0000</td><td>0.0000</td><td>63</td><td>46.7533 [40.0025, 54.1516]</td><td>39.3002</td><td>195.9790</td><td>63</td></tr><tr><td>solar_power_nrmse_pct ↓</td><td>0.0000 [0.0000, 0.0000]</td><td>0.0000</td><td>0.0000</td><td>63</td><td>10.8408 [9.4363, 12.3856]</td><td>9.4881</td><td>32.9806</td><td>63</td></tr><tr><td>load_power_rmse_W ↓</td><td>23.8443 [20.4264, 27.8269]</td><td>19.3593</td><td>70.3364</td><td>82</td><td>23.8443 [20.4264, 27.8269]</td><td>19.3593</td><td>70.3364</td><td>82</td></tr><tr><td>load_power_nrmse_pct ↓</td><td>11.8001 [9.7189, 14.5508]</td><td>9.0495</td><td>29.6866</td><td>82</td><td>11.8001 [9.7189, 14.5508]</td><td>9.0495</td><td>29.6866</td><td>82</td></tr><tr><td>battery_charge_power_rmse_W ↓</td><td>18.2780 [14.3857, 22.6879]</td><td>15.0023</td><td>64.9496</td><td>82</td><td>34.0189 [27.7368, 40.6488]</td><td>35.8032</td><td>108.0028</td><td>82</td></tr><tr><td>battery_discharge_power_rmse_W ↓</td><td>5.8698 [3.3994, 8.5794]</td><td>0.0000</td><td>28.3659</td><td>82</td><td>6.4549 [3.7189, 9.3215]</td><td>0.0000</td><td>35.9443</td><td>82</td></tr><tr><td>solar_energy_abs_relative_error_pct ↓</td><td>0.9515 [0.8435, 1.0671]</td><td>0.8339</td><td>1.7848</td><td>60</td><td>5.9851 [4.5754, 7.5126]</td><td>4.5741</td><td>24.6143</td><td>60</td></tr><tr><td>load_energy_abs_relative_error_pct ↓</td><td>7.7397 [5.8752, 10.0627]</td><td>6.1529</td><td>23.0257</td><td>82</td><td>7.7397 [5.8752, 10.0627]</td><td>6.1529</td><td>23.0257</td><td>82</td></tr><tr><td>task_unit_power_nrmse_mean_pct ↓</td><td>18.9481 [15.3913, 23.8788]</td><td>14.8838</td><td>43.7272</td><td>68</td><td>18.9481 [15.3913, 23.8788]</td><td>14.8838</td><td>43.7272</td><td>68</td></tr><tr><td>solar_array_available_power_predicted_mean_W ↓</td><td>318.9467 [276.9311, 358.5556]</td><td>404.8805</td><td>500.0631</td><td>82</td><td>304.6946 [264.9035, 342.0491]</td><td>397.6045</td><td>400.2761</td><td>82</td></tr><tr><td>solar_array_available_power_observed_mean_W ↓</td><td>318.7156 [276.7709, 358.2626]</td><td>404.8805</td><td>500.0631</td><td>82</td><td>318.7156 [276.7709, 358.2626]</td><td>404.8805</td><td>500.0631</td><td>82</td></tr><tr><td>solar_array_available_power_rmse_W ↓</td><td>0.0000 [0.0000, 0.0000]</td><td>0.0000</td><td>0.0000</td><td>82</td><td>34.2830 [28.0068, 40.6824]</td><td>32.3375</td><td>108.3675</td><td>82</td></tr><tr><td>solar_array_available_power_nrmse_pct ↓</td><td>0.0000 [0.0000, 0.0000]</td><td>0.0000</td><td>0.0000</td><td>63</td><td>11.9338 [9.8127, 14.3609]</td><td>9.4881</td><td>33.4724</td><td>63</td></tr><tr><td>solar_array_available_power_terminal_predicted_W ↓</td><td>299.5097 [260.0204, 336.1242]</td><td>381.0144</td><td>532.1185</td><td>82</td><td>318.0470 [276.6113, 356.1156]</td><td>410.1423</td><td>410.9628</td><td>82</td></tr><tr><td>solar_array_available_power_terminal_observed_W ↓</td><td>299.5097 [260.0204, 336.1242]</td><td>381.0144</td><td>532.1185</td><td>82</td><td>299.5097 [260.0204, 336.1242]</td><td>381.0144</td><td>532.1185</td><td>82</td></tr><tr><td>solar_array_available_power_terminal_abs_error_W ↓</td><td>0.0000 [0.0000, 0.0000]</td><td>0.0000</td><td>0.0000</td><td>82</td><td>29.4116 [21.3967, 38.2284]</td><td>16.8555</td><td>145.2677</td><td>82</td></tr><tr><td>solar_array_available_energy_predicted_kWh ↓</td><td>0.0466 [0.0403, 0.0527]</td><td>0.0542</td><td>0.0765</td><td>82</td><td>0.0445 [0.0384, 0.0504]</td><td>0.0530</td><td>0.0667</td><td>82</td></tr><tr><td>solar_array_available_energy_observed_kWh ↓</td><td>0.0465 [0.0402, 0.0526]</td><td>0.0542</td><td>0.0765</td><td>82</td><td>0.0465 [0.0402, 0.0526]</td><td>0.0542</td><td>0.0765</td><td>82</td></tr><tr><td>solar_array_available_energy_abs_relative_error_pct ↓</td><td>0.5664 [0.0000, 1.5021]</td><td>0.0000</td><td>0.0000</td><td>63</td><td>6.6277 [5.0506, 8.2701]</td><td>5.8823</td><td>32.6286</td><td>63</td></tr><tr><td>battery_available_energy_terminal_predicted_kWh ↓</td><td>0.8849 [0.8672, 0.9018]</td><td>0.9256</td><td>0.9413</td><td>82</td><td>0.8829 [0.8654, 0.8997]</td><td>0.9235</td><td>0.9348</td><td>82</td></tr><tr><td>battery_available_energy_terminal_observed_kWh ↓</td><td>0.8639 [0.8448, 0.8828]</td><td>0.8984</td><td>0.9370</td><td>82</td><td>0.8639 [0.8448, 0.8828]</td><td>0.8984</td><td>0.9370</td><td>82</td></tr><tr><td>battery_available_energy_terminal_abs_error_kWh ↓</td><td>0.0286 [0.0249, 0.0324]</td><td>0.0280</td><td>0.0757</td><td>82</td><td>0.0264 [0.0227, 0.0302]</td><td>0.0258</td><td>0.0757</td><td>82</td></tr><tr><td>battery_available_energy_min_predicted_kWh ↓</td><td>0.8614 [0.8463, 0.8757]</td><td>0.8984</td><td>0.8984</td><td>82</td><td>0.8613 [0.8463, 0.8757]</td><td>0.8984</td><td>0.8984</td><td>82</td></tr><tr><td>battery_available_energy_min_observed_kWh ↓</td><td>0.8526 [0.8347, 0.8700]</td><td>0.8984</td><td>0.8984</td><td>82</td><td>0.8526 [0.8347, 0.8700]</td><td>0.8984</td><td>0.8984</td><td>82</td></tr><tr><td>battery_available_energy_curve_rmse_kWh ↓</td><td>0.0202 [0.0184, 0.0221]</td><td>0.0194</td><td>0.0479</td><td>82</td><td>0.0183 [0.0166, 0.0203]</td><td>0.0170</td><td>0.0500</td><td>82</td></tr><tr><td>battery_available_energy_curve_nrmse_pct ↓</td><td>1.1072 [1.0094, 1.2129]</td><td>1.0647</td><td>2.6331</td><td>82</td><td>1.0072 [0.9099, 1.1174]</td><td>0.9367</td><td>2.7467</td><td>82</td></tr><tr><td>battery_available_Ah_terminal_predicted ↓</td><td>31.6029 [30.9723, 32.2081]</td><td>33.0583</td><td>33.6168</td><td>82</td><td>31.5306 [30.9059, 32.1333]</td><td>32.9823</td><td>33.3847</td><td>82</td></tr><tr><td>battery_available_Ah_terminal_observed ↓</td><td>30.8546 [30.1728, 31.5274]</td><td>32.0873</td><td>33.4630</td><td>82</td><td>30.8546 [30.1728, 31.5274]</td><td>32.0873</td><td>33.4630</td><td>82</td></tr><tr><td>battery_available_Ah_terminal_abs_error ↓</td><td>1.0198 [0.8876, 1.1586]</td><td>1.0002</td><td>2.7036</td><td>82</td><td>0.9411 [0.8108, 1.0774]</td><td>0.9229</td><td>2.7036</td><td>82</td></tr></thead></table>
+</section>
+<section><h2>滑动压力集</h2>
+<p>只做压力覆盖；窗口重叠，不能据此声称独立泛化置信区间。</p>
+<table><tr><th>mode</th><th>n windows</th><th>n dates</th><th>SOC NRMSE median ↓</th><th>SOC NRMSE P95 ↓</th><th>SOC NRMSE max ↓</th><th>terminal P95 ↓</th><th>solar NRMSE P95 ↓</th><th>load NRMSE P95 ↓</th></tr><tr><td>forcing_replay</td><td>1166</td><td>63</td><td>0.5753</td><td>1.8482</td><td>6.0092</td><td>2.4526</td><td>0.0000</td><td>25.2454</td></tr><tr><td>planning_replay</td><td>1166</td><td>63</td><td>0.5016</td><td>1.8692</td><td>6.3747</td><td>2.4526</td><td>33.5595</td><td>25.2454</td></tr></table>
+</section>
+<section><h2>分层结果（Core 为主）</h2>
+<table><thead><tr><th>split</th><th>mode</th><th>stratum type</th><th>stratum</th><th>n windows</th><th>n dates</th><th>SOC NRMSE ↓</th><th>terminal SOC ↓</th><th>min SOC ↓</th><th>solar NRMSE ↓</th><th>load NRMSE ↓</th></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>phase</td><td>eclipse</td><td>19</td><td>17</td><td>1.5788</td><td>2.1318</td><td>2.1101</td><td>N/A</td><td>8.8053</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>phase</td><td>mixed</td><td>3</td><td>3</td><td>2.7295</td><td>6.1347</td><td>2.5286</td><td>0.0000</td><td>35.1070</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>phase</td><td>sun</td><td>60</td><td>51</td><td>0.9785</td><td>1.3790</td><td>0.0071</td><td>0.0000</td><td>12.0129</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>horizon</td><td>5</td><td>1</td><td>1</td><td>0.5208</td><td>0.8661</td><td>0.0000</td><td>0.0000</td><td>8.7549</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>horizon</td><td>6</td><td>1</td><td>1</td><td>0.9878</td><td>1.6060</td><td>0.0000</td><td>0.0000</td><td>6.0566</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>horizon</td><td>7</td><td>12</td><td>12</td><td>0.9045</td><td>1.4317</td><td>0.2435</td><td>0.0000</td><td>6.8745</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>horizon</td><td>8</td><td>12</td><td>12</td><td>1.1431</td><td>1.2999</td><td>0.5933</td><td>0.0000</td><td>11.1188</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>horizon</td><td>9</td><td>22</td><td>18</td><td>1.1866</td><td>1.7513</td><td>0.4336</td><td>0.0000</td><td>10.7940</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>horizon</td><td>10</td><td>34</td><td>32</td><td>1.2901</td><td>1.8831</td><td>0.7378</td><td>0.0000</td><td>16.3527</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>load</td><td>high</td><td>25</td><td>19</td><td>1.5889</td><td>2.3704</td><td>1.9375</td><td>0.0000</td><td>12.2208</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>load</td><td>low</td><td>24</td><td>22</td><td>0.9075</td><td>1.0035</td><td>0.0000</td><td>0.0000</td><td>16.9058</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>load</td><td>medium</td><td>33</td><td>32</td><td>1.0172</td><td>1.6042</td><td>0.0000</td><td>0.0000</td><td>7.9113</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>task_change</td><td>multi_transition</td><td>33</td><td>27</td><td>1.2395</td><td>1.8528</td><td>0.4618</td><td>0.0000</td><td>12.9872</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>task_change</td><td>quiet</td><td>19</td><td>17</td><td>1.4301</td><td>2.2397</td><td>1.6115</td><td>0.0000</td><td>7.9940</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>task_change</td><td>single_transition</td><td>30</td><td>28</td><td>0.9626</td><td>1.2690</td><td>0.0882</td><td>0.0000</td><td>12.3043</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>season</td><td>SON</td><td>82</td><td>63</td><td>1.1072</td><td>1.5690</td><td>0.4837</td><td>0.0000</td><td>11.8001</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>month</td><td>2026-09</td><td>45</td><td>27</td><td>1.0901</td><td>1.4356</td><td>0.1896</td><td>0.0000</td><td>15.3817</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>month</td><td>2026-10</td><td>32</td><td>31</td><td>1.0904</td><td>1.6390</td><td>0.7653</td><td>0.0000</td><td>8.9785</td></tr><tr><td>core_nonoverlap</td><td>forcing_replay</td><td>month</td><td>2026-11</td><td>5</td><td>5</td><td>1.3035</td><td>1.8551</td><td>0.3263</td><td>0.0000</td><td>9.9539</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>phase</td><td>eclipse</td><td>19</td><td>17</td><td>1.5788</td><td>2.1318</td><td>2.1101</td><td>N/A</td><td>8.8053</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>phase</td><td>mixed</td><td>3</td><td>3</td><td>2.8418</td><td>6.5034</td><td>2.3432</td><td>31.0813</td><td>35.1070</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>phase</td><td>sun</td><td>60</td><td>51</td><td>0.8425</td><td>1.2099</td><td>0.0071</td><td>10.5485</td><td>12.0129</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>horizon</td><td>5</td><td>1</td><td>1</td><td>0.5133</td><td>0.8595</td><td>0.0000</td><td>3.1140</td><td>8.7549</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>horizon</td><td>6</td><td>1</td><td>1</td><td>0.7536</td><td>1.2704</td><td>0.0000</td><td>15.5610</td><td>6.0566</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>horizon</td><td>7</td><td>12</td><td>12</td><td>0.8071</td><td>1.3093</td><td>0.2435</td><td>8.8414</td><td>6.8745</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>horizon</td><td>8</td><td>12</td><td>12</td><td>1.1398</td><td>1.3082</td><td>0.5933</td><td>10.1667</td><td>11.1188</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>horizon</td><td>9</td><td>22</td><td>18</td><td>1.0768</td><td>1.6483</td><td>0.4196</td><td>12.0382</td><td>10.7940</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>horizon</td><td>10</td><td>34</td><td>32</td><td>1.1385</td><td>1.6760</td><td>0.7362</td><td>14.7523</td><td>16.3527</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>load</td><td>high</td><td>25</td><td>19</td><td>1.5207</td><td>2.2720</td><td>1.9228</td><td>30.6349</td><td>12.2208</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>load</td><td>low</td><td>24</td><td>22</td><td>0.8624</td><td>0.9696</td><td>0.0000</td><td>12.4724</td><td>16.9058</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>load</td><td>medium</td><td>33</td><td>32</td><td>0.8745</td><td>1.4375</td><td>0.0000</td><td>8.8866</td><td>7.9113</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>task_change</td><td>multi_transition</td><td>33</td><td>27</td><td>1.1243</td><td>1.7112</td><td>0.4611</td><td>13.1748</td><td>12.9872</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>task_change</td><td>quiet</td><td>19</td><td>17</td><td>1.4034</td><td>2.2257</td><td>1.5817</td><td>12.1512</td><td>7.9940</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>task_change</td><td>single_transition</td><td>30</td><td>28</td><td>0.8391</td><td>1.1178</td><td>0.0882</td><td>9.8811</td><td>12.3043</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>season</td><td>SON</td><td>82</td><td>63</td><td>1.0072</td><td>1.4479</td><td>0.4815</td><td>10.8408</td><td>11.8001</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>month</td><td>2026-09</td><td>45</td><td>27</td><td>0.9934</td><td>1.3283</td><td>0.1844</td><td>11.5022</td><td>15.3817</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>month</td><td>2026-10</td><td>32</td><td>31</td><td>0.9998</td><td>1.5231</td><td>0.7653</td><td>9.9027</td><td>8.9785</td></tr><tr><td>core_nonoverlap</td><td>planning_replay</td><td>month</td><td>2026-11</td><td>5</td><td>5</td><td>1.1274</td><td>1.6272</td><td>0.3263</td><td>11.0665</td><td>9.9539</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>phase</td><td>eclipse</td><td>320</td><td>19</td><td>1.0675</td><td>1.4487</td><td>1.4316</td><td>N/A</td><td>6.8492</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>phase</td><td>mixed</td><td>16</td><td>3</td><td>3.7795</td><td>7.2392</td><td>1.4186</td><td>0.0000</td><td>16.0801</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>phase</td><td>sun</td><td>830</td><td>51</td><td>0.5569</td><td>0.8670</td><td>0.0025</td><td>0.0000</td><td>8.6996</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>horizon</td><td>3</td><td>567</td><td>63</td><td>0.5340</td><td>0.8123</td><td>0.2914</td><td>0.0000</td><td>6.8329</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>horizon</td><td>5</td><td>403</td><td>63</td><td>0.7518</td><td>1.1307</td><td>0.3563</td><td>0.0000</td><td>8.6339</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>horizon</td><td>8</td><td>160</td><td>52</td><td>1.0465</td><td>1.4993</td><td>0.4778</td><td>0.0000</td><td>12.0398</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>horizon</td><td>10</td><td>36</td><td>32</td><td>1.2917</td><td>1.8818</td><td>0.7358</td><td>0.0000</td><td>16.4193</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>load</td><td>high</td><td>387</td><td>22</td><td>0.9715</td><td>1.3949</td><td>1.1216</td><td>0.0000</td><td>6.3681</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>load</td><td>low</td><td>315</td><td>46</td><td>0.5640</td><td>0.8700</td><td>0.0003</td><td>0.0000</td><td>10.0030</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>load</td><td>medium</td><td>464</td><td>50</td><td>0.5976</td><td>0.9637</td><td>0.0111</td><td>0.0000</td><td>6.6638</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>task_change</td><td>multi_transition</td><td>181</td><td>41</td><td>0.8247</td><td>1.2414</td><td>0.2534</td><td>0.0000</td><td>11.6851</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>task_change</td><td>quiet</td><td>585</td><td>63</td><td>0.6314</td><td>0.9542</td><td>0.3590</td><td>0.0000</td><td>7.3362</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>task_change</td><td>single_transition</td><td>400</td><td>58</td><td>0.7036</td><td>1.0654</td><td>0.3022</td><td>0.0000</td><td>8.5968</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>season</td><td>SON</td><td>1166</td><td>63</td><td>0.6871</td><td>1.0288</td><td>0.3391</td><td>0.0000</td><td>8.2488</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>month</td><td>2026-09</td><td>668</td><td>27</td><td>0.6565</td><td>1.0040</td><td>0.1297</td><td>0.0000</td><td>10.2097</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>month</td><td>2026-10</td><td>433</td><td>31</td><td>0.7171</td><td>1.0575</td><td>0.5356</td><td>0.0000</td><td>6.8684</td></tr><tr><td>sliding_stress</td><td>forcing_replay</td><td>month</td><td>2026-11</td><td>65</td><td>5</td><td>0.6658</td><td>0.9857</td><td>0.2519</td><td>0.0000</td><td>6.2183</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>phase</td><td>eclipse</td><td>320</td><td>19</td><td>1.0675</td><td>1.4487</td><td>1.4316</td><td>N/A</td><td>6.8492</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>phase</td><td>mixed</td><td>16</td><td>3</td><td>3.9066</td><td>7.5515</td><td>1.3200</td><td>31.0813</td><td>16.0801</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>phase</td><td>sun</td><td>830</td><td>51</td><td>0.4792</td><td>0.7562</td><td>0.0025</td><td>9.8104</td><td>8.6996</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>horizon</td><td>3</td><td>567</td><td>63</td><td>0.4933</td><td>0.7520</td><td>0.2917</td><td>9.8274</td><td>6.8329</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>horizon</td><td>5</td><td>403</td><td>63</td><td>0.6905</td><td>1.0456</td><td>0.3556</td><td>9.6702</td><td>8.6339</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>horizon</td><td>8</td><td>160</td><td>52</td><td>0.9576</td><td>1.3829</td><td>0.4744</td><td>11.1224</td><td>12.0398</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>horizon</td><td>10</td><td>36</td><td>32</td><td>1.1408</td><td>1.6761</td><td>0.7342</td><td>14.7218</td><td>16.4193</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>load</td><td>high</td><td>387</td><td>22</td><td>0.9397</td><td>1.3426</td><td>1.1184</td><td>20.0760</td><td>6.3681</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>load</td><td>low</td><td>315</td><td>46</td><td>0.5071</td><td>0.7907</td><td>0.0005</td><td>9.9179</td><td>10.0030</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>load</td><td>medium</td><td>464</td><td>50</td><td>0.5277</td><td>0.8735</td><td>0.0156</td><td>8.5821</td><td>6.6638</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>task_change</td><td>multi_transition</td><td>181</td><td>41</td><td>0.7249</td><td>1.1024</td><td>0.2532</td><td>12.0358</td><td>11.6851</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>task_change</td><td>quiet</td><td>585</td><td>63</td><td>0.5828</td><td>0.8840</td><td>0.3582</td><td>9.8828</td><td>7.3362</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>task_change</td><td>single_transition</td><td>400</td><td>58</td><td>0.6395</td><td>0.9751</td><td>0.3022</td><td>10.3010</td><td>8.5968</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>season</td><td>SON</td><td>1166</td><td>63</td><td>0.6306</td><td>0.9497</td><td>0.3386</td><td>9.9082</td><td>8.2488</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>month</td><td>2026-09</td><td>668</td><td>27</td><td>0.6001</td><td>0.9252</td><td>0.1285</td><td>10.2947</td><td>10.2097</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>month</td><td>2026-10</td><td>433</td><td>31</td><td>0.6671</td><td>0.9875</td><td>0.5356</td><td>9.1083</td><td>6.8684</td></tr><tr><td>sliding_stress</td><td>planning_replay</td><td>month</td><td>2026-11</td><td>65</td><td>5</td><td>0.5696</td><td>0.8475</td><td>0.2519</td><td>11.2991</td><td>6.2183</td></tr></thead></table>
+</section>
+<section><h2>最差 Core 窗口（按 SOC 曲线 NRMSE 排序）</h2>
+<table><thead><tr><th>rank</th><th>case</th><th>mode</th><th>date</th><th>phase</th><th>horizon</th><th>load</th><th>task</th><th>SOC NRMSE ↓</th><th>terminal ↓</th><th>min ↓</th><th>solar NRMSE ↓</th><th>load NRMSE ↓</th></tr><tr><td>1</td><td>CORE-S009</td><td>forcing_replay</td><td>2026-09-09</td><td>eclipse</td><td>9</td><td>high</td><td>quiet</td><td>2.9054</td><td>3.8903</td><td>3.8903</td><td>N/A</td><td>13.1054</td></tr><tr><td>2</td><td>CORE-S073</td><td>forcing_replay</td><td>2026-10-27</td><td>eclipse</td><td>10</td><td>high</td><td>multi_transition</td><td>2.8929</td><td>4.2426</td><td>4.2426</td><td>N/A</td><td>9.0876</td></tr><tr><td>3</td><td>CORE-S025</td><td>forcing_replay</td><td>2026-09-17</td><td>mixed</td><td>9</td><td>high</td><td>quiet</td><td>2.7895</td><td>5.9071</td><td>2.8883</td><td>0.0000</td><td>8.3643</td></tr><tr><td>4</td><td>CORE-S020</td><td>forcing_replay</td><td>2026-09-16</td><td>mixed</td><td>9</td><td>high</td><td>multi_transition</td><td>2.7566</td><td>6.6756</td><td>2.2924</td><td>0.0000</td><td>19.4536</td></tr><tr><td>5</td><td>CORE-S013</td><td>forcing_replay</td><td>2026-09-10</td><td>mixed</td><td>10</td><td>high</td><td>multi_transition</td><td>2.6423</td><td>5.8215</td><td>2.4051</td><td>0.0000</td><td>77.5030</td></tr><tr><td>6</td><td>CORE-S058</td><td>forcing_replay</td><td>2026-10-12</td><td>eclipse</td><td>10</td><td>high</td><td>quiet</td><td>2.4593</td><td>4.1734</td><td>4.1734</td><td>N/A</td><td>5.9007</td></tr><tr><td>7</td><td>CORE-S021</td><td>forcing_replay</td><td>2026-09-16</td><td>eclipse</td><td>8</td><td>high</td><td>quiet</td><td>2.2944</td><td>2.8941</td><td>2.8941</td><td>N/A</td><td>4.3361</td></tr><tr><td>8</td><td>CORE-S071</td><td>forcing_replay</td><td>2026-10-25</td><td>eclipse</td><td>10</td><td>high</td><td>quiet</td><td>1.9259</td><td>3.8941</td><td>3.8941</td><td>N/A</td><td>14.6180</td></tr><tr><td>9</td><td>CORE-S069</td><td>forcing_replay</td><td>2026-10-23</td><td>eclipse</td><td>9</td><td>high</td><td>quiet</td><td>1.9170</td><td>3.0831</td><td>3.0831</td><td>N/A</td><td>9.1230</td></tr><tr><td>10</td><td>CORE-S078</td><td>forcing_replay</td><td>2026-11-01</td><td>eclipse</td><td>8</td><td>high</td><td>multi_transition</td><td>1.8563</td><td>1.6315</td><td>1.6315</td><td>N/A</td><td>12.3699</td></tr><tr><td>1</td><td>CORE-S025</td><td>planning_replay</td><td>2026-09-17</td><td>mixed</td><td>9</td><td>high</td><td>quiet</td><td>2.9847</td><td>6.5144</td><td>2.3821</td><td>35.5256</td><td>8.3643</td></tr><tr><td>2</td><td>CORE-S009</td><td>planning_replay</td><td>2026-09-09</td><td>eclipse</td><td>9</td><td>high</td><td>quiet</td><td>2.9054</td><td>3.8903</td><td>3.8903</td><td>N/A</td><td>13.1054</td></tr><tr><td>3</td><td>CORE-S073</td><td>planning_replay</td><td>2026-10-27</td><td>eclipse</td><td>10</td><td>high</td><td>multi_transition</td><td>2.8929</td><td>4.2426</td><td>4.2426</td><td>N/A</td><td>9.0876</td></tr><tr><td>4</td><td>CORE-S020</td><td>planning_replay</td><td>2026-09-16</td><td>mixed</td><td>9</td><td>high</td><td>multi_transition</td><td>2.7787</td><td>6.7664</td><td>2.2924</td><td>21.2911</td><td>19.4536</td></tr><tr><td>5</td><td>CORE-S013</td><td>planning_replay</td><td>2026-09-10</td><td>mixed</td><td>10</td><td>high</td><td>multi_transition</td><td>2.7619</td><td>6.2292</td><td>2.3550</td><td>36.4272</td><td>77.5030</td></tr><tr><td>6</td><td>CORE-S058</td><td>planning_replay</td><td>2026-10-12</td><td>eclipse</td><td>10</td><td>high</td><td>quiet</td><td>2.4593</td><td>4.1734</td><td>4.1734</td><td>N/A</td><td>5.9007</td></tr><tr><td>7</td><td>CORE-S021</td><td>planning_replay</td><td>2026-09-16</td><td>eclipse</td><td>8</td><td>high</td><td>quiet</td><td>2.2944</td><td>2.8941</td><td>2.8941</td><td>N/A</td><td>4.3361</td></tr><tr><td>8</td><td>CORE-S038</td><td>planning_replay</td><td>2026-09-24</td><td>sun</td><td>8</td><td>low</td><td>multi_transition</td><td>1.9842</td><td>1.7425</td><td>0.0000</td><td>24.0939</td><td>11.1882</td></tr><tr><td>9</td><td>CORE-S071</td><td>planning_replay</td><td>2026-10-25</td><td>eclipse</td><td>10</td><td>high</td><td>quiet</td><td>1.9259</td><td>3.8941</td><td>3.8941</td><td>N/A</td><td>14.6180</td></tr><tr><td>10</td><td>CORE-S069</td><td>planning_replay</td><td>2026-10-23</td><td>eclipse</td><td>9</td><td>high</td><td>quiet</td><td>1.9170</td><td>3.0831</td><td>3.0831</td><td>N/A</td><td>9.1230</td></tr></thead></table>
+</section>
+<section><h2>Worst-case 曲线</h2>
+<div class='curve'><h3>CORE-S009 · forcing_replay · rank 1</h3><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S009 forcing_replay: actual vs predicted SOC" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S009 forcing_replay: actual vs predicted SOC</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,73.33 182.44,74.49 286.89,79.90 391.33,79.90 495.78,79.90 600.22,79.90 704.67,83.20 809.11,85.84 913.56,85.84 1018.00,85.84" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,73.33 182.44,73.82 286.89,74.31 391.33,74.80 495.78,75.29 600.22,75.78 704.67,76.27 809.11,76.77 913.56,77.26 1018.00,77.75" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-09-09 21:06 → 2026-09-09 21:15</text></svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S009 forcing_replay: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S009 forcing_replay: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.8409</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6151</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.3893</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1635</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.06229</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:06</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:08</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:10</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:12</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:14</text>
+<polyline points="78.00,50.01 195.50,61.11 313.00,61.11 430.50,61.11 548.00,61.11 665.50,67.89 783.00,73.31 900.50,73.31 1018.00,73.31" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,48.62 195.50,49.63 313.00,50.64 430.50,51.65 548.00,52.66 665.50,53.67 783.00,54.67 900.50,55.68 1018.00,56.69" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S009 forcing_replay: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S009 forcing_replay: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.08</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.5</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.21</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.08</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:06</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:08</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:10</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:12</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:14</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S009 forcing_replay: solar step energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S009 forcing_replay: solar step energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.08</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.5</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.21</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.08</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:06</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:08</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:10</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:12</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:14</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed Wh/step</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted Wh/step</text>
+</svg></div><div class='curve'><h3>CORE-S073 · forcing_replay · rank 2</h3><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S073 forcing_replay: actual vs predicted SOC" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S073 forcing_replay: actual vs predicted SOC</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,66.72 172.00,73.33 266.00,73.33 360.00,73.33 454.00,73.33 548.00,73.33 642.00,73.33 736.00,74.43 830.00,77.60 924.00,79.90 1018.00,79.90" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,66.72 172.00,67.15 266.00,67.59 360.00,68.03 454.00,68.46 548.00,68.90 642.00,69.34 736.00,69.77 830.00,70.20 924.00,70.64 1018.00,71.07" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-10-27 21:31 → 2026-10-27 21:41</text></svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S073 forcing_replay: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S073 forcing_replay: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.9039</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6612</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.4185</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1758</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.06695</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:31</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:33</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:35</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:37</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:40</text>
+<polyline points="78.00,60.42 182.44,60.42 286.89,60.42 391.33,60.42 495.78,60.42 600.22,60.42 704.67,62.52 809.11,68.58 913.56,72.97 1018.00,72.97" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,48.62 182.44,49.45 286.89,50.29 391.33,51.12 495.78,51.96 600.22,52.79 704.67,53.62 809.11,54.45 913.56,55.28 1018.00,56.11" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S073 forcing_replay: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S073 forcing_replay: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.08</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.5</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.21</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.08</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:31</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:33</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:35</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:37</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:40</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S073 forcing_replay: solar step energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S073 forcing_replay: solar step energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.08</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.5</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.21</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.08</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:31</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:33</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:35</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:37</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:40</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed Wh/step</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted Wh/step</text>
+</svg></div><div class='curve'><h3>CORE-S025 · forcing_replay · rank 3</h3><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S025 forcing_replay: actual vs predicted SOC" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S025 forcing_replay: actual vs predicted SOC</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,91.78 182.44,93.53 286.89,97.73 391.33,97.73 495.78,97.73 600.22,98.08 704.67,104.34 809.11,103.08 913.56,89.47 1018.00,85.84" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,91.78 182.44,92.71 286.89,93.64 391.33,94.57 495.78,95.49 600.22,96.42 704.67,97.35 809.11,98.28 913.56,98.34 1018.00,98.13" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-09-17 20:09 → 2026-09-17 20:18</text></svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S025 forcing_replay: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S025 forcing_replay: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.7273</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.532</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.3367</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1414</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.05387</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:17</text>
+<polyline points="78.00,66.88 195.50,76.85 313.00,76.85 430.50,76.85 548.00,77.68 665.50,92.56 783.00,89.56 900.50,57.24 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,64.94 195.50,67.14 313.00,69.34 430.50,71.55 548.00,73.75 665.50,75.95 783.00,78.15 900.50,78.30 1018.00,77.80" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S025 forcing_replay: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S025 forcing_replay: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">633.3</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">463.2</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">293.2</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">123.1</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-46.91</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:17</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,93.68 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S025 forcing_replay: solar step energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S025 forcing_replay: solar step energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">10.55</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">7.72</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">4.886</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">2.052</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.7818</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:17</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed Wh/step</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,93.68 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted Wh/step</text>
+</svg></div><div class='curve'><h3>CORE-S020 · forcing_replay · rank 4</h3><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020 forcing_replay: actual vs predicted SOC" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S020 forcing_replay: actual vs predicted SOC</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,77.45 182.44,79.90 286.89,79.90 391.33,79.90 495.78,79.90 600.22,83.53 704.67,85.84 809.11,85.84 913.56,73.72 1018.00,66.72" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,77.45 182.44,77.91 286.89,78.36 391.33,78.81 495.78,79.26 600.22,79.72 704.67,80.17 809.11,80.62 913.56,81.07 1018.00,80.61" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-09-16 20:28 → 2026-09-16 20:37</text></svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020 forcing_replay: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S020 forcing_replay: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.9079</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6641</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.4203</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1765</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.06725</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:28</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:30</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:32</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:34</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:36</text>
+<polyline points="78.00,73.68 195.50,73.68 313.00,73.68 430.50,73.68 548.00,80.59 665.50,84.98 783.00,84.98 900.50,61.92 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,69.89 195.50,70.75 313.00,71.61 430.50,72.47 548.00,73.33 665.50,74.20 783.00,75.06 900.50,75.91 1018.00,75.03" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020 forcing_replay: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S020 forcing_replay: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">518.7</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">379.4</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">240.2</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">100.9</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-38.42</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:28</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:30</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:32</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:34</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:36</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020 forcing_replay: solar step energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S020 forcing_replay: solar step energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">8.646</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">6.324</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">4.003</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">1.681</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.6404</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:28</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:30</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:32</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:34</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:36</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed Wh/step</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted Wh/step</text>
+</svg></div><div class='curve'><h3>CORE-S013 · forcing_replay · rank 5</h3><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S013 forcing_replay: actual vs predicted SOC" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S013 forcing_replay: actual vs predicted SOC</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,85.84 172.00,85.84 266.00,85.84 360.00,85.84 454.00,85.84 548.00,91.24 642.00,91.78 736.00,91.78 830.00,87.82 924.00,76.05 1018.00,73.33" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,85.84 172.00,86.05 266.00,86.16 360.00,86.26 454.00,86.36 548.00,86.47 642.00,86.57 736.00,86.68 830.00,86.78 924.00,86.44 1018.00,85.44" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-09-10 20:48 → 2026-09-10 20:58</text></svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S013 forcing_replay: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S013 forcing_replay: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.8455</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6185</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.3914</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1644</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.06263</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:48</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:50</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:52</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:54</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:57</text>
+<polyline points="78.00,74.18 182.44,74.18 286.89,74.18 391.33,74.18 495.78,85.21 600.22,86.32 704.67,86.32 809.11,78.23 913.56,54.18 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,74.61 182.44,74.83 286.89,75.04 391.33,75.25 495.78,75.46 600.22,75.68 704.67,75.89 809.11,76.10 913.56,75.40 1018.00,73.35" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S013 forcing_replay: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S013 forcing_replay: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">642.2</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">469.8</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">297.3</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">124.9</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-47.57</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:48</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:50</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:52</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:54</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:57</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,157.91 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S013 forcing_replay: solar step energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S013 forcing_replay: solar step energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">10.7</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">7.83</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">4.956</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">2.081</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.7929</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:48</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:50</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:52</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:54</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:57</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed Wh/step</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,157.91 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted Wh/step</text>
+</svg></div><div class='curve'><h3>CORE-S025 · planning_replay · rank 1</h3><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S025 planning_replay: actual vs predicted SOC" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S025 planning_replay: actual vs predicted SOC</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,91.78 182.44,93.53 286.89,97.73 391.33,97.73 495.78,97.73 600.22,98.08 704.67,104.34 809.11,103.08 913.56,89.47 1018.00,85.84" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,91.78 182.44,92.71 286.89,93.64 391.33,94.57 495.78,95.49 600.22,96.42 704.67,97.35 809.11,98.28 913.56,99.20 1018.00,99.39" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-09-17 20:09 → 2026-09-17 20:18</text></svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S025 planning_replay: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S025 planning_replay: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.7273</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.532</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.3367</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1414</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.05387</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:17</text>
+<polyline points="78.00,66.88 195.50,76.85 313.00,76.85 430.50,76.85 548.00,77.68 665.50,92.56 783.00,89.56 900.50,57.24 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,64.94 195.50,67.14 313.00,69.34 430.50,71.55 548.00,73.75 665.50,75.95 783.00,78.15 900.50,80.36 1018.00,80.80" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S025 planning_replay: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S025 planning_replay: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">633.3</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">463.2</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">293.2</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">123.1</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-46.91</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:17</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,113.55" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S025 planning_replay: solar step energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S025 planning_replay: solar step energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">10.55</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">7.72</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">4.886</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">2.052</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.7818</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-17 20:17</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed Wh/step</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,113.55" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted Wh/step</text>
+</svg></div><div class='curve'><h3>CORE-S009 · planning_replay · rank 2</h3><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S009 planning_replay: actual vs predicted SOC" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S009 planning_replay: actual vs predicted SOC</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,73.33 182.44,74.49 286.89,79.90 391.33,79.90 495.78,79.90 600.22,79.90 704.67,83.20 809.11,85.84 913.56,85.84 1018.00,85.84" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,73.33 182.44,73.82 286.89,74.31 391.33,74.80 495.78,75.29 600.22,75.78 704.67,76.27 809.11,76.77 913.56,77.26 1018.00,77.75" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-09-09 21:06 → 2026-09-09 21:15</text></svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S009 planning_replay: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S009 planning_replay: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.8409</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6151</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.3893</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1635</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.06229</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:06</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:08</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:10</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:12</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:14</text>
+<polyline points="78.00,50.01 195.50,61.11 313.00,61.11 430.50,61.11 548.00,61.11 665.50,67.89 783.00,73.31 900.50,73.31 1018.00,73.31" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,48.62 195.50,49.63 313.00,50.64 430.50,51.65 548.00,52.66 665.50,53.67 783.00,54.67 900.50,55.68 1018.00,56.69" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S009 planning_replay: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S009 planning_replay: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.08</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.5</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.21</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.08</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:06</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:08</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:10</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:12</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:14</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S009 planning_replay: solar step energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S009 planning_replay: solar step energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.08</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.5</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.21</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.08</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:06</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:08</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:10</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:12</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-09 21:14</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed Wh/step</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted Wh/step</text>
+</svg></div><div class='curve'><h3>CORE-S073 · planning_replay · rank 3</h3><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S073 planning_replay: actual vs predicted SOC" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S073 planning_replay: actual vs predicted SOC</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,66.72 172.00,73.33 266.00,73.33 360.00,73.33 454.00,73.33 548.00,73.33 642.00,73.33 736.00,74.43 830.00,77.60 924.00,79.90 1018.00,79.90" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,66.72 172.00,67.15 266.00,67.59 360.00,68.03 454.00,68.46 548.00,68.90 642.00,69.34 736.00,69.77 830.00,70.20 924.00,70.64 1018.00,71.07" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-10-27 21:31 → 2026-10-27 21:41</text></svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S073 planning_replay: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S073 planning_replay: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.9039</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6612</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.4185</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1758</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.06695</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:31</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:33</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:35</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:37</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:40</text>
+<polyline points="78.00,60.42 182.44,60.42 286.89,60.42 391.33,60.42 495.78,60.42 600.22,60.42 704.67,62.52 809.11,68.58 913.56,72.97 1018.00,72.97" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,48.62 182.44,49.45 286.89,50.29 391.33,51.12 495.78,51.96 600.22,52.79 704.67,53.62 809.11,54.45 913.56,55.28 1018.00,56.11" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S073 planning_replay: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S073 planning_replay: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.08</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.5</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.21</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.08</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:31</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:33</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:35</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:37</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:40</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S073 planning_replay: solar step energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S073 planning_replay: solar step energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.08</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.5</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.21</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.08</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:31</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:33</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:35</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:37</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-27 21:40</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed Wh/step</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted Wh/step</text>
+</svg></div><div class='curve'><h3>CORE-S020 · planning_replay · rank 4</h3><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020 planning_replay: actual vs predicted SOC" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S020 planning_replay: actual vs predicted SOC</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,77.45 182.44,79.90 286.89,79.90 391.33,79.90 495.78,79.90 600.22,83.53 704.67,85.84 809.11,85.84 913.56,73.72 1018.00,66.72" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,77.45 182.44,77.91 286.89,78.36 391.33,78.81 495.78,79.26 600.22,79.72 704.67,80.17 809.11,80.62 913.56,81.07 1018.00,80.80" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-09-16 20:28 → 2026-09-16 20:37</text></svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020 planning_replay: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S020 planning_replay: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.9079</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6641</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.4203</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1765</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.06725</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:28</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:30</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:32</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:34</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:36</text>
+<polyline points="78.00,73.68 195.50,73.68 313.00,73.68 430.50,73.68 548.00,80.59 665.50,84.98 783.00,84.98 900.50,61.92 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,69.89 195.50,70.75 313.00,71.61 430.50,72.47 548.00,73.33 665.50,74.20 783.00,75.06 900.50,75.91 1018.00,75.39" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020 planning_replay: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S020 planning_replay: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">518.7</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">379.4</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">240.2</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">100.9</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-38.42</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:28</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:30</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:32</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:34</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:36</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,87.53" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020 planning_replay: solar step energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S020 planning_replay: solar step energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">8.646</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">6.324</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">4.003</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">1.681</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.6404</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:28</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:30</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:32</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:34</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:36</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed Wh/step</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,87.53" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted Wh/step</text>
+</svg></div><div class='curve'><h3>CORE-S013 · planning_replay · rank 5</h3><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S013 planning_replay: actual vs predicted SOC" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S013 planning_replay: actual vs predicted SOC</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,85.84 172.00,85.84 266.00,85.84 360.00,85.84 454.00,85.84 548.00,91.24 642.00,91.78 736.00,91.78 830.00,87.82 924.00,76.05 1018.00,73.33" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,85.84 172.00,86.05 266.00,86.16 360.00,86.26 454.00,86.36 548.00,86.47 642.00,86.57 736.00,86.68 830.00,86.78 924.00,86.88 1018.00,86.28" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-09-10 20:48 → 2026-09-10 20:58</text></svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S013 planning_replay: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S013 planning_replay: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.8455</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6185</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.3914</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1644</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.06263</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:48</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:50</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:52</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:54</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:57</text>
+<polyline points="78.00,74.18 182.44,74.18 286.89,74.18 391.33,74.18 495.78,85.21 600.22,86.32 704.67,86.32 809.11,78.23 913.56,54.18 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,74.61 182.44,74.83 286.89,75.04 391.33,75.25 495.78,75.46 600.22,75.68 704.67,75.89 809.11,76.10 913.56,76.31 1018.00,75.09" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S013 planning_replay: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S013 planning_replay: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">642.2</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">469.8</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">297.3</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">124.9</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-47.57</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:48</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:50</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:52</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:54</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:57</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,115.19" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted</text>
+</svg><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S013 planning_replay: solar step energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S013 planning_replay: solar step energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">10.7</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">7.83</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">4.956</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">2.081</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.7929</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:48</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:50</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:52</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:54</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-10 20:57</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed Wh/step</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,115.19" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">predicted Wh/step</text>
+</svg></div>
+</section>
+<section><h2>与 W01–W05 Legacy Reference 对照</h2>
+<p>状态：not_comparable_policy_change。Legacy 只作参照，
+不计入主集。若运营 policy 不同，误差差异主要是口径变化，不能解释为改善或恶化。</p>
+<p>Policy 已变化，不提供改善/恶化比较。</p>
+</section>
+<section><h2>能力边界</h2>
+<ul>
+<li>真实留出日期 63 个、813 个有效分钟、82 个短段；每段仅 6–12 个分钟点。</li>
+<li>SOC 是 TMD019/V-SOC 条件标签，存在电压量化台阶，不是飞行级绝对 SOC。</li>
+<li>太阳是方案 B 代理；电池充放电由母线差额推断，不是独立测量。</li>
+<li>任务计划为历史功率变化反推，不是事前上注计划。</li>
+<li>planning 相位来自回看案例；没有可信 TLE/姿态时不能称物理轨道模型验证。</li>
+<li>coverage 只代表当前 63 个留出日期和短窗口，不外推到全季节、全寿命。</li>
+</ul>
+</section>
+</main></body></html>

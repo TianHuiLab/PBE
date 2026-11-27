@@ -63,6 +63,10 @@ MAE为3.07%、负载能量绝对相对误差MAE为3.20%。但6个测试SOC均接
 | 17 | [单机插件化能源平衡技术方案](17_单机插件化能源平衡技术方案_草案.md) | 单机边界、插件契约和物理闭合门控草案 | 📄 文档 | 草案 |
 | 18 | [设计功耗对照](18_设计功耗对照_供配电设计表.md) | 设计表、实际供电轨与遥测支路逐项对照 | 📄 文档 | **现行** |
 | 19 | [三体01星单机模型适用性评估与优化](19_三体01星单机模型适用性评估与优化.md) | 25个支路模型、异常值、供电轨、误差与优化优先级 | 📄 文档 | **现行** |
+| 20 | [进阶未来能源预测：轨道/太阳与电池簿记](20_进阶未来能源预测_轨道太阳与电池簿记.md) | 自动阳影、太阳阵、电池容量/可用电量与逐单机曲线 | 📄 文档/工具 | **现行** |
+| 21 | [真实在轨预测回放与收敛评估](21_真实在轨预测回放与收敛评估.md) | W01–W05 两档回放、逐窗口指标、离线曲线和收敛台账 | 📄 文档/工具 | **现行** |
+| 22 | [PBE_Pro 曲线预测基准 v1](22_PBE_Pro曲线预测基准v1.md) | 82 个 core、1,166 个滑动压力窗口、分层指标和最差案例 | 📄 文档/工具 | **现行** |
+| 23 | [PBE_Pro SOC 下限 40% 与可用能力拆分](23_PBE_Pro_SOC下限40与可用能力拆分.md) | 40% 运营下限、太阳阵/蓄电池能力分列与 CORE-S020 专题 | 📄 文档/工具 | **现行** |
 
 > **工具链说明**：03/04/05 为已废弃的 v1 工具。09/10、`framework_documentation.html` 和根目录的 `framework_documentation_current.html` 为历史快照；当前宽表结果见上表中的星号区分报告。
 
@@ -85,6 +89,11 @@ s1_fetch.py + s1_fetch_raw.py ──▶ 各星专属目录的分钟/原始采样
 | `interval_energy.py` | 对相邻原始采样做功率梯形积分，超过 10 秒的缺口不外推 |
 | `s3_run.py` | 校验两份来源清单，运行评估，输出逐分钟、日报和摘要 JSON |
 | `gen_charts.py` | 由摘要与数据生成当前离线 HTML；旧 HTML 保留历史快照 |
+| `advanced_energy_forecast.py` | 进阶入口：当前状态 + 未来任务 + 轨道/太阳配置 → 自动阳影、太阳阵、电池容量/可用电量和逐单机曲线 |
+| `orbital_solar_power.py` | 配置驱动二体轨道、低精度太阳方向、本影/半影角圆盘、姿态与太阳阵理想 MPP 模型 |
+| `replay_advanced_forecast.py` | 真实留出遥测回放：forcing/planning 两档、逐窗口指标、误差曲线和追加式收敛台账 |
+| `curve_benchmark.py` | 从 82 个连续留出段生成 core/sliding 曲线基准，执行两档回放、分层统计、Bootstrap 和收敛门禁 |
+| `replay_benchmark/policies/soc_floor_40.json` | PBE_Pro 独立 40% SOC floor policy，不修改历史 5% 配置与结果 |
 | `design_compare.py`、`config/design_load_table.json` | 表 5-32 供配电设计表 × 图 5-38 供电电压 × 遥测支路电流的逐单机功率对照；生成 HTML 的“设计功耗对照”章节与两张静态图 |
 | `s6_fetch_abs_current.py` | 为磁力矩器等双向电流测点聚合 `mean(|I|)` 分钟序列（`data_abs_current_minute.csv`），供对照模块按 `stat="abs_current"` 读取 |
 | `tests/`、`test_chart_documentation.py` | 内核、HTTP、合成端到端与真实数据图表回归 |
@@ -239,6 +248,95 @@ python yj3d_report.py
 ```
 
 其查询窗口由 `satellites/YJ-3D/config/assessment_params.json` 指定为北京时间半开区间 `[2026-07-24, 2026-10-28)`。数据库连接沿用前述本地 `.env`/环境变量；`yj3d_report.py` 还读取本星曲线和已有分钟数据，不需重新查询数据库即可更新条件 SOC。完整字段、量程、来源哈希、有效区间与缺口见[云尖3D分析](satellites/YJ-3D/能源评估分析_YJ-3D.md)。
+
+### 3.3 进阶未来能源预测
+
+`advanced_energy_forecast.py` 从当前状态、未来程控任务和卫星轨道/姿态/太阳阵配置
+自动计算未来阳照、半影和本影，复用 `unit_power_models.json` 与
+`predict_battery_state` 生成三组核心曲线：
+
+- 电池 SOC、剩余 Ah/kWh、到 SOC floor 的可用电量；
+- 太阳阵理想 MPP/母线可用功率、电池充放电和逐步可用供能；
+- 整星/背景负载及每个任务单机功率和窗口耗能。
+
+```powershell
+python advanced_energy_forecast.py `
+  --request satellites/SCS-01-01/advanced_forecast/example_advanced_input.json `
+  --models satellites/SCS-01-01/power_model/unit_power_models.json `
+  --orbit-config satellites/SCS-01-01/advanced_forecast/synthetic_orbit_solar.json `
+  --profile-dir satellites/SCS-01-01/config `
+  --out-dir satellites/SCS-01-01/advanced_forecast/example_output
+```
+
+进阶输入不接收手填 `phase_segments`。样例的轨道、姿态和太阳阵参数明确为合成值；
+轨道使用二体规划传播，太阳方向使用低精度解析星历，阴影采用本影/半影角圆盘重叠近似。
+输入、轨道配置和输出 Schema 位于 `schemas/`，公式与证据边界见
+[20 号方法文档](20_进阶未来能源预测_轨道太阳与电池簿记.md)。
+
+### 3.4 真实在轨回放与收敛门禁
+
+`replay_advanced_forecast.py` 默认回放 SCS-01-01 的 W01–W05：
+
+```powershell
+python replay_advanced_forecast.py `
+  --profile-dir satellites/SCS-01-01 `
+  --cases W01 W02 W03 W04 W05 `
+  --modes forcing_replay planning_replay `
+  --run-id baseline-w01-w05-20261118
+```
+
+两档评估分别写入指标和收敛台账：
+
+- `forcing_replay`：实际相位和方案 B 太阳代理强制输入，隔离任务/负载、
+  电池簿记和 V-SOC 量化；
+- `planning_replay`：时序留出经验太阳模型，冻结案例相位由输入提供；
+- 主收敛向量为 `SOC 曲线 NRMSE ↓、终端 SOC 误差 ↓、最低 SOC 误差 ↓`；
+- 同时保留太阳/负载 NRMSE、可用能量 NRMSE、能量误差、对齐与弃配计数。
+
+任务计划为 `retrospective_reconstructed_plan`。没有真实 TLE/姿态时，
+planning 档不能称为物理轨道模型在轨验证。详见
+[21 号方法文档](21_真实在轨预测回放与收敛评估.md)。
+
+### 3.5 PBE_Pro Curve Benchmark v1
+
+`curve_benchmark.py` 构建并运行当前完整留出曲线基准：
+
+```powershell
+python curve_benchmark.py `
+  --profile-dir satellites/SCS-01-01 `
+  --run-id curve-benchmark-v1-core-sliding-20261118
+```
+
+数据集：
+
+- Core：82 个互不重叠窗口，每段一个；
+- Sliding：1,166 个 3/5/8/10 分钟重叠窗口；
+- Legacy：W01–W05 单独参照；
+- 63 个日期、813 分钟、82 个 6–12 分钟连续段。
+
+当前主集日期等权 SOC NRMSE：forcing `1.1072% ↓`、
+planning `1.0072% ↓`；planning 太阳能 NRMSE `10.8408% ↓`。
+主集用于当前留出集主要效果判断；滑动集只用于压力和稳定性覆盖。
+详见 [22 号方法文档](22_PBE_Pro曲线预测基准v1.md)。
+
+### 3.6 PBE_Pro SOC floor 40%
+
+```powershell
+python curve_benchmark.py `
+  --profile-dir satellites/SCS-01-01 `
+  --out-dir satellites/SCS-01-01/replay_benchmark/v2-socfloor40 `
+  --policy-config satellites/SCS-01-01/replay_benchmark/policies/soc_floor_40.json `
+  --run-id curve-benchmark-v2-socfloor40-20261119
+```
+
+40% floor 对应 `0.728 kWh`。新版本将：
+
+- 太阳阵母线可用功率 W、逐步 Wh；
+- 蓄电池 floor 以上可用 kWh/Ah；
+
+分开输出，不合并为一条“可用电量”。SOC 图用红色虚线标明 40% 运营下限。
+旧 5% benchmark 保持可复现；新旧 policy 差异不作为模型改善/恶化。
+详见 [23 号方法文档](23_PBE_Pro_SOC下限40与可用能力拆分.md)。
 
 ### 4. 运行测试
 

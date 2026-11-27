@@ -1,0 +1,33 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "laser_processor_1": [
+      {
+        "start": "2026-09-09T12:10:00",
+        "end": "2026-09-09T12:11:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-09-09T12:11:00",
+        "end": "2026-09-09T12:13:00",
+        "mode": "active"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-09-09T12:10:00",
+      "end": "2026-09-09T12:11:00",
+      "unit": "laser_processor_1",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-09-09T12:11:00",
+      "end": "2026-09-09T12:13:00",
+      "unit": "laser_processor_1",
+      "run_mode": "active",
+      "after_mode": "active"
+    }
+  ]
+}

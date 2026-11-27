@@ -1,0 +1,21 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "reaction_wheel_1": [
+      {
+        "start": "2026-10-31T20:20:00",
+        "end": "2026-10-31T20:23:00",
+        "mode": "active"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-10-31T20:20:00",
+      "end": "2026-10-31T20:23:00",
+      "unit": "reaction_wheel_1",
+      "run_mode": "active",
+      "after_mode": "active"
+    }
+  ]
+}

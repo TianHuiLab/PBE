@@ -1,0 +1,33 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "heater_star_b_main": [
+      {
+        "start": "2026-10-23T07:00:00",
+        "end": "2026-10-23T07:03:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-10-23T07:03:00",
+        "end": "2026-10-23T07:10:00",
+        "mode": "active"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-10-23T07:00:00",
+      "end": "2026-10-23T07:03:00",
+      "unit": "heater_star_b_main",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-23T07:03:00",
+      "end": "2026-10-23T07:10:00",
+      "unit": "heater_star_b_main",
+      "run_mode": "active",
+      "after_mode": "active"
+    }
+  ]
+}

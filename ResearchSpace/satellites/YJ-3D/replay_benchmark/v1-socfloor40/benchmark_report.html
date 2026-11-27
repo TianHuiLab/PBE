@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBE_Pro YJ-3D 曲线预测基准 v1 · SOC 运营下限 40%</title>
+<style>
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+background:#f4f6f7;color:#263238}main{max-width:1320px;margin:auto;padding:28px}
+section{background:white;border-radius:10px;padding:18px;margin:18px 0;
+box-shadow:0 2px 12px rgba(38,50,56,.07)}h1,h2{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border-bottom:1px solid #eceff1;padding:7px;text-align:left}
+th{background:#eceff1}.cards{display:grid;grid-template-columns:repeat(5,1fr);
+gap:12px}.card{background:white;border-radius:9px;padding:14px;
+box-shadow:0 2px 10px rgba(38,50,56,.06)}.card b{display:block;
+font-size:12px;color:#607d8b}.card span{font-size:20px;font-weight:650}
+.note{background:#fff8e1;border-left:4px solid #f9a825;padding:12px 14px}
+.warn{background:#ffebee;border-left:4px solid #c62828;padding:12px 14px}
+code{background:#eceff1;padding:2px 4px;border-radius:3px}
+</style></head><body><main>
+<h1>PBE_Pro YJ-3D 曲线预测基准 v1 · SOC 运营下限 40%</h1>
+<p>YJ-3D · run_id <code>yj3d-pbe-pro-socfloor40-final-20261119+0800</code> ·
+19 个时序留出日期 · 3 个长连续段 · 模型冻结，无测试期调参。</p>
+<div class="note">
+主集为每个留出日期一个非重叠窗口，覆盖 19 个日期；
+horizon 覆盖 {&quot;10&quot;: 7, &quot;30&quot;: 6, &quot;45&quot;: 6}。
+stress 集 57 个窗口为固定 seed 的确定性
+date×horizon 抽样，时间重叠、不独立，不报告置信区间。
+W01–W06 共 6 个窗口仅作 legacy reference，不进入 core 聚合。
+</div>
+<div class="warn">
+<b>相位边界：</b>TMZS003 在该留出期没有 eclipse 分钟；14 个“未判定”分钟
+集中在 2026-10-22 电池/母线与电流异常段，不能生成有效 SOC 主标签。
+因此 core 有效相位只有 sun，不把缺失的地影或坏混合标签伪造成覆盖。
+</div>
+<div class="cards">
+<div class="card"><b>运行策略</b><span>SOC 40%</span></div>
+<div class="card"><b>core 窗口</b><span>19</span></div>
+<div class="card"><b>日期</b><span>19</span></div>
+<div class="card"><b>stress</b><span>57</span></div>
+<div class="card"><b>legacy</b><span>6</span></div>
+</div>
+<section><h2>核心日期等权指标</h2>
+<table><tr><th>mode</th><th>SOC MAE pp ↓</th><th>SOC RMSE pp ↓</th><th>SOC P95 pp ↓</th><th>terminal SOC pp ↓</th><th>battery avail kWh ↓</th><th>BCR NRMSE % ↓</th><th>BCR energy % ↓</th><th>load NRMSE % ↓</th><th>load energy % ↓</th></tr><tr><td>forcing_replay</td><td>0.0306</td><td>0.0389</td><td>0.0634</td><td>0.0484</td><td>0.0005</td><td>0.0000</td><td>0.0000</td><td>10.9696</td><td>4.5051</td></tr><tr><td>planning_replay</td><td>0.0277</td><td>0.0347</td><td>0.0553</td><td>0.0519</td><td>0.0005</td><td>8.6711</td><td>2.7510</td><td>10.9696</td><td>4.5051</td></tr></table>
+<p>日期等权均值；不确定性见 aggregate JSON 的 95% 日期聚类 Bootstrap。</p>
+</section>
+<section><h2>按 horizon 分层</h2>
+<table><tr><th>mode</th><th>n</th><th>horizon min</th><th>SOC MAE pp ↓</th><th>SOC RMSE pp ↓</th><th>SOC P95 pp ↓</th><th>terminal SOC pp ↓</th><th>battery avail kWh ↓</th><th>BCR NRMSE % ↓</th><th>BCR energy % ↓</th><th>load NRMSE % ↓</th><th>load energy % ↓</th></tr><tr><td>forcing_replay</td><td>7</td><td>10</td><td>0.0050</td><td>0.0087</td><td>0.0163</td><td>0.0021</td><td>0.0000</td><td>0.0000</td><td>0.0000</td><td>10.9924</td><td>3.4230</td></tr><tr><td>forcing_replay</td><td>6</td><td>30</td><td>0.0294</td><td>0.0375</td><td>0.0644</td><td>0.0484</td><td>0.0005</td><td>0.0000</td><td>0.0000</td><td>11.0566</td><td>5.3656</td></tr><tr><td>forcing_replay</td><td>6</td><td>45</td><td>0.0618</td><td>0.0755</td><td>0.1174</td><td>0.1024</td><td>0.0010</td><td>0.0000</td><td>0.0000</td><td>10.8561</td><td>4.9072</td></tr><tr><td>planning_replay</td><td>7</td><td>10</td><td>0.0000</td><td>0.0001</td><td>0.0002</td><td>0.0003</td><td>0.0000</td><td>9.5067</td><td>4.0228</td><td>10.9924</td><td>3.4230</td></tr><tr><td>planning_replay</td><td>6</td><td>30</td><td>0.0275</td><td>0.0346</td><td>0.0578</td><td>0.0508</td><td>0.0005</td><td>8.0284</td><td>2.1645</td><td>11.0566</td><td>5.3656</td></tr><tr><td>planning_replay</td><td>6</td><td>45</td><td>0.0603</td><td>0.0750</td><td>0.1171</td><td>0.1132</td><td>0.0011</td><td>8.3391</td><td>1.8539</td><td>10.8561</td><td>4.9072</td></tr></table></section>
+<section><h2>SOC 饱和与 V-SOC 条件边界</h2>
+<table><tr><th>mode</th><th>saturated windows</th><th>saturated state samples</th><th>saturated charge samples</th><th>initial V-SOC upper-boundary windows</th><th>endpoint V-SOC boundary windows</th></tr><tr><td>forcing_replay</td><td>19</td><td>166</td><td>123</td><td>19</td><td>19</td></tr><tr><td>planning_replay</td><td>19</td><td>166</td><td>123</td><td>19</td><td>19</td></tr></table>
+<p>YJ-3D 大多数日期电池电压高于 V-SOC 表上端，窗口起点被映射为 100% SOC。
+SOC 误差偏低不能等同于正常充放电区间的高精度；有效判别主要依赖少数
+电压进入曲线范围的时段。充电滞回、温度、倍率和老化均未建模。</p>
+</section>
+<section><h2>代表性案例</h2>
+<ul><li><a href="cases/core/CORE-YJD20261026T2030-H45/case_report.html">CORE-YJD20261026T2030-H45</a></li><li><a href="cases/core/CORE-YJD20261014T2030-H45/case_report.html">CORE-YJD20261014T2030-H45</a></li></ul>
+<p>案例页分别展示 SOC 红色 40% 虚线、BCR 母线功率 W、逐步 Wh、
+电池可用 kWh/Ah、负载、充/放电以及实际出现的物理任务单机曲线。</p>
+</section>
+<section><h2>最差 core 窗口</h2>
+<table><tr><th>rank</th><th>mode</th><th>case</th><th>date</th><th>H min</th><th>phase</th><th>SOC NRMSE pp ↓</th><th>terminal pp ↓</th><th>battery kWh ↓</th><th>saturated</th></tr><tr><td>1</td><td>forcing_replay</td><td>CORE-YJD20261026T2030-H45</td><td>2026-10-26</td><td>45</td><td>sun</td><td>0.1060</td><td>0.1726</td><td>0.0016</td><td>19</td></tr><tr><td>2</td><td>forcing_replay</td><td>CORE-YJD20261014T2030-H45</td><td>2026-10-14</td><td>45</td><td>sun</td><td>0.0932</td><td>0.1134</td><td>0.0011</td><td>7</td></tr><tr><td>3</td><td>forcing_replay</td><td>CORE-YJD20261023T0300-H45</td><td>2026-10-23</td><td>45</td><td>sun</td><td>0.0702</td><td>0.1002</td><td>0.0010</td><td>5</td></tr><tr><td>4</td><td>forcing_replay</td><td>CORE-YJD20261010T2224-H30</td><td>2026-10-10</td><td>30</td><td>sun</td><td>0.0671</td><td>0.0700</td><td>0.0007</td><td>2</td></tr><tr><td>5</td><td>forcing_replay</td><td>CORE-YJD20261011T1100-H45</td><td>2026-10-11</td><td>45</td><td>sun</td><td>0.0634</td><td>0.0525</td><td>0.0005</td><td>1</td></tr><tr><td>6</td><td>forcing_replay</td><td>CORE-YJD20261020T0700-H45</td><td>2026-10-20</td><td>45</td><td>sun</td><td>0.0628</td><td>0.1089</td><td>0.0010</td><td>1</td></tr><tr><td>7</td><td>forcing_replay</td><td>CORE-YJD20261017T2000-H45</td><td>2026-10-17</td><td>45</td><td>sun</td><td>0.0575</td><td>0.0671</td><td>0.0006</td><td>1</td></tr><tr><td>8</td><td>forcing_replay</td><td>CORE-YJD20261022T1307-H30</td><td>2026-10-22</td><td>30</td><td>sun</td><td>0.0463</td><td>0.0555</td><td>0.0005</td><td>4</td></tr><tr><td>9</td><td>forcing_replay</td><td>CORE-YJD20261013T2200-H30</td><td>2026-10-13</td><td>30</td><td>sun</td><td>0.0403</td><td>0.0902</td><td>0.0009</td><td>13</td></tr><tr><td>10</td><td>forcing_replay</td><td>CORE-YJD20261025T0630-H30</td><td>2026-10-25</td><td>30</td><td>sun</td><td>0.0400</td><td>0.0272</td><td>0.0003</td><td>4</td></tr><tr><td>1</td><td>planning_replay</td><td>CORE-YJD20261026T2030-H45</td><td>2026-10-26</td><td>45</td><td>sun</td><td>0.1058</td><td>0.1726</td><td>0.0016</td><td>19</td></tr><tr><td>2</td><td>planning_replay</td><td>CORE-YJD20261014T2030-H45</td><td>2026-10-14</td><td>45</td><td>sun</td><td>0.0963</td><td>0.1374</td><td>0.0013</td><td>7</td></tr><tr><td>3</td><td>planning_replay</td><td>CORE-YJD20261023T0300-H45</td><td>2026-10-23</td><td>45</td><td>sun</td><td>0.0706</td><td>0.1002</td><td>0.0010</td><td>5</td></tr><tr><td>4</td><td>planning_replay</td><td>CORE-YJD20261020T0700-H45</td><td>2026-10-20</td><td>45</td><td>sun</td><td>0.0690</td><td>0.1089</td><td>0.0010</td><td>1</td></tr><tr><td>5</td><td>planning_replay</td><td>CORE-YJD20261010T2224-H30</td><td>2026-10-10</td><td>30</td><td>sun</td><td>0.0674</td><td>0.0700</td><td>0.0007</td><td>2</td></tr><tr><td>6</td><td>planning_replay</td><td>CORE-YJD20261017T2000-H45</td><td>2026-10-17</td><td>45</td><td>sun</td><td>0.0576</td><td>0.0671</td><td>0.0006</td><td>1</td></tr></table></section>
+<section><h2>与 SCS-01-01 的可比性</h2>
+<p><b>不可直接横向比较。</b>SOC 标签分别为 YJ 的 V-SOC 锚点+TMEA006
+积分与 SCS 的 TMD019 映射；太阳能分别为 YJ 八路 BCR 输出与 SCS
+方案 B 代理；容量、电压、任务模型、留出日期、窗口长度与 floor 历史
+均不同。本报告只建立 YJ 自己的 40% policy 基线。</p>
+</section>
+<section><h2>证据边界</h2>
+<ul>
+<li>forcing_replay 使用实际 TMZS003 相位和实际 BCR，回答“给定太阳输入与相位时的负载/电池/任务误差”。</li>
+<li>planning_replay 使用 SCS 之外独立的 YJ 时序留出太阳模型；相位仍为冻结回看案例，不是物理轨道预测。</li>
+<li><code>solar_power_model_load_aware_holdout.json</code> 的训练时间到 2026-10-27，覆盖测试期，已记录但禁止进入主 planning。</li>
+<li>40% 是运营规划下限，不是电池设计最小 SOC、容量或 SOH 结论。</li>
+<li>eta_charge=eta_discharge=1.0 是 YJ 未验证的暂定设计值。</li>
+<li>core 只覆盖 2026-10-09 至 2026-10-27 的 19 个留出日期，不外推全季节或全寿命。</li>
+</ul>
+</section>
+</main></body></html>

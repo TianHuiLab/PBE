@@ -1,0 +1,59 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "microwave_2b": [
+      {
+        "start": "2026-09-10T20:48:00",
+        "end": "2026-09-10T20:49:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-09-10T20:49:00",
+        "end": "2026-09-10T20:53:00",
+        "mode": "idle"
+      }
+    ],
+    "reaction_wheel_1": [
+      {
+        "start": "2026-09-10T20:48:00",
+        "end": "2026-09-10T20:49:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-09-10T20:49:00",
+        "end": "2026-09-10T20:53:00",
+        "mode": "idle"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-09-10T20:48:00",
+      "end": "2026-09-10T20:49:00",
+      "unit": "microwave_2b",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-09-10T20:49:00",
+      "end": "2026-09-10T20:53:00",
+      "unit": "microwave_2b",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-09-10T20:48:00",
+      "end": "2026-09-10T20:49:00",
+      "unit": "reaction_wheel_1",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-09-10T20:49:00",
+      "end": "2026-09-10T20:53:00",
+      "unit": "reaction_wheel_1",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    }
+  ]
+}

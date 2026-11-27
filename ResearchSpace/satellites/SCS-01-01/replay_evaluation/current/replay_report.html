@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBE 真实在轨回放与收敛评估</title>
+<style>
+body { margin:0; font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+       background:#f5f7f8; color:#263238; }
+main { max-width:1220px; margin:0 auto; padding:28px; }
+h1 { margin-bottom:6px; }
+h2 { font-size:20px; margin-top:0; }
+section { background:#fff; border-radius:10px; padding:18px;
+           margin:18px 0; box-shadow:0 2px 12px rgba(38,50,56,.07); }
+.chart { margin:16px 0; border-top:1px solid #eceff1; padding-top:12px; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th,td { border-bottom:1px solid #eceff1; padding:8px; text-align:left; }
+th { background:#eceff1; }
+.note { background:#fff8e1; border-left:4px solid #f9a825;
+         padding:12px 14px; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.card { background:#fff; border-radius:9px; padding:14px;
+         box-shadow:0 2px 10px rgba(38,50,56,.06); }
+.card b { display:block; color:#607d8b; font-size:12px; }
+.card span { font-size:20px; font-weight:650; }
+details { margin-top:12px; }
+summary { cursor:pointer; font-weight:600; }
+</style>
+</head>
+<body><main>
+<h1>PBE 真实在轨回放与收敛评估</h1>
+<p>SCS-01-01，留出案例 W01, W02, W03, W04, W05；
+run_id <code>baseline-w01-w05-20261118</code>。</p>
+<div class="note">
+两档评分独立展示。forcing_replay 使用实际回看相位与方案B太阳代理；
+planning_replay 使用冻结相位和时序留出经验太阳模型。没有真实可用
+TLE/姿态产品，因此本页不证明物理轨道模型已在轨验证。
+</div>
+<div class="cards">
+  <div class="card"><b>任务来源</b><span>retrospective_reconstructed_plan</span></div>
+  <div class="card"><b>SOC 标签</b><span>TMD019 → V-SOC</span></div>
+  <div class="card"><b>未来标签</b><span>仅用于回放对照</span></div>
+</div>
+<section><h2>总体指标</h2>
+<table><thead><tr><th>模式</th><th>SOC MAE pp ↓</th>
+<th>SOC RMSE pp ↓</th><th>终端 SOC pp ↓</th>
+<th>最低 SOC pp ↓</th><th>可用能量 NRMSE % ↓</th>
+<th>太阳 NRMSE % ↓</th><th>负载 NRMSE % ↓</th></tr></thead>
+<tbody><tr><td>forcing_replay</td><td>0.9285 ↓</td><td>1.0906 ↓</td><td>1.2608 ↓</td><td>0.3003 ↓</td><td>1.0906 ↓</td><td>0.0000 ↓</td><td>10.2282 ↓</td></tr><tr><td>planning_replay</td><td>0.8160 ↓</td><td>0.9693 ↓</td><td>1.1234 ↓</td><td>0.3003 ↓</td><td>0.9693 ↓</td><td>10.2409 ↓</td><td>10.2282 ↓</td></tr></tbody></table></section>
+<section><h2>收敛台账</h2><ul><li>forcing_replay: PASS — baseline established; no previous same-mode run</li><li>planning_replay: PASS — baseline established; no previous same-mode run</li></ul></section>
+<section><h2>逐窗口指标</h2>
+<table><thead><tr><th>案例</th><th>模式</th><th>相位</th>
+<th>SOC MAE pp ↓</th><th>终端 SOC pp ↓</th>
+<th>最低 SOC pp ↓</th><th>可用能量 NRMSE % ↓</th>
+<th>太阳 NRMSE % ↓</th><th>负载 NRMSE % ↓</th></tr></thead>
+<tbody><tr><td>W01</td><td>forcing_replay</td><td>sun</td><td>1.0568 ↓</td><td>2.0399 ↓</td><td>0.0000 ↓</td><td>1.2381 ↓</td><td>0.0000 ↓</td><td>7.8755 ↓</td></tr><tr><td>W02</td><td>forcing_replay</td><td>sun</td><td>0.6809 ↓</td><td>0.2150 ↓</td><td>0.0000 ↓</td><td>0.8534 ↓</td><td>0.0000 ↓</td><td>14.4007 ↓</td></tr><tr><td>W03</td><td>forcing_replay</td><td>eclipse</td><td>0.6929 ↓</td><td>0.5780 ↓</td><td>0.5780 ↓</td><td>0.7951 ↓</td><td>N/A ↓</td><td>7.9392 ↓</td></tr><tr><td>W04</td><td>forcing_replay</td><td>eclipse</td><td>0.8782 ↓</td><td>0.9236 ↓</td><td>0.9236 ↓</td><td>1.0091 ↓</td><td>N/A ↓</td><td>13.0054 ↓</td></tr><tr><td>W05</td><td>forcing_replay</td><td>sun</td><td>1.3335 ↓</td><td>2.5472 ↓</td><td>0.0000 ↓</td><td>1.5573 ↓</td><td>0.0000 ↓</td><td>7.9200 ↓</td></tr><tr><td>W01</td><td>planning_replay</td><td>sun</td><td>0.8976 ↓</td><td>1.8604 ↓</td><td>0.0000 ↓</td><td>1.0767 ↓</td><td>8.9583 ↓</td><td>7.8755 ↓</td></tr><tr><td>W02</td><td>planning_replay</td><td>sun</td><td>0.6347 ↓</td><td>0.2212 ↓</td><td>0.0000 ↓</td><td>0.7971 ↓</td><td>7.1880 ↓</td><td>14.4007 ↓</td></tr><tr><td>W03</td><td>planning_replay</td><td>eclipse</td><td>0.6929 ↓</td><td>0.5780 ↓</td><td>0.5780 ↓</td><td>0.7951 ↓</td><td>N/A ↓</td><td>7.9392 ↓</td></tr><tr><td>W04</td><td>planning_replay</td><td>eclipse</td><td>0.8782 ↓</td><td>0.9236 ↓</td><td>0.9236 ↓</td><td>1.0091 ↓</td><td>N/A ↓</td><td>13.0054 ↓</td></tr><tr><td>W05</td><td>planning_replay</td><td>sun</td><td>0.9763 ↓</td><td>2.0338 ↓</td><td>0.0000 ↓</td><td>1.1683 ↓</td><td>14.5765 ↓</td><td>7.9200 ↓</td></tr></tbody></table></section>
+<section><h2>W01</h2><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W01 实际与预测 SOC">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W01 实际与预测 SOC</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">SOC</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.9872</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.7221</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.457</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.192</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.07312</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:14</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:16</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:19</text>
+<polyline points="78.00,52.70 172.00,52.70 266.00,52.70 360.00,52.70 454.00,52.70 548.00,52.70 642.00,52.70 736.00,52.70 830.00,52.70 924.00,52.70 1018.00,52.70" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际 SOC</text>
+<polyline points="78.00,52.70 172.00,52.24 266.00,51.81 360.00,51.35 454.00,50.95 548.00,50.55 642.00,50.13 736.00,49.74 830.00,49.37 924.00,48.98 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing 预测 SOC</text>
+<polyline points="78.00,52.70 172.00,52.39 266.00,52.06 360.00,51.70 454.00,51.32 548.00,50.94 642.00,50.56 736.00,50.16 830.00,49.77 924.00,49.38 1018.00,48.98" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning 预测 SOC</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W01 到 SOC floor 的可用能量">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W01 到 SOC floor 的可用能量</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.698</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">1.242</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.7863</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.3302</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.1258</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:14</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:16</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:19</text>
+<polyline points="78.00,52.94 172.00,52.94 266.00,52.94 360.00,52.94 454.00,52.94 548.00,52.94 642.00,52.94 736.00,52.94 830.00,52.94 924.00,52.94 1018.00,52.94" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,52.94 172.00,52.45 266.00,52.00 360.00,51.51 454.00,51.08 548.00,50.67 642.00,50.22 736.00,49.80 830.00,49.41 924.00,49.00 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,52.94 172.00,52.60 266.00,52.26 360.00,51.87 454.00,51.48 548.00,51.08 642.00,50.67 736.00,50.25 830.00,49.84 924.00,49.42 1018.00,49.00" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W01 太阳阵与负载">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W01 太阳阵与负载</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">493.8</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">361.2</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">228.6</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">96.02</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-36.58</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:18</text>
+<polyline points="78.00,48.62 182.44,53.78 286.89,52.27 391.33,65.63 495.78,67.16 600.22,61.15 704.67,67.95 809.11,72.27 913.56,68.67 1018.00,75.64" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际太阳代理</text>
+<polyline points="78.00,80.27 182.44,77.20 286.89,74.56 391.33,72.36 495.78,70.56 600.22,69.15 704.67,68.12 809.11,67.45 913.56,67.12 1018.00,67.12" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning 太阳</text>
+<polyline points="78.00,151.35 182.44,153.74 286.89,148.94 391.33,155.50 495.78,154.90 600.22,147.32 704.67,150.42 809.11,150.21 913.56,144.19 1018.00,148.79" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">实际总负载</text>
+<polyline points="78.00,150.91 182.44,150.91 286.89,156.15 391.33,156.15 495.78,156.15 600.22,156.15 704.67,156.15 809.11,156.15 913.56,156.15 1018.00,156.15" fill="none" stroke="#8e24aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="656" y1="46" x2="684" y2="46" stroke="#8e24aa" stroke-width="3"/>
+<text x="690" y="50" font-size="12" fill="#37474f">planning 总负载</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W01 电池母线充放电">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W01 电池母线充放电</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">277.6</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">203</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">128.5</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">53.97</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-20.56</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:18</text>
+<polyline points="78.00,48.62 182.44,53.54 286.89,59.39 391.33,71.50 495.78,75.30 600.22,78.08 704.67,84.66 809.11,92.73 913.56,97.03 1018.00,101.23" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际充电</text>
+<polyline points="78.00,105.71 182.44,100.24 286.89,86.24 391.33,82.31 495.78,79.11 600.22,76.60 704.67,74.77 809.11,73.57 913.56,72.99 1018.00,72.99" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning 充电</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">实际放电</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#8e24aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="656" y1="46" x2="684" y2="46" stroke="#8e24aa" stroke-width="3"/>
+<text x="690" y="50" font-size="12" fill="#37474f">planning 放电</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W01 任务单机合计功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W01 任务单机合计功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">46.27</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">33.84</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">21.42</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">8.996</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-3.427</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:18</text>
+<polyline points="78.00,53.28 182.44,59.56 286.89,78.99 391.33,97.89 495.78,86.60 600.22,76.30 704.67,93.26 809.11,119.84 913.56,131.22 1018.00,93.12" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际任务单机合计</text>
+<polyline points="78.00,48.62 182.44,48.62 286.89,104.49 391.33,104.49 495.78,104.49 600.22,104.49 704.67,104.49 809.11,104.49 913.56,104.49 1018.00,104.49" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing 预测</text>
+<polyline points="78.00,48.62 182.44,48.62 286.89,104.49 391.33,104.49 495.78,104.49 600.22,104.49 704.67,104.49 809.11,104.49 913.56,104.49 1018.00,104.49" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning 预测</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W01 SOC 误差">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W01 SOC 误差</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">SOC fraction</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.02203</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.01612</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.0102</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.004284</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.001632</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:14</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:16</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:19</text>
+<polyline points="78.00,231.38 172.00,211.01 266.00,191.67 360.00,170.99 454.00,152.96 548.00,135.25 642.00,116.33 736.00,98.77 830.00,82.07 924.00,64.65 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">forcing SOC error</text>
+<polyline points="78.00,231.38 172.00,217.31 266.00,202.64 360.00,186.39 454.00,169.71 548.00,152.67 642.00,135.34 736.00,117.82 830.00,100.16 924.00,82.43 1018.00,64.70" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning SOC error</text>
+</svg></div><details><summary>逐单机曲线</summary><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W01 laser_processor_1 功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W01 laser_processor_1 功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">46.27</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">33.84</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">21.42</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">8.996</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-3.427</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:09</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:11</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-05 10:18</text>
+<polyline points="78.00,53.28 182.44,59.56 286.89,78.99 391.33,97.89 495.78,86.60 600.22,76.30 704.67,93.26 809.11,119.84 913.56,131.22 1018.00,93.12" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,48.62 182.44,48.62 286.89,104.49 391.33,104.49 495.78,104.49 600.22,104.49 704.67,104.49 809.11,104.49 913.56,104.49 1018.00,104.49" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,48.62 182.44,48.62 286.89,104.49 391.33,104.49 495.78,104.49 600.22,104.49 704.67,104.49 809.11,104.49 913.56,104.49 1018.00,104.49" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div></details></section><section><h2>W02</h2><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W02 实际与预测 SOC">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W02 实际与预测 SOC</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">SOC</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.988</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.7227</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.4574</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1921</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.07319</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:08</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:10</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:18</text>
+<polyline points="78.00,52.85 172.00,52.85 266.00,52.85 360.00,52.85 454.00,52.85 548.00,52.85 642.00,52.85 736.00,52.85 830.00,52.85 924.00,49.03 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际 SOC</text>
+<polyline points="78.00,52.85 172.00,52.45 266.00,52.05 360.00,51.64 454.00,51.25 548.00,50.89 642.00,50.47 736.00,50.09 830.00,49.72 924.00,49.35 1018.00,49.05" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing 预测 SOC</text>
+<polyline points="78.00,52.85 172.00,52.52 266.00,52.18 360.00,51.82 454.00,51.43 548.00,51.04 642.00,50.63 736.00,50.25 830.00,49.86 924.00,49.47 1018.00,49.06" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning 预测 SOC</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W02 到 SOC floor 的可用能量">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W02 到 SOC floor 的可用能量</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.7</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">1.243</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.787</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.3305</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.1259</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:08</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:10</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:18</text>
+<polyline points="78.00,53.09 172.00,53.09 266.00,53.09 360.00,53.09 454.00,53.09 548.00,53.09 642.00,53.09 736.00,53.09 830.00,53.09 924.00,49.06 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,53.09 172.00,52.68 266.00,52.25 360.00,51.81 454.00,51.40 548.00,51.02 642.00,50.58 736.00,50.18 830.00,49.78 924.00,49.39 1018.00,49.08" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,53.09 172.00,52.74 266.00,52.38 360.00,52.01 454.00,51.59 548.00,51.18 642.00,50.75 736.00,50.34 830.00,49.93 924.00,49.52 1018.00,49.09" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W02 太阳阵与负载">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W02 太阳阵与负载</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">460.4</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">336.8</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">213.2</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">89.52</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-34.1</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:08</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:10</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:12</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:14</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:17</text>
+<polyline points="78.00,53.74 182.44,52.35 286.89,48.62 391.33,61.02 495.78,66.62 600.22,54.35 704.67,57.85 809.11,57.62 913.56,59.29 1018.00,83.36" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际太阳代理</text>
+<polyline points="78.00,69.31 182.44,66.01 286.89,63.18 391.33,60.81 495.78,58.88 600.22,57.37 704.67,56.27 809.11,55.55 913.56,55.20 1018.00,55.20" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning 太阳</text>
+<polyline points="78.00,152.73 182.44,149.13 286.89,143.07 391.33,150.41 495.78,150.27 600.22,137.03 704.67,139.85 809.11,138.36 913.56,140.62 1018.00,182.30" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">实际总负载</text>
+<polyline points="78.00,149.00 182.44,149.00 286.89,149.00 391.33,154.62 495.78,154.62 600.22,154.62 704.67,149.00 809.11,149.00 913.56,149.00 1018.00,154.62" fill="none" stroke="#8e24aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="656" y1="46" x2="684" y2="46" stroke="#8e24aa" stroke-width="3"/>
+<text x="690" y="50" font-size="12" fill="#37474f">planning 总负载</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W02 电池母线充放电">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W02 电池母线充放电</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">250.5</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">183.2</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">116</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">48.7</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-18.55</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:08</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:10</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:12</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:14</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:17</text>
+<polyline points="78.00,49.42 182.44,53.46 286.89,57.75 391.33,67.06 495.78,77.61 600.22,79.40 704.67,80.64 809.11,82.96 913.56,81.89 1018.00,49.50" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际充电</text>
+<polyline points="78.00,84.88 182.44,78.82 286.89,73.62 391.33,58.95 495.78,55.40 600.22,52.62 704.67,60.91 809.11,59.59 913.56,58.94 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning 充电</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">实际放电</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#8e24aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="656" y1="46" x2="684" y2="46" stroke="#8e24aa" stroke-width="3"/>
+<text x="690" y="50" font-size="12" fill="#37474f">planning 放电</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W02 任务单机合计功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W02 任务单机合计功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">46.27</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">33.84</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">21.42</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">8.996</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-3.427</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:08</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:10</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:12</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:14</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:17</text>
+<polyline points="78.00,85.69 182.44,63.69 286.89,67.75 391.33,101.10 495.78,139.03 600.22,135.88 704.67,68.63 809.11,53.13 913.56,64.53 1018.00,90.86" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际任务单机合计</text>
+<polyline points="78.00,48.62 182.44,48.62 286.89,48.62 391.33,104.49 495.78,104.49 600.22,104.49 704.67,48.62 809.11,48.62 913.56,48.62 1018.00,104.49" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing 预测</text>
+<polyline points="78.00,48.62 182.44,48.62 286.89,48.62 391.33,104.49 495.78,104.49 600.22,104.49 704.67,48.62 809.11,48.62 913.56,48.62 1018.00,104.49" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning 预测</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W02 SOC 误差">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W02 SOC 误差</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">SOC fraction</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.01711</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.01192</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.006731</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.001542</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.003648</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:08</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:10</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:13</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:15</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:18</text>
+<polyline points="78.00,208.74 172.00,188.59 266.00,168.13 360.00,146.89 454.00,127.09 548.00,108.47 642.00,87.25 736.00,67.96 830.00,48.62 924.00,224.79 1018.00,230.71" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">forcing SOC error</text>
+<polyline points="78.00,208.74 172.00,191.88 266.00,174.32 360.00,156.16 454.00,136.31 548.00,116.05 642.00,95.47 736.00,75.85 830.00,56.07 924.00,231.38 1018.00,231.33" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning SOC error</text>
+</svg></div><details><summary>逐单机曲线</summary><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W02 laser_processor_1 功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W02 laser_processor_1 功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">46.27</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">33.84</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">21.42</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">8.996</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-3.427</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:08</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:10</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:12</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:14</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-07 11:17</text>
+<polyline points="78.00,85.69 182.44,63.69 286.89,67.75 391.33,101.10 495.78,139.03 600.22,135.88 704.67,68.63 809.11,53.13 913.56,64.53 1018.00,90.86" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,48.62 182.44,48.62 286.89,48.62 391.33,104.49 495.78,104.49 600.22,104.49 704.67,48.62 809.11,48.62 913.56,48.62 1018.00,104.49" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,48.62 182.44,48.62 286.89,48.62 391.33,104.49 495.78,104.49 600.22,104.49 704.67,48.62 809.11,48.62 913.56,48.62 1018.00,104.49" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div></details></section><section><h2>W03</h2><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W03 实际与预测 SOC">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W03 实际与预测 SOC</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">SOC</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.8316</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6083</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.385</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1617</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.0616</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 21:58</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:00</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:03</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:05</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:08</text>
+<polyline points="78.00,48.62 172.00,48.62 266.00,48.62 360.00,48.62 454.00,48.62 548.00,48.62 642.00,48.62 736.00,51.41 830.00,55.40 924.00,55.40 1018.00,55.40" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际 SOC</text>
+<polyline points="78.00,48.62 172.00,49.16 266.00,49.70 360.00,50.24 454.00,50.78 548.00,51.33 642.00,51.87 736.00,52.41 830.00,52.95 924.00,53.49 1018.00,54.03" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing 预测 SOC</text>
+<polyline points="78.00,48.62 172.00,49.16 266.00,49.70 360.00,50.24 454.00,50.78 548.00,51.33 642.00,51.87 736.00,52.41 830.00,52.95 924.00,53.49 1018.00,54.03" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning 预测 SOC</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W03 到 SOC floor 的可用能量">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W03 到 SOC floor 的可用能量</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.415</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">1.035</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.6552</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.2752</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.1048</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 21:58</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:00</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:03</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:05</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:08</text>
+<polyline points="78.00,48.62 172.00,48.62 266.00,48.62 360.00,48.62 454.00,48.62 548.00,48.62 642.00,48.62 736.00,51.61 830.00,55.87 924.00,55.87 1018.00,55.87" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,48.62 172.00,49.20 266.00,49.78 360.00,50.36 454.00,50.93 548.00,51.51 642.00,52.09 736.00,52.67 830.00,53.25 924.00,53.83 1018.00,54.41" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,48.62 172.00,49.20 266.00,49.78 360.00,50.36 454.00,50.93 548.00,51.51 642.00,52.09 736.00,52.67 830.00,53.25 924.00,53.83 1018.00,54.41" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W03 太阳阵与负载">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W03 太阳阵与负载</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">303</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">221.6</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">140.3</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">58.91</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-22.44</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 21:58</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:00</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:02</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:04</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:07</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning 太阳</text>
+<polyline points="78.00,74.10 182.44,79.64 286.89,78.77 391.33,64.63 495.78,72.41 600.22,74.72 704.67,62.20 809.11,56.51 913.56,52.43 1018.00,48.62" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">实际总负载</text>
+<polyline points="78.00,74.10 182.44,74.10 286.89,74.10 391.33,74.10 495.78,74.10 600.22,74.10 704.67,74.10 809.11,74.10 913.56,74.10 1018.00,74.10" fill="none" stroke="#8e24aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="656" y1="46" x2="684" y2="46" stroke="#8e24aa" stroke-width="3"/>
+<text x="690" y="50" font-size="12" fill="#37474f">planning 总负载</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W03 电池母线充放电">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W03 电池母线充放电</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">303</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">221.6</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">140.3</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">58.91</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-22.44</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 21:58</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:00</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:02</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:04</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:07</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际充电</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning 充电</text>
+<polyline points="78.00,74.10 182.44,79.64 286.89,78.77 391.33,64.63 495.78,72.41 600.22,74.72 704.67,62.20 809.11,56.51 913.56,52.43 1018.00,48.62" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">实际放电</text>
+<polyline points="78.00,74.10 182.44,74.10 286.89,74.10 391.33,74.10 495.78,74.10 600.22,74.10 704.67,74.10 809.11,74.10 913.56,74.10 1018.00,74.10" fill="none" stroke="#8e24aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="656" y1="46" x2="684" y2="46" stroke="#8e24aa" stroke-width="3"/>
+<text x="690" y="50" font-size="12" fill="#37474f">planning 放电</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W03 任务单机合计功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W03 任务单机合计功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.08</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.5</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.21</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.08</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 21:58</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:00</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:02</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:04</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:07</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际任务单机合计</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing 预测</text>
+<polyline points="78.00,231.38 182.44,231.38 286.89,231.38 391.33,231.38 495.78,231.38 600.22,231.38 704.67,231.38 809.11,231.38 913.56,231.38 1018.00,231.38" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning 预测</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W03 SOC 误差">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W03 SOC 误差</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">SOC fraction</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.01226</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.005296</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">-0.001668</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">-0.008632</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.0156</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 21:58</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:00</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:03</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:05</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-21 22:08</text>
+<polyline points="78.00,127.30 172.00,144.65 266.00,162.00 360.00,179.34 454.00,196.69 548.00,214.03 642.00,231.38 736.00,159.14 830.00,48.62 924.00,65.97 1018.00,83.31" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">forcing SOC error</text>
+<polyline points="78.00,127.30 172.00,144.65 266.00,162.00 360.00,179.34 454.00,196.69 548.00,214.03 642.00,231.38 736.00,159.14 830.00,48.62 924.00,65.97 1018.00,83.31" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning SOC error</text>
+</svg></div></section><section><h2>W04</h2><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W04 实际与预测 SOC">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W04 实际与预测 SOC</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">SOC</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.8966</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6558</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.4151</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1743</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.06641</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:56</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:58</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:01</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:04</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:07</text>
+<polyline points="78.00,48.62 163.45,48.62 248.91,48.62 334.36,48.62 419.82,48.62 505.27,48.62 590.73,53.14 676.18,55.57 761.64,55.57 847.09,55.57 932.55,55.57 1018.00,55.57" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际 SOC</text>
+<polyline points="78.00,48.62 163.45,49.07 248.91,49.52 334.36,49.97 419.82,50.42 505.27,50.87 590.73,51.31 676.18,51.76 761.64,52.20 847.09,52.65 932.55,53.10 1018.00,53.54" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing 预测 SOC</text>
+<polyline points="78.00,48.62 163.45,49.07 248.91,49.52 334.36,49.97 419.82,50.42 505.27,50.87 590.73,51.31 676.18,51.76 761.64,52.20 847.09,52.65 932.55,53.10 1018.00,53.54" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning 预测 SOC</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W04 到 SOC floor 的可用能量">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W04 到 SOC floor 的可用能量</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.533</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">1.122</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.7099</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.2982</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.1136</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:56</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:58</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:01</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:04</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:07</text>
+<polyline points="78.00,48.62 163.45,48.62 248.91,48.62 334.36,48.62 419.82,48.62 505.27,48.62 590.73,53.43 676.18,56.02 761.64,56.02 847.09,56.02 932.55,56.02 1018.00,56.02" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,48.62 163.45,49.10 248.91,49.58 334.36,50.06 419.82,50.53 505.27,51.01 590.73,51.49 676.18,51.96 761.64,52.43 847.09,52.91 932.55,53.38 1018.00,53.86" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,48.62 163.45,49.10 248.91,49.58 334.36,50.06 419.82,50.53 505.27,51.01 590.73,51.49 676.18,51.96 761.64,52.43 847.09,52.91 932.55,53.38 1018.00,53.86" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W04 太阳阵与负载">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W04 太阳阵与负载</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">306.7</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">224.4</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">142</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">59.64</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-22.72</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:56</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:58</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:01</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:03</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:06</text>
+<polyline points="78.00,231.38 172.00,231.38 266.00,231.38 360.00,231.38 454.00,231.38 548.00,231.38 642.00,231.38 736.00,231.38 830.00,231.38 924.00,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning 太阳</text>
+<polyline points="78.00,74.73 172.00,83.88 266.00,83.84 360.00,71.16 454.00,86.42 548.00,81.95 642.00,72.15 736.00,84.46 830.00,72.26 924.00,71.47 1018.00,48.62" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">实际总负载</text>
+<polyline points="78.00,91.74 172.00,91.74 266.00,92.62 360.00,92.62 454.00,92.62 548.00,93.38 642.00,93.38 736.00,93.38 830.00,93.38 924.00,93.38 1018.00,93.38" fill="none" stroke="#8e24aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="656" y1="46" x2="684" y2="46" stroke="#8e24aa" stroke-width="3"/>
+<text x="690" y="50" font-size="12" fill="#37474f">planning 总负载</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W04 电池母线充放电">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W04 电池母线充放电</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">306.7</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">224.4</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">142</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">59.64</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-22.72</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:56</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:58</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:01</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:03</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:06</text>
+<polyline points="78.00,231.38 172.00,231.38 266.00,231.38 360.00,231.38 454.00,231.38 548.00,231.38 642.00,231.38 736.00,231.38 830.00,231.38 924.00,231.38 1018.00,231.38" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际充电</text>
+<polyline points="78.00,231.38 172.00,231.38 266.00,231.38 360.00,231.38 454.00,231.38 548.00,231.38 642.00,231.38 736.00,231.38 830.00,231.38 924.00,231.38 1018.00,231.38" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning 充电</text>
+<polyline points="78.00,74.73 172.00,83.88 266.00,83.84 360.00,71.16 454.00,86.42 548.00,81.95 642.00,72.15 736.00,84.46 830.00,72.26 924.00,71.47 1018.00,48.62" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">实际放电</text>
+<polyline points="78.00,91.74 172.00,91.74 266.00,92.62 360.00,92.62 454.00,92.62 548.00,93.38 642.00,93.38 736.00,93.38 830.00,93.38 924.00,93.38 1018.00,93.38" fill="none" stroke="#8e24aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="656" y1="46" x2="684" y2="46" stroke="#8e24aa" stroke-width="3"/>
+<text x="690" y="50" font-size="12" fill="#37474f">planning 放电</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W04 任务单机合计功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W04 任务单机合计功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">34.98</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">25.58</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">16.19</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">6.801</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-2.591</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:56</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:58</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:01</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:03</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:06</text>
+<polyline points="78.00,48.62 172.00,209.22 266.00,203.98 360.00,205.34 454.00,208.80 548.00,214.42 642.00,212.71 736.00,211.82 830.00,212.82 924.00,213.69 1018.00,212.82" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际任务单机合计</text>
+<polyline points="78.00,197.83 172.00,197.83 266.00,205.54 360.00,205.54 454.00,205.54 548.00,212.22 642.00,212.22 736.00,212.22 830.00,212.22 924.00,212.22 1018.00,212.22" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing 预测</text>
+<polyline points="78.00,197.83 172.00,197.83 266.00,205.54 360.00,205.54 454.00,205.54 548.00,212.22 642.00,212.22 736.00,212.22 830.00,212.22 924.00,212.22 1018.00,212.22" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning 预测</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W04 SOC 误差">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W04 SOC 误差</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">SOC fraction</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.01954</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.01155</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.003565</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">-0.004421</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.01241</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:56</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:58</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:01</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:04</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:07</text>
+<polyline points="78.00,163.66 163.45,177.26 248.91,190.85 334.36,204.36 419.82,217.87 505.27,231.38 590.73,108.50 676.18,48.62 761.64,62.06 847.09,75.49 932.55,88.93 1018.00,102.36" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">forcing SOC error</text>
+<polyline points="78.00,163.66 163.45,177.26 248.91,190.85 334.36,204.36 419.82,217.87 505.27,231.38 590.73,108.50 676.18,48.62 761.64,62.06 847.09,75.49 932.55,88.93 1018.00,102.36" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning SOC error</text>
+</svg></div><details><summary>逐单机曲线</summary><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W04 reaction_wheel_1 功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W04 reaction_wheel_1 功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">17.49</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">12.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">8.096</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">3.401</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-1.295</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:56</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:58</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:01</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:03</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:06</text>
+<polyline points="78.00,48.62 172.00,207.49 266.00,203.53 360.00,200.57 454.00,203.59 548.00,212.69 642.00,212.71 736.00,212.69 830.00,212.82 924.00,212.82 1018.00,212.82" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,198.80 172.00,198.80 266.00,198.80 360.00,198.80 454.00,198.80 548.00,212.15 642.00,212.15 736.00,212.15 830.00,212.15 924.00,212.15 1018.00,212.15" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,198.80 172.00,198.80 266.00,198.80 360.00,198.80 454.00,198.80 548.00,212.15 642.00,212.15 736.00,212.15 830.00,212.15 924.00,212.15 1018.00,212.15" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W04 reaction_wheel_4 功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W04 reaction_wheel_4 功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">17.49</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">12.79</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">8.096</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">3.401</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-1.295</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:56</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 20:58</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:01</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:03</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-24 21:06</text>
+<polyline points="78.00,48.62 172.00,210.94 266.00,204.43 360.00,210.10 454.00,214.00 548.00,216.15 642.00,212.71 736.00,210.94 830.00,212.82 924.00,214.56 1018.00,212.82" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,196.87 172.00,196.87 266.00,212.28 360.00,212.28 454.00,212.28 548.00,212.28 642.00,212.28 736.00,212.28 830.00,212.28 924.00,212.28 1018.00,212.28" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,196.87 172.00,196.87 266.00,212.28 360.00,212.28 454.00,212.28 548.00,212.28 642.00,212.28 736.00,212.28 830.00,212.28 924.00,212.28 1018.00,212.28" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div></details></section><section><h2>W05</h2><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W05 实际与预测 SOC">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W05 实际与预测 SOC</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">SOC</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.9927</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.7261</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.4596</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.193</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.07353</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:54</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:56</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:59</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:02</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:05</text>
+<polyline points="78.00,53.69 163.45,53.69 248.91,53.69 334.36,53.69 419.82,53.69 505.27,53.69 590.73,53.69 676.18,53.69 761.64,53.69 847.09,53.69 932.55,53.69 1018.00,53.69" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际 SOC</text>
+<polyline points="78.00,53.69 163.45,53.16 248.91,52.67 334.36,52.17 419.82,51.67 505.27,51.20 590.73,50.72 676.18,50.26 761.64,49.84 847.09,49.41 932.55,49.00 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing 预测 SOC</text>
+<polyline points="78.00,53.69 163.45,53.37 248.91,53.04 334.36,52.70 419.82,52.34 505.27,51.98 590.73,51.61 676.18,51.24 761.64,50.84 847.09,50.44 932.55,50.04 1018.00,49.64" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning 预测 SOC</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W05 到 SOC floor 的可用能量">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W05 到 SOC floor 的可用能量</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">1.708</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">1.25</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.7909</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.3322</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.1265</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:54</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:56</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:59</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:02</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:05</text>
+<polyline points="78.00,53.98 163.45,53.98 248.91,53.98 334.36,53.98 419.82,53.98 505.27,53.98 590.73,53.98 676.18,53.98 761.64,53.98 847.09,53.98 932.55,53.98 1018.00,53.98" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,53.98 163.45,53.42 248.91,52.90 334.36,52.38 419.82,51.85 505.27,51.35 590.73,50.84 676.18,50.35 761.64,49.91 847.09,49.45 932.55,49.02 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,53.98 163.45,53.65 248.91,53.29 334.36,52.93 419.82,52.56 505.27,52.17 590.73,51.78 676.18,51.39 761.64,50.97 847.09,50.55 932.55,50.12 1018.00,49.70" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W05 太阳阵与负载">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W05 太阳阵与负载</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">540.1</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">395.1</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">250.1</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">105</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-40.01</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:54</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:56</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:59</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:01</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:04</text>
+<polyline points="78.00,48.62 172.00,58.47 266.00,56.57 360.00,55.67 454.00,62.01 548.00,58.72 642.00,63.66 736.00,77.97 830.00,74.34 924.00,80.12 1018.00,85.20" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际太阳代理</text>
+<polyline points="78.00,93.23 172.00,90.42 266.00,88.01 360.00,85.99 454.00,84.35 548.00,83.06 642.00,82.12 736.00,81.50 830.00,81.20 924.00,81.20 1018.00,81.49" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning 太阳</text>
+<polyline points="78.00,158.21 172.00,164.73 266.00,158.25 360.00,153.93 454.00,156.24 548.00,150.33 642.00,151.45 736.00,159.81 830.00,154.73 924.00,156.77 1018.00,159.37" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">实际总负载</text>
+<polyline points="78.00,157.95 172.00,159.22 266.00,159.22 360.00,159.22 454.00,159.22 548.00,159.22 642.00,159.22 736.00,164.00 830.00,164.00 924.00,164.00 1018.00,164.00" fill="none" stroke="#8e24aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="656" y1="46" x2="684" y2="46" stroke="#8e24aa" stroke-width="3"/>
+<text x="690" y="50" font-size="12" fill="#37474f">planning 总负载</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W05 电池母线充放电">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W05 电池母线充放电</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">323.9</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">236.9</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">150</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">62.98</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-23.99</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:54</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:56</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:59</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:01</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:04</text>
+<polyline points="78.00,48.62 172.00,54.19 266.00,61.81 360.00,67.52 454.00,74.23 548.00,78.60 642.00,84.98 736.00,94.90 830.00,97.33 924.00,103.55 1018.00,107.69" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际充电</text>
+<polyline points="78.00,123.45 172.00,116.65 266.00,112.64 360.00,109.27 454.00,106.52 548.00,104.38 642.00,102.81 736.00,93.80 830.00,93.30 924.00,93.30 1018.00,93.78" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning 充电</text>
+<polyline points="78.00,231.38 172.00,231.38 266.00,231.38 360.00,231.38 454.00,231.38 548.00,231.38 642.00,231.38 736.00,231.38 830.00,231.38 924.00,231.38 1018.00,231.38" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">实际放电</text>
+<polyline points="78.00,231.38 172.00,231.38 266.00,231.38 360.00,231.38 454.00,231.38 548.00,231.38 642.00,231.38 736.00,231.38 830.00,231.38 924.00,231.38 1018.00,231.38" fill="none" stroke="#8e24aa" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="656" y1="46" x2="684" y2="46" stroke="#8e24aa" stroke-width="3"/>
+<text x="690" y="50" font-size="12" fill="#37474f">planning 放电</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W05 任务单机合计功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W05 任务单机合计功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">53.22</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">38.93</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">24.64</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">10.35</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-3.942</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:54</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:56</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:59</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:01</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:04</text>
+<polyline points="78.00,51.28 172.00,67.38 266.00,84.51 360.00,91.17 454.00,70.52 548.00,61.49 642.00,72.64 736.00,85.91 830.00,88.14 924.00,68.31 1018.00,85.51" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际任务单机合计</text>
+<polyline points="78.00,48.62 172.00,61.44 266.00,61.44 360.00,61.44 454.00,61.44 548.00,61.44 642.00,61.44 736.00,110.01 830.00,110.01 924.00,110.01 1018.00,110.01" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing 预测</text>
+<polyline points="78.00,48.62 172.00,61.44 266.00,61.44 360.00,61.44 454.00,61.44 548.00,61.44 642.00,61.44 736.00,110.01 830.00,110.01 924.00,110.01 1018.00,110.01" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning 预测</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W05 SOC 误差">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W05 SOC 误差</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">SOC fraction</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.02751</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.02012</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.01274</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.005349</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.002038</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:54</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:56</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:59</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:02</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:05</text>
+<polyline points="78.00,231.38 163.45,212.31 248.91,194.74 334.36,176.84 419.82,158.78 505.27,141.83 590.73,124.30 676.18,107.63 761.64,92.63 847.09,76.99 932.55,62.36 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">forcing SOC error</text>
+<polyline points="78.00,231.38 163.45,220.09 248.91,208.09 334.36,195.67 419.82,182.90 505.27,169.85 590.73,156.56 676.18,143.12 761.64,128.73 847.09,114.29 932.55,99.85 1018.00,85.46" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">planning SOC error</text>
+</svg></div><details><summary>逐单机曲线</summary><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W05 electric_propulsion_a 功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W05 electric_propulsion_a 功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">7.055</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">5.16</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">3.266</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">1.372</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.5226</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:54</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:56</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:59</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:01</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:04</text>
+<polyline points="78.00,48.62 172.00,142.07 266.00,114.81 360.00,118.70 454.00,103.77 548.00,95.34 642.00,125.86 736.00,83.66 830.00,103.77 924.00,142.07 1018.00,125.86" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,51.19 172.00,147.95 266.00,147.95 360.00,147.95 454.00,147.95 548.00,147.95 642.00,147.95 736.00,147.95 830.00,147.95 924.00,147.95 1018.00,147.95" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,51.19 172.00,147.95 266.00,147.95 360.00,147.95 454.00,147.95 548.00,147.95 642.00,147.95 736.00,147.95 830.00,147.95 924.00,147.95 1018.00,147.95" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div><div class='chart'><svg viewBox="0 0 1040 300" role="img" aria-label="W05 laser_processor_1 功率">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">W05 laser_processor_1 功率</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">46.27</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">33.84</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">21.42</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">8.996</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-3.427</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:54</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:56</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 09:59</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:01</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">10-30 10:04</text>
+<polyline points="78.00,52.07 172.00,56.34 266.00,80.20 360.00,87.28 454.00,65.79 548.00,56.70 642.00,64.86 736.00,86.56 830.00,86.06 924.00,57.41 1018.00,79.67" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">实际</text>
+<polyline points="78.00,48.62 172.00,48.62 266.00,48.62 360.00,48.62 454.00,48.62 548.00,48.62 642.00,48.62 736.00,104.49 830.00,104.49 924.00,104.49 1018.00,104.49" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,48.62 172.00,48.62 266.00,48.62 360.00,48.62 454.00,48.62 548.00,48.62 642.00,48.62 736.00,104.49 830.00,104.49 924.00,104.49 1018.00,104.49" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></div></details></section>
+</main></body></html>

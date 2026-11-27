@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORE-S020 · PBE_Pro SOC floor 40%</title>
+<style>
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+background:#f5f7f8;color:#263238}main{max-width:1180px;margin:auto;padding:28px}
+section{background:white;border-radius:10px;padding:18px;margin:18px 0;
+box-shadow:0 2px 12px rgba(38,50,56,.07)}table{border-collapse:collapse;width:100%}
+th,td{padding:8px;border-bottom:1px solid #eceff1;text-align:left;font-size:13px}
+th{background:#eceff1}svg{width:100%;height:auto}.note{background:#fff8e1;
+padding:12px 14px;border-left:4px solid #f9a825}
+</style></head><body><main>
+<h1>CORE-S020 · SOC floor 40%</h1>
+<div class="note">太阳阵可用能力为母线侧功率 W 与逐步 Wh；蓄电池可用能力为
+高于 floor 的存储 kWh/Ah。两类单位不同，不相加。</div>
+<section><h2>SOC</h2><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020: SOC and operating floor" data-soc-floor="0.40"><rect width="100%" height="100%" fill="#ffffff"/><line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64"/><line x1="78" y1="38" x2="78" y2="246" stroke="#455a64"/><text x="78" y="24" font-size="18" font-weight="600" fill="#263238">CORE-S020: SOC and operating floor</text><text x="8" y="142.0" font-size="12" fill="#455a64" transform="rotate(-90 8 142.0)">SOC</text><line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1"/><text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">0%</text><line x1="78" y1="204.40" x2="1018" y2="204.40" stroke="#eceff1"/><text x="70" y="208.40" font-size="11" text-anchor="end" fill="#546e7a">20%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#eceff1"/><text x="70" y="166.80" font-size="11" text-anchor="end" fill="#546e7a">40%</text><line x1="78" y1="121.20" x2="1018" y2="121.20" stroke="#eceff1"/><text x="70" y="125.20" font-size="11" text-anchor="end" fill="#546e7a">60%</text><line x1="78" y1="79.60" x2="1018" y2="79.60" stroke="#eceff1"/><text x="70" y="83.60" font-size="11" text-anchor="end" fill="#546e7a">80%</text><line x1="78" y1="38.00" x2="1018" y2="38.00" stroke="#eceff1"/><text x="70" y="42.00" font-size="11" text-anchor="end" fill="#546e7a">100%</text><line x1="78" y1="162.80" x2="1018" y2="162.80" stroke="#d32f2f" stroke-width="2" stroke-dasharray="8 6"/><text x="86" y="155.80" font-size="12" fill="#c62828">SOC = 40% · 运营下限</text><polyline points="78.00,77.45 182.44,79.90 286.89,79.90 391.33,79.90 495.78,79.90 600.22,83.53 704.67,85.84 809.11,85.84 913.56,73.72 1018.00,66.72" fill="none" stroke="#1976d2" stroke-width="2"/><line x1="90" y1="48" x2="118" y2="48" stroke="#1976d2" stroke-width="3"/><text x="124" y="52" font-size="12" fill="#37474f">observed</text><polyline points="78.00,77.45 182.44,77.91 286.89,78.36 391.33,78.81 495.78,79.26 600.22,79.72 704.67,80.17 809.11,80.62 913.56,81.07 1018.00,80.61" fill="none" stroke="#d35400" stroke-width="2"/><line x1="270" y1="48" x2="298" y2="48" stroke="#d35400" stroke-width="3"/><text x="304" y="52" font-size="12" fill="#37474f">forcing predicted</text><polyline points="78.00,77.45 182.44,77.91 286.89,78.36 391.33,78.81 495.78,79.26 600.22,79.72 704.67,80.17 809.11,80.62 913.56,81.07 1018.00,80.80" fill="none" stroke="#00897b" stroke-width="2"/><line x1="450" y1="48" x2="478" y2="48" stroke="#00897b" stroke-width="3"/><text x="484" y="52" font-size="12" fill="#37474f">planning predicted</text><text x="1018" y="282" font-size="11" text-anchor="end" fill="#546e7a">2026-09-16 20:28 → 2026-09-16 20:37</text></svg></section>
+<section><h2>蓄电池可用电量</h2><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020: battery available energy">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S020: battery available energy</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">kWh</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">0.9079</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">0.6641</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">0.4203</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">0.1765</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.06725</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:28</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:30</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:32</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:34</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:36</text>
+<polyline points="78.00,73.68 195.50,73.68 313.00,73.68 430.50,73.68 548.00,80.59 665.50,84.98 783.00,84.98 900.50,61.92 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,69.89 195.50,70.75 313.00,71.61 430.50,72.47 548.00,73.33 665.50,74.20 783.00,75.06 900.50,75.91 1018.00,75.03" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,69.89 195.50,70.75 313.00,71.61 430.50,72.47 548.00,73.33 665.50,74.20 783.00,75.06 900.50,75.91 1018.00,75.39" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></section>
+<section><h2>太阳阵母线可用功率</h2><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020: solar-array bus power">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S020: solar-array bus power</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">W</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">518.7</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">379.4</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">240.2</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">100.9</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-38.42</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:28</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:30</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:32</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:34</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:36</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,87.53" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></section>
+<section><h2>太阳阵逐步可用能量</h2><svg viewBox="0 0 1040 300" role="img" aria-label="CORE-S020: solar-array available energy per step">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="78" y1="246" x2="1018" y2="246" stroke="#455a64" stroke-width="1"/>
+<line x1="78" y1="34" x2="78" y2="246" stroke="#455a64" stroke-width="1"/>
+<text x="78" y="22" font-size="18" font-weight="600" fill="#263238">CORE-S020: solar-array available energy per step</text>
+<text x="8" y="140.0" font-size="12" fill="#455a64" transform="rotate(-90 8 140.0)">Wh/step</text>
+<line x1="78" y1="34.00" x2="1018" y2="34.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="38.00" font-size="11" text-anchor="end" fill="#546e7a">8.646</text>
+<line x1="78" y1="87.00" x2="1018" y2="87.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="91.00" font-size="11" text-anchor="end" fill="#546e7a">6.324</text>
+<line x1="78" y1="140.00" x2="1018" y2="140.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="144.00" font-size="11" text-anchor="end" fill="#546e7a">4.003</text>
+<line x1="78" y1="193.00" x2="1018" y2="193.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="197.00" font-size="11" text-anchor="end" fill="#546e7a">1.681</text>
+<line x1="78" y1="246.00" x2="1018" y2="246.00" stroke="#eceff1" stroke-width="1"/>
+<text x="70" y="250.00" font-size="11" text-anchor="end" fill="#546e7a">-0.6404</text>
+<text x="78.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:28</text>
+<text x="313.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:30</text>
+<text x="548.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:32</text>
+<text x="783.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:34</text>
+<text x="1018.00" y="280" font-size="11" text-anchor="middle" fill="#546e7a">09-16 20:36</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,48.62" fill="none" stroke="#1976d2" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="86" y1="46" x2="114" y2="46" stroke="#1976d2" stroke-width="3"/>
+<text x="120" y="50" font-size="12" fill="#37474f">observed</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,48.62" fill="none" stroke="#d35400" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="276" y1="46" x2="304" y2="46" stroke="#d35400" stroke-width="3"/>
+<text x="310" y="50" font-size="12" fill="#37474f">forcing</text>
+<polyline points="78.00,231.38 195.50,231.38 313.00,231.38 430.50,231.38 548.00,231.38 665.50,231.38 783.00,231.38 900.50,231.38 1018.00,87.53" fill="none" stroke="#00897b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="466" y1="46" x2="494" y2="46" stroke="#00897b" stroke-width="3"/>
+<text x="500" y="50" font-size="12" fill="#37474f">planning</text>
+</svg></section>
+<section><h2>终点结果</h2>
+<table><tr><th>mode</th><th>终端 SOC error pp ↓</th>
+<th>电池可用 kWh 预测</th><th>电池可用 kWh 实际</th><th>电池可用误差 kWh ↓</th>
+<th>太阳功率 预测 W</th><th>太阳功率 实际 W</th><th>太阳功率误差 W ↓</th></tr>
+<tr><td>forcing_replay</td><td>6.6756 ↓</td><td>0.7192</td><td>0.8407</td><td>0.1215 ↓</td><td>480.3119</td><td>480.3119</td><td>0.0000 ↓</td></tr><tr><td>planning_replay</td><td>6.7664 ↓</td><td>0.7175</td><td>0.8407</td><td>0.1231 ↓</td><td>378.0484</td><td>480.3119</td><td>102.2635 ↓</td></tr></table></section>
+</main></body></html>

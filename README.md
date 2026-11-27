@@ -13,6 +13,7 @@ PBE 面向卫星能源系统，提供从 ClickHouse 遥测取数、能源平衡�
 - 按卫星供配电拓扑过滤异常功率，聚合 A/B 供电支路，并校准逐单机功率模型。
 - 使用冻结快照、整日留出和标准化测试集进行可追溯验证。
 - 根据未来任务计划预测负载、太阳阵功率、目标 SOC、剩余 Ah/kWh 和任务耗能。
+- 进阶入口由轨道、姿态/太阳阵指向和太阳方向自动判定未来阳照、半影与本影，输出太阳阵功率、电池容量/可用电量、整星和逐单机耗电曲线。
 - 生成可离线打开的 HTML 图表报告，并通过合成数据和真实数据回归测试检查完整性。
 
 ## 当前对象
@@ -122,6 +123,87 @@ python gen_charts.py --workspace-dir satellites/SCS-01-01
 
 具体参数、卫星差异、评估口径和当前结果见 [ResearchSpace/README.md](ResearchSpace/README.md) 与 [当前项目框架、原理与计算依据](ResearchSpace/15_当前项目框架_原理与计算依据.md)。
 
+### 6. 进阶未来能源预测
+
+在 `ResearchSpace` 目录执行以下命令，可从当前状态、未来程控任务和轨道/太阳阵配置
+生成自动阳影判定的逐分钟能源曲线。入口不要求手填 `phase_segments`：
+
+```powershell
+python advanced_energy_forecast.py `
+  --request satellites/SCS-01-01/advanced_forecast/example_advanced_input.json `
+  --models satellites/SCS-01-01/power_model/unit_power_models.json `
+  --orbit-config satellites/SCS-01-01/advanced_forecast/synthetic_orbit_solar.json `
+  --profile-dir satellites/SCS-01-01/config `
+  --out-dir satellites/SCS-01-01/advanced_forecast/example_output
+```
+
+输出包括 `advanced_forecast_timeline.csv`、`advanced_forecast_summary.json`
+和离线 `advanced_forecast_curves.html`。样例轨道/姿态/阵列参数明确为合成值；
+二体轨道、低精度太阳方向和本影/半影角圆盘近似不构成飞行级验证。
+公式、字段、Schema 和证据边界见
+[进阶未来能源预测方法](ResearchSpace/20_进阶未来能源预测_轨道太阳与电池簿记.md)。
+
+### 7. 真实在轨回放与收敛评估
+
+`replay_advanced_forecast.py` 在 SCS-01-01 时序留出案例 W01–W05 上执行
+`forcing_replay` 和 `planning_replay` 两档独立回放，输出逐分钟预测/实际曲线、
+逐窗口指标、离线 HTML 和追加式收敛台账。
+
+```powershell
+cd ResearchSpace
+python replay_advanced_forecast.py `
+  --profile-dir satellites/SCS-01-01 `
+  --cases W01 W02 W03 W04 W05 `
+  --modes forcing_replay planning_replay `
+  --run-id baseline-w01-w05-20261118
+```
+
+未来任务由历史功率状态反推，标记为 `retrospective_reconstructed_plan`。
+SOC 使用 TMD019/V-SOC 条件标签，太阳使用方案 B 代理。没有可信 TLE/姿态时，
+planning 档只称经验规划回放，不称物理轨道模型在轨验证。指标、接受规则和
+证据边界见
+[真实在轨预测回放与收敛评估](ResearchSpace/21_真实在轨预测回放与收敛评估.md)。
+
+### 8. PBE_Pro Curve Benchmark v1
+
+基于 SCS-01-01 的 63 个留出日期、813 个有效分钟和 82 个连续段构建曲线预测基准：
+
+- `core_nonoverlap`：82 个互不重叠主评估窗口；
+- `sliding_stress`：1,166 个 3/5/8/10 分钟重叠压力窗口；
+- `legacy_reference`：W01–W05 单独对照，不重复计入主集。
+
+```powershell
+cd ResearchSpace
+python curve_benchmark.py `
+  --profile-dir satellites/SCS-01-01 `
+  --run-id curve-benchmark-v1-core-sliding-20261118
+```
+
+当前主集 SOC 曲线 NRMSE 为 forcing `1.1072% ↓`、planning `1.0072% ↓`；
+planning 太阳能 NRMSE 为 `10.8408% ↓`。主集支持当前 63 个留出日期上的主要效果判断；
+滑动集只做压力覆盖。详见
+[PBE_Pro 曲线预测基准 v1](ResearchSpace/22_PBE_Pro曲线预测基准v1.md)。
+
+### 9. PBE_Pro SOC 下限 40%
+
+PBE_Pro 运营 policy 已切换为 40% SOC floor；旧 5% benchmark 保持不变。
+新版本把太阳阵母线可用功率 W/逐步 Wh 与蓄电池 floor 以上可用 kWh/Ah
+分列，不直接相加。
+
+```powershell
+cd ResearchSpace
+python curve_benchmark.py `
+  --profile-dir satellites/SCS-01-01 `
+  --out-dir satellites/SCS-01-01/replay_benchmark/v2-socfloor40 `
+  --policy-config satellites/SCS-01-01/replay_benchmark/policies/soc_floor_40.json `
+  --run-id curve-benchmark-v2-socfloor40-20261119
+```
+
+新版本 floor energy 为 `0.728 kWh`，SOC 图使用红色虚线标出 40% 运营下限。
+主集 82 窗口、滑动集 1,166 窗口均重跑，0 失败。新旧 floor 是不同口径，
+不能作为改善/恶化比较。详见
+[SOC 下限 40% 与可用能力拆分](ResearchSpace/23_PBE_Pro_SOC下限40与可用能力拆分.md)。
+
 ## 145 服务器训练数据
 
 训练数据不随仓库分发，统一存放在 145 服务器：
@@ -178,6 +260,10 @@ python unit_training_export.py \
 - [单机能源部件配置与功率平衡](ResearchSpace/16_单机能源部件配置与功率平衡.md)
 - [设计功耗对照](ResearchSpace/18_设计功耗对照_供配电设计表.md)
 - [01 星单机模型适用性评估](ResearchSpace/19_三体01星单机模型适用性评估与优化.md)
+- [进阶未来能源预测：轨道/太阳与电池簿记](ResearchSpace/20_进阶未来能源预测_轨道太阳与电池簿记.md)
+- [真实在轨预测回放与收敛评估](ResearchSpace/21_真实在轨预测回放与收敛评估.md)
+- [PBE_Pro 曲线预测基准 v1](ResearchSpace/22_PBE_Pro曲线预测基准v1.md)
+- [PBE_Pro SOC 下限 40% 与可用能力拆分](ResearchSpace/23_PBE_Pro_SOC下限40与可用能力拆分.md)
 - [云尖 3D 星功率模型与预测](ResearchSpace/satellites/YJ-3D/power_model/README.md)
 
 ## 测试与持续集成
@@ -195,5 +281,6 @@ GitHub Actions 在 Python 3.12 环境中执行：
 - 功率测点、单机功率和电池净功率可能是分钟代理量，不能自动视为独立硬件真值。
 - 只有通过量程、时间连续性、相位和冻结检查的区间才形成主标签；缺测不能按零值处理。
 - SOC 结果依赖指定 V-SOC 曲线、容量假设和温度/滞回/老化等未建模项。
+- 进阶轨道/太阳阵样例使用合成参数；阳影转换、太阳入射角、MPPT 后功率和电池曲线是规划级模型输出。
 - 留出验证、标准化测试集和任务规划样例分别代表不同证据层级，不能混用为飞行级结论。
 - 引用具体数值时，应同时注明卫星、时间窗、数据口径、样本数和证据边界。

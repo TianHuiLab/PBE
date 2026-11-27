@@ -1,0 +1,85 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "electric_propulsion_a": [
+      {
+        "start": "2026-10-19T21:05:00",
+        "end": "2026-10-19T21:06:00",
+        "mode": "idle"
+      },
+      {
+        "start": "2026-10-19T21:06:00",
+        "end": "2026-10-19T21:08:00",
+        "mode": "active"
+      }
+    ],
+    "reaction_wheel_1": [
+      {
+        "start": "2026-10-19T21:05:00",
+        "end": "2026-10-19T21:07:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-19T21:07:00",
+        "end": "2026-10-19T21:08:00",
+        "mode": "idle"
+      }
+    ],
+    "reaction_wheel_4": [
+      {
+        "start": "2026-10-19T21:05:00",
+        "end": "2026-10-19T21:06:00",
+        "mode": "active"
+      },
+      {
+        "start": "2026-10-19T21:06:00",
+        "end": "2026-10-19T21:08:00",
+        "mode": "idle"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-10-19T21:05:00",
+      "end": "2026-10-19T21:06:00",
+      "unit": "electric_propulsion_a",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-19T21:06:00",
+      "end": "2026-10-19T21:08:00",
+      "unit": "electric_propulsion_a",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-19T21:05:00",
+      "end": "2026-10-19T21:07:00",
+      "unit": "reaction_wheel_1",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-19T21:07:00",
+      "end": "2026-10-19T21:08:00",
+      "unit": "reaction_wheel_1",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    },
+    {
+      "start": "2026-10-19T21:05:00",
+      "end": "2026-10-19T21:06:00",
+      "unit": "reaction_wheel_4",
+      "run_mode": "active",
+      "after_mode": "active"
+    },
+    {
+      "start": "2026-10-19T21:06:00",
+      "end": "2026-10-19T21:08:00",
+      "unit": "reaction_wheel_4",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    }
+  ]
+}

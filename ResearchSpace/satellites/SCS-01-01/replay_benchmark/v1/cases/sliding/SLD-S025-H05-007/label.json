@@ -1,0 +1,23 @@
+{
+  "case_id": "SLD-S025-H05-007",
+  "split": "sliding_stress",
+  "window": {
+    "start": "2026-09-17T20:11:00+08:00",
+    "end": "2026-09-17T20:16:00+08:00"
+  },
+  "observed": {
+    "terminal_soc_pct": 68.71206896551723,
+    "minimum_soc_pct": 68.10344827586206,
+    "solar_energy_kWh": null,
+    "load_energy_kWh": 0.03832148616516667,
+    "remaining_Ah": 44.662844827586206,
+    "remaining_energy_nominal_kWh": 1.2505596551724139,
+    "available_to_floor_Ah": 41.4128448275862
+  },
+  "label_quality": {
+    "soc_reference": "TMD019_v_soc_minute_mapping",
+    "solar_reference": "scheme_b_proxy",
+    "battery_reference": "inferred_bus_surplus_deficit_not_independent_measurement",
+    "usable_for_absolute_soc": false
+  }
+}

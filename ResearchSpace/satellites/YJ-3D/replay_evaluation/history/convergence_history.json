@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.0",
+  "satellite_id": "YJ-3D",
+  "metric_registry": {
+    "soc_curve_mae_pp": {
+      "direction": "↓",
+      "unit": "percentage points",
+      "definition": "mean absolute SOC curve error on aligned state samples"
+    },
+    "soc_curve_rmse_pp": {
+      "direction": "↓",
+      "unit": "percentage points",
+      "definition": "root-mean-square SOC curve error on aligned state samples"
+    },
+    "soc_curve_p95_abs_error_pp": {
+      "direction": "↓",
+      "unit": "percentage points",
+      "definition": "95th percentile absolute SOC curve error"
+    },
+    "soc_curve_max_abs_error_pp": {
+      "direction": "↓",
+      "unit": "percentage points",
+      "definition": "maximum absolute SOC curve error"
+    },
+    "soc_curve_nrmse_pct": {
+      "direction": "↓",
+      "unit": "% of full SOC span",
+      "definition": "SOC RMSE in fraction divided by 1.0 full SOC span"
+    },
+    "terminal_soc_abs_error_pp": {
+      "direction": "↓",
+      "unit": "percentage points",
+      "definition": "absolute terminal SOC error"
+    },
+    "minimum_soc_abs_error_pp": {
+      "direction": "↓",
+      "unit": "percentage points",
+      "definition": "absolute difference between observed and predicted minimum SOC"
+    },
+    "available_energy_curve_rmse_kWh": {
+      "direction": "↓",
+      "unit": "kWh",
+      "definition": "RMSE of available battery energy above SOC floor"
+    },
+    "available_energy_curve_nrmse_pct": {
+      "direction": "↓",
+      "unit": "% of rated nominal energy",
+      "definition": "available-energy RMSE divided by rated capacity x nominal voltage"
+    },
+    "solar_power_rmse_W": {
+      "direction": "↓",
+      "unit": "W",
+      "definition": "scheme-B solar proxy curve RMSE on applicable sun samples"
+    },
+    "solar_power_nrmse_pct": {
+      "direction": "↓",
+      "unit": "% of observed solar mean",
+      "definition": "solar curve RMSE divided by observed applicable solar mean"
+    },
+    "load_power_rmse_W": {
+      "direction": "↓",
+      "unit": "W",
+      "definition": "total-load curve RMSE"
+    },
+    "load_power_nrmse_pct": {
+      "direction": "↓",
+      "unit": "% of observed load mean",
+      "definition": "load curve RMSE divided by observed load mean"
+    },
+    "solar_energy_abs_relative_error_pct": {
+      "direction": "↓",
+      "unit": "%",
+      "definition": "absolute relative error of window solar-proxy energy"
+    },
+    "load_energy_abs_relative_error_pct": {
+      "direction": "↓",
+      "unit": "%",
+      "definition": "absolute relative error of window load energy"
+    },
+    "battery_available_energy_terminal_abs_error_kWh": {
+      "direction": "↓",
+      "unit": "kWh",
+      "definition": "终端可用电量误差，可用电量定义为高于 40% floor 的储量"
+    },
+    "battery_available_energy_curve_rmse_kWh": {
+      "direction": "↓",
+      "unit": "kWh",
+      "definition": "40% floor 以上电池可用电量曲线 RMSE"
+    },
+    "battery_available_energy_curve_nrmse_pct": {
+      "direction": "↓",
+      "unit": "% of nominal energy",
+      "definition": "电池可用电量 RMSE 除以 37.69 Ah × 25.27 V"
+    },
+    "battery_available_Ah_terminal_abs_error": {
+      "direction": "↓",
+      "unit": "Ah",
+      "definition": "终端高于 40% floor 的可用 Ah 误差"
+    },
+    "solar_array_available_power_rmse_W": {
+      "direction": "↓",
+      "unit": "W",
+      "definition": "YJ-3D BCR 母线输出侧功率 RMSE；地影强制为 0"
+    },
+    "solar_array_available_energy_abs_relative_error_pct": {
+      "direction": "↓",
+      "unit": "%",
+      "definition": "BCR 逐步可用能量合计的绝对相对误差"
+    }
+  },
+  "convergence_vector": [
+    "soc_curve_nrmse_pct",
+    "terminal_soc_abs_error_pp",
+    "minimum_soc_abs_error_pp"
+  ],
+  "acceptance_rule": {
+    "version": "pbe-yj3d-benchmark-acceptance-1.0",
+    "first_run": "首个 YJ-3D 40% policy run 建立基线；不声明相对历史 0% policy 的改善",
+    "subsequent_run": "all three convergence-vector metrics must be non-worse than the previous run of the same mode and case set; at least one must improve by >=5%; solar/load NRMSE must not be significantly worse",
+    "significant_solar_load_worsening": "current > previous * 1.10 + 0.5 percentage points",
+    "missing_metric_policy": "null solar metrics are not applicable and are excluded; load metrics are required on the current five-case set",
+    "solar_reference": "YJ-3D 八路 BCR 输出侧功率和",
+    "soc_reference": "窗口起点 V-SOC 锚点 + TMEA006 电流积分；仅条件标签"
+  },
+  "entries": [
+    {
+      "run_id": "yj3d-pbe-pro-socfloor40-final-20261119+0800",
+      "recorded_at": "2026-11-19T11:10:45+08:00",
+      "mode": "forcing_replay",
+      "case_set": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40-core_nonoverlap",
+      "case_ids": [
+        "CORE-YJD20261009T1300-H10",
+        "CORE-YJD20261010T2224-H30",
+        "CORE-YJD20261011T1100-H45",
+        "CORE-YJD20261012T0000-H10",
+        "CORE-YJD20261013T2200-H30",
+        "CORE-YJD20261014T2030-H45",
+        "CORE-YJD20261015T0600-H10",
+        "CORE-YJD20261016T2000-H30",
+        "CORE-YJD20261017T2000-H45",
+        "CORE-YJD20261018T2130-H10",
+        "CORE-YJD20261019T1500-H30",
+        "CORE-YJD20261020T0700-H45",
+        "CORE-YJD20261021T0830-H10",
+        "CORE-YJD20261022T1307-H30",
+        "CORE-YJD20261023T0300-H45",
+        "CORE-YJD20261024T0330-H10",
+        "CORE-YJD20261025T0630-H30",
+        "CORE-YJD20261026T2030-H45",
+        "CORE-YJD20261027T0000-H10"
+      ],
+      "status": "PASS",
+      "baseline_established": true,
+      "decision_reason": "baseline established; no previous same-mode run",
+      "acceptance_rule": {
+        "version": "pbe-yj3d-benchmark-acceptance-1.0",
+        "first_run": "首个 YJ-3D 40% policy run 建立基线；不声明相对历史 0% policy 的改善",
+        "subsequent_run": "all three convergence-vector metrics must be non-worse than the previous run of the same mode and case set; at least one must improve by >=5%; solar/load NRMSE must not be significantly worse",
+        "significant_solar_load_worsening": "current > previous * 1.10 + 0.5 percentage points",
+        "missing_metric_policy": "null solar metrics are not applicable and are excluded; load metrics are required on the current five-case set",
+        "solar_reference": "YJ-3D 八路 BCR 输出侧功率和",
+        "soc_reference": "窗口起点 V-SOC 锚点 + TMEA006 电流积分；仅条件标签"
+      },
+      "convergence_vector": {
+        "soc_curve_nrmse_pct": 0.03889318727306088,
+        "terminal_soc_abs_error_pp": 0.04842685042500376,
+        "minimum_soc_abs_error_pp": 0.04909804656709584
+      },
+      "metrics": {
+        "soc_curve_mae_pp": 0.030639383744364434,
+        "soc_curve_rmse_pp": 0.03889318727306088,
+        "soc_curve_nrmse_pct": 0.03889318727306088,
+        "soc_curve_p95_abs_error_pp": 0.06338053248463155,
+        "soc_curve_max_abs_error_pp": 0.06945321802270926,
+        "terminal_soc_abs_error_pp": 0.04842685042500376,
+        "minimum_soc_abs_error_pp": 0.04909804656709584,
+        "battery_available_energy_terminal_abs_error_kWh": 0.00046123005970934524,
+        "battery_available_energy_curve_rmse_kWh": 0.00037042894449683893,
+        "battery_available_energy_curve_nrmse_pct": 0.038893187273056073,
+        "battery_available_Ah_terminal_abs_error": 0.018252079925183483,
+        "solar_array_available_power_rmse_W": 0.0,
+        "solar_array_available_power_nrmse_pct": 0.0,
+        "solar_array_available_power_terminal_abs_error_W": 0.0,
+        "solar_array_available_energy_abs_relative_error_pct": 0.0,
+        "load_power_rmse_W": 11.633239141611138,
+        "load_power_nrmse_pct": 10.969622547652431,
+        "load_energy_abs_relative_error_pct": 4.5051206852344565,
+        "battery_charge_power_rmse_W": 3.7728629712338706,
+        "battery_discharge_power_rmse_W": 3.8930427842816964,
+        "task_unit_power_nrmse_mean_pct": 54.45607190745843
+      },
+      "relative_change_vs_previous_pct": {},
+      "solar_power_nrmse_pct": 0.0,
+      "load_power_nrmse_pct": 10.969622547652431,
+      "aligned_state_samples": 539,
+      "aligned_power_samples": 520,
+      "dropped_state_samples": 0,
+      "dropped_power_samples": 0,
+      "effective_dates": 19,
+      "code_sha256": "2c9be38caf3994ead742a0591f0ccdf92cbf486fc3314698d43beced228efe59",
+      "model_sha256": "1d657aa10e74e4e8bf0dc3414ac4f572876cd3fe7b1e3d9e5659a9b55c3e6f7d",
+      "repo_commit": "1ce635e07e08fe3ded9cd7fa96b3165d445084ad",
+      "task_origin": "retrospective_reconstructed_plan",
+      "phase_source": "actual_TMZS003_phase",
+      "phase_independently_predicted": false,
+      "solar_array_available_energy_abs_relative_error_pct": 0.0,
+      "battery_available_energy_terminal_abs_error_kWh": 0.00046123005970934524
+    },
+    {
+      "run_id": "yj3d-pbe-pro-socfloor40-final-20261119+0800",
+      "recorded_at": "2026-11-19T11:10:45+08:00",
+      "mode": "planning_replay",
+      "case_set": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40-core_nonoverlap",
+      "case_ids": [
+        "CORE-YJD20261009T1300-H10",
+        "CORE-YJD20261010T2224-H30",
+        "CORE-YJD20261011T1100-H45",
+        "CORE-YJD20261012T0000-H10",
+        "CORE-YJD20261013T2200-H30",
+        "CORE-YJD20261014T2030-H45",
+        "CORE-YJD20261015T0600-H10",
+        "CORE-YJD20261016T2000-H30",
+        "CORE-YJD20261017T2000-H45",
+        "CORE-YJD20261018T2130-H10",
+        "CORE-YJD20261019T1500-H30",
+        "CORE-YJD20261020T0700-H45",
+        "CORE-YJD20261021T0830-H10",
+        "CORE-YJD20261022T1307-H30",
+        "CORE-YJD20261023T0300-H45",
+        "CORE-YJD20261024T0330-H10",
+        "CORE-YJD20261025T0630-H30",
+        "CORE-YJD20261026T2030-H45",
+        "CORE-YJD20261027T0000-H10"
+      ],
+      "status": "PASS",
+      "baseline_established": true,
+      "decision_reason": "baseline established; no previous same-mode run",
+      "acceptance_rule": {
+        "version": "pbe-yj3d-benchmark-acceptance-1.0",
+        "first_run": "首个 YJ-3D 40% policy run 建立基线；不声明相对历史 0% policy 的改善",
+        "subsequent_run": "all three convergence-vector metrics must be non-worse than the previous run of the same mode and case set; at least one must improve by >=5%; solar/load NRMSE must not be significantly worse",
+        "significant_solar_load_worsening": "current > previous * 1.10 + 0.5 percentage points",
+        "missing_metric_policy": "null solar metrics are not applicable and are excluded; load metrics are required on the current five-case set",
+        "solar_reference": "YJ-3D 八路 BCR 输出侧功率和",
+        "soc_reference": "窗口起点 V-SOC 锚点 + TMEA006 电流积分；仅条件标签"
+      },
+      "convergence_vector": {
+        "soc_curve_nrmse_pct": 0.03465384376987108,
+        "terminal_soc_abs_error_pp": 0.05189791203954113,
+        "minimum_soc_abs_error_pp": 0.05852366880575619
+      },
+      "metrics": {
+        "soc_curve_mae_pp": 0.027722973766173106,
+        "soc_curve_rmse_pp": 0.03465384376987108,
+        "soc_curve_nrmse_pct": 0.03465384376987108,
+        "soc_curve_p95_abs_error_pp": 0.055307375064627656,
+        "soc_curve_max_abs_error_pp": 0.05852366880575619,
+        "terminal_soc_abs_error_pp": 0.05189791203954113,
+        "minimum_soc_abs_error_pp": 0.05852366880575619,
+        "battery_available_energy_terminal_abs_error_kWh": 0.0004942893634153988,
+        "battery_available_energy_curve_rmse_kWh": 0.00033005232202512315,
+        "battery_available_energy_curve_nrmse_pct": 0.034653843769866834,
+        "battery_available_Ah_terminal_abs_error": 0.01956032304770261,
+        "solar_array_available_power_rmse_W": 9.442901888149699,
+        "solar_array_available_power_nrmse_pct": 8.671145788350264,
+        "solar_array_available_power_terminal_abs_error_W": 8.237456591603273,
+        "solar_array_available_energy_abs_relative_error_pct": 2.751033614528313,
+        "load_power_rmse_W": 11.633239141611138,
+        "load_power_nrmse_pct": 10.969622547652431,
+        "load_energy_abs_relative_error_pct": 4.5051206852344565,
+        "battery_charge_power_rmse_W": 1.7000927519308462,
+        "battery_discharge_power_rmse_W": 1.969856176453876,
+        "task_unit_power_nrmse_mean_pct": 54.45607190745843
+      },
+      "relative_change_vs_previous_pct": {},
+      "solar_power_nrmse_pct": 8.671145788350264,
+      "load_power_nrmse_pct": 10.969622547652431,
+      "aligned_state_samples": 539,
+      "aligned_power_samples": 520,
+      "dropped_state_samples": 0,
+      "dropped_power_samples": 0,
+      "effective_dates": 19,
+      "code_sha256": "2c9be38caf3994ead742a0591f0ccdf92cbf486fc3314698d43beced228efe59",
+      "model_sha256": "1d657aa10e74e4e8bf0dc3414ac4f572876cd3fe7b1e3d9e5659a9b55c3e6f7d",
+      "repo_commit": "1ce635e07e08fe3ded9cd7fa96b3165d445084ad",
+      "task_origin": "retrospective_reconstructed_plan",
+      "phase_source": "retrospective_frozen_phase_for_empirical_solar_model",
+      "phase_independently_predicted": false,
+      "solar_array_available_energy_abs_relative_error_pct": 2.751033614528313,
+      "battery_available_energy_terminal_abs_error_kWh": 0.0004942893634153988
+    }
+  ],
+  "case_set": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40-core_nonoverlap"
+}

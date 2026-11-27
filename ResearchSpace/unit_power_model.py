@@ -54,6 +54,7 @@ class CurrentPowerSnapshot:
     unit_power_W: dict[str, float]
     missing_unit_power_W: dict[str, str]
     provenance: dict
+    battery_soc: float | None = None
 
 
 def _require(condition: bool, message: str) -> None:
@@ -1182,15 +1183,77 @@ def _segments(raw: Any, name: str, timezone_name: str,
                      and math.isfinite(float(power)) and float(power) >= 0,
                      f"{name}[{index}].power_W 必须为非负有限数")
             item["power_W"] = float(power)
+        aliases = {
+            "sun": "sun",
+            "日照": "sun",
+            "阳照": "sun",
+            "阳照区": "sun",
+            "eclipse": "eclipse",
+            "地影": "eclipse",
+            "阴影": "eclipse",
+            "阴影区": "eclipse",
+            "umbra": "umbra",
+            "本影": "umbra",
+            "penumbra": "penumbra",
+            "半影": "penumbra",
+            "mixed": "mixed",
+            "混合": "mixed",
+        }
+
+        def phase_value(value: Any, label: str) -> str:
+            normalized = str(value).strip().lower()
+            _require(normalized in aliases,
+                     f"{name}[{index}].{label} 含未支持光照状态")
+            return aliases[normalized]
+
+        if "phase" in segment:
+            item["phase"] = phase_value(segment.get("phase"), "phase")
+        for optional in (
+            "phase_start",
+            "phase_end",
+            "sun_illumination_fraction",
+            "sun_illumination_fraction_start",
+            "sun_illumination_fraction_end",
+            "solar_array_dc_mpp_power_W",
+            "solar_array_bus_available_power_W",
+        ):
+            if optional not in segment:
+                continue
+            value = segment[optional]
+            if optional in {"phase_start", "phase_end"}:
+                item[optional] = phase_value(value, optional)
+            elif optional.startswith("sun_illumination_fraction"):
+                _require(
+                    isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and math.isfinite(float(value))
+                    and 0.0 <= float(value) <= 1.0,
+                    f"{name}[{index}].{optional} 必须在 [0,1] 内",
+                )
+                item[optional] = float(value)
+            else:
+                _require(
+                    isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and math.isfinite(float(value))
+                    and float(value) >= 0.0,
+                    f"{name}[{index}].{optional} 必须为非负有限数",
+                )
+                item[optional] = float(value)
         result.append(item)
     return result
 
 
-def _segment_value(segments: list[dict], stamp: pd.Timestamp, name: str) -> float:
+def _segment_item(segments: list[dict], stamp: pd.Timestamp,
+                  name: str) -> dict:
     for segment in segments:
         if segment["start"] <= stamp < segment["end"]:
-            return float(segment["power_W"])
+            return segment
     raise UnitPowerModelError(f"{name} 在 {stamp.isoformat()} 未覆盖预测窗口")
+
+
+def _segment_value(segments: list[dict], stamp: pd.Timestamp, name: str) -> float:
+    return float(_segment_item(segments, stamp, name)["power_W"])
 
 
 def _model_power(model: dict, task: dict, elapsed_hours: float,
@@ -1494,8 +1557,9 @@ def predict_battery_state(
         sample_time = left
         background_W = _segment_value(
             background_segments, sample_time, "background_load_segments")
-        solar_uncapped_W = _segment_value(
+        solar_segment = _segment_item(
             solar_segments, sample_time, "solar_segments")
+        solar_uncapped_W = float(solar_segment["power_W"])
         active = [task for task in tasks
                   if task["start"] <= sample_time < task["end"]]
         powers = {}
@@ -1578,6 +1642,18 @@ def predict_battery_state(
             "soc_end": soc_end,
             "battery_voltage_V": _soc_to_voltage(soc_end, soc_points),
         }
+        for optional in (
+            "phase",
+            "phase_start",
+            "phase_end",
+            "sun_illumination_fraction",
+            "sun_illumination_fraction_start",
+            "sun_illumination_fraction_end",
+            "solar_array_dc_mpp_power_W",
+            "solar_array_bus_available_power_W",
+        ):
+            if optional in solar_segment:
+                row[optional] = solar_segment[optional]
         for unit_id in models:
             row[f"P_{unit_id}_W"] = powers.get(unit_id, 0.0)
         rows.append(row)
@@ -1705,10 +1781,7 @@ def _compact_time(value: Any, base: pd.Timestamp, timezone_name: str,
     if isinstance(value, str) and re.fullmatch(r"\d{2}:\d{2}(?::\d{2})?", value):
         date = base.strftime("%Y-%m-%d")
         return _parse_time(f"{date}T{value}", timezone_name)
-    result = _parse_time(value, timezone_name)
-    _require(result.date() == base.date(),
-             f"{label} 跨日时必须使用完整日期时间")
-    return result
+    return _parse_time(value, timezone_name)
 
 
 GENERIC_POWER_MODES = {
@@ -1727,11 +1800,20 @@ def _validate_task_mode(unit_id: str, mode: str, model: dict,
              f"{unit_id} 未支持模式 {mode!r}；可用模式: {sorted(allowed)}")
 
 
-def _normalize_phase_segments(prediction: dict, start: pd.Timestamp,
-                              end: pd.Timestamp, timezone_name: str) -> list[dict]:
+def _normalize_phase_segments(
+        prediction: dict,
+        start: pd.Timestamp,
+        end: pd.Timestamp,
+        timezone_name: str,
+        *,
+        allow_missing: bool = False,
+) -> list[dict] | None:
     raw_segments = prediction.get("phase_segments")
+    if raw_segments is None and allow_missing:
+        return None
     _require(isinstance(raw_segments, list) and raw_segments,
-             "prediction.phase_segments 必须为非空列表")
+             "prediction.phase_segments 必须为非空列表；"
+             "仅自动轨道/太阳 provider 可省略")
     result = []
     for index, raw in enumerate(raw_segments):
         _require(isinstance(raw, dict), f"phase_segments[{index}] 必须为对象")
@@ -1746,9 +1828,15 @@ def _normalize_phase_segments(prediction: dict, start: pd.Timestamp,
             phase = "sun"
         elif phase in {"eclipse", "地影", "阴影", "阴影区"}:
             phase = "eclipse"
+        elif phase in {"umbra", "本影"}:
+            phase = "umbra"
+        elif phase in {"penumbra", "半影"}:
+            phase = "penumbra"
+        elif phase in {"mixed", "混合"}:
+            phase = "mixed"
         else:
             raise UnitPowerModelError(
-                f"phase_segments[{index}].phase 必须为 sun/eclipse")
+                f"phase_segments[{index}].phase 含未支持光照状态")
         _require(segment_start < segment_end,
                  f"phase_segments[{index}] start 必须早于 end")
         if result:
@@ -1767,9 +1855,10 @@ def _normalize_phase_segments(prediction: dict, start: pd.Timestamp,
     return result
 
 
-def _normalize_task_plan(request: dict, models: dict, timezone_name: str
+def _normalize_task_plan(request: dict, models: dict, timezone_name: str,
+                         *, allow_automatic_phase: bool = False
                          ) -> tuple[pd.Timestamp, pd.Timestamp, int,
-                                    list[dict], list[dict], list[str]]:
+                                    list[dict] | None, list[dict], list[str]]:
     _require(isinstance(request, dict), "预测计划必须为 JSON 对象")
     _require("current_state" not in request,
              "简化入口不再接收 current_state；SOC 由模型自动查询")
@@ -1791,7 +1880,8 @@ def _normalize_task_plan(request: dict, models: dict, timezone_name: str
     raw_tasks = prediction.get("tasks", [])
     _require(isinstance(raw_tasks, list), "prediction.tasks 必须为列表")
     phase_segments = _normalize_phase_segments(
-        prediction, start, end, timezone_name)
+        prediction, start, end, timezone_name,
+        allow_missing=allow_automatic_phase)
     normalized = []
     for index, raw in enumerate(raw_tasks):
         _require(isinstance(raw, dict), f"tasks[{index}] 必须为对象")
@@ -1918,6 +2008,52 @@ def _expand_override_tasks(start: pd.Timestamp, end: pd.Timestamp,
     return sorted(expanded, key=lambda task: (task["start"], task["unit_id"]))
 
 
+def _phase_segments_from_solar_records(
+        records: list[dict],
+        start: pd.Timestamp,
+        end: pd.Timestamp,
+) -> list[dict]:
+    """Collapse automatic-provider profile steps into continuous phase spans."""
+    _require(bool(records), "自动太阳阵 provider 未返回功率记录")
+    phase_records = []
+    for index, item in enumerate(records):
+        _require("phase" in item,
+                 f"自动太阳阵 provider 记录[{index}]缺少 phase")
+        raw_phase = str(item["phase"]).lower()
+        _require(raw_phase in {"sun", "eclipse", "umbra", "penumbra", "mixed"},
+                 f"自动太阳阵 provider 记录[{index}] phase 未支持")
+        phase_records.append({
+            "start": item["start"],
+            "end": item["end"],
+            "phase": raw_phase,
+        })
+    _require(phase_records[0]["start"] == start
+             and phase_records[-1]["end"] == end,
+             "自动太阳阵 provider 输出未覆盖完整预测窗口")
+    result = []
+    for item in phase_records:
+        if result:
+            _require(item["start"] == result[-1]["end"],
+                     "自动太阳阵 provider 输出存在时间缺口或重叠")
+            if item["phase"] == result[-1]["phase"]:
+                result[-1]["end"] = item["end"]
+                continue
+        result.append(dict(item))
+    return result
+
+
+def _snapshot_current_state(snapshot: Any, start: pd.Timestamp) -> dict:
+    current_state = {
+        "time": snapshot.time.isoformat(),
+    }
+    battery_soc = getattr(snapshot, "battery_soc", None)
+    if battery_soc is not None:
+        current_state["battery_soc"] = _normalize_soc(battery_soc)
+    else:
+        current_state["battery_voltage_V"] = snapshot.battery_voltage_V
+    return current_state
+
+
 def forecast_from_plan(
         request: str | Path | dict,
         model_document: str | Path | dict,
@@ -1935,8 +2071,13 @@ def forecast_from_plan(
     models = model_document["models"]
     timezone_name = request.get("timezone", model_document.get(
         "timezone", DEFAULT_TIMEZONE))
+    automatic_phase = bool(getattr(solar_provider, "auto_phase", False))
     start, end, step_seconds, phase_segments, tasks, unit_ids = _normalize_task_plan(
-        request, models, timezone_name)
+        request, models, timezone_name,
+        allow_automatic_phase=automatic_phase)
+    if automatic_phase:
+        # The ephemeris provider, not a caller list, owns future phase.
+        phase_segments = None
     _require(hasattr(snapshot_provider, "snapshot"),
              "snapshot_provider 必须提供 snapshot(time, unit_ids)")
     snapshot = snapshot_provider.snapshot(start, tuple(unit_ids))
@@ -1967,8 +2108,7 @@ def forecast_from_plan(
             "satellite_id": model_document["satellite_id"],
             "timezone": timezone_name,
             "current_state": {
-                "time": start.isoformat(),
-                "battery_voltage_V": snapshot.battery_voltage_V,
+                **_snapshot_current_state(snapshot, start),
                 "background_load_W": background_load_W,
             },
             "prediction": {
@@ -1996,8 +2136,8 @@ def forecast_from_plan(
         } for row in preliminary_timeline.itertuples()]
 
     if solar_provider is None:
-        _require(all(segment["phase"] == "eclipse"
-                     for segment in phase_segments),
+        _require(phase_segments is not None and all(
+            segment["phase"] == "eclipse" for segment in phase_segments),
                  "phase_segments 含阳照区；必须提供太阳阵功率 provider")
         solar_segments = [{
             "start": segment["start"].isoformat(),
@@ -2022,18 +2162,44 @@ def forecast_from_plan(
             records = raw_profile.to_dict(orient="records")
         else:
             records = raw_profile
-        solar_segments = [{
-            "start": str(item["start"]),
-            "end": str(item["end"]),
-            "power_W": float(item["power_W"]),
-        } for item in records]
-        solar_segments = _segments(
-            solar_segments, "solar_provider", timezone_name)
-        solar_segments = [{
-            "start": item["start"].isoformat(),
-            "end": item["end"].isoformat(),
-            "power_W": item["power_W"],
-        } for item in solar_segments]
+        normalized_profile = _segments(
+            records, "solar_provider", timezone_name)
+        _require(normalized_profile[0]["start"] <= start
+                 and normalized_profile[-1]["end"] >= end,
+                 "solar_provider 未覆盖完整预测窗口")
+        if automatic_phase:
+            phase_segments = _phase_segments_from_solar_records(
+                normalized_profile, start, end)
+        solar_segments = []
+        for item in normalized_profile:
+            record = {
+                "start": item["start"].isoformat(),
+                "end": item["end"].isoformat(),
+                "power_W": item["power_W"],
+            }
+            for optional in (
+                "phase",
+                "phase_start",
+                "phase_end",
+                "sun_illumination_fraction",
+                "sun_illumination_fraction_start",
+                "sun_illumination_fraction_end",
+                "solar_array_dc_mpp_power_W",
+                "solar_array_bus_available_power_W",
+            ):
+                if optional in item:
+                    record[optional] = item[optional]
+            if "phase" not in record and phase_segments is not None:
+                matching = {
+                    segment["phase"] for segment in phase_segments
+                    if (segment["start"] < item["end"]
+                        and segment["end"] > item["start"])
+                }
+                if len(matching) == 1:
+                    record["phase"] = next(iter(matching))
+                elif matching:
+                    record["phase"] = "mixed"
+            solar_segments.append(record)
         solar_source = getattr(
             solar_provider, "source", "solar_power_provider")
         warnings_list = getattr(solar_provider, "warnings", [])
@@ -2044,13 +2210,15 @@ def forecast_from_plan(
         if margin is not None:
             solar_load_following_margin_W = float(margin)
 
+    _require(phase_segments is not None,
+             "太阳阵 provider 未能提供未来光照相位")
+
     internal_request = {
         "schema_version": SCHEMA_VERSION,
         "satellite_id": model_document["satellite_id"],
         "timezone": timezone_name,
         "current_state": {
-            "time": start.isoformat(),
-            "battery_voltage_V": snapshot.battery_voltage_V,
+            **_snapshot_current_state(snapshot, start),
             "background_load_W": background_load_W,
         },
         "prediction": {
@@ -2075,18 +2243,25 @@ def forecast_from_plan(
     summary["input_contract"] = {
         "schema_version": "1.1-simplified",
         "user_inputs": ["time", "prediction.end", "prediction.step_seconds",
-                        "prediction.phase_segments", "prediction.tasks"],
+                        "prediction.tasks"],
         "task_semantics": (
             "run_mode applies on [start,end); after_mode applies from end until "
             "the next task for that unit or prediction end; omitted after_mode "
             "restores the current telemetry-derived power"),
+        "future_phase_source": (
+            "automatic orbit/solar provider"
+            if automatic_phase else "caller-provided phase_segments"),
     }
+    if not automatic_phase:
+        summary["input_contract"]["user_inputs"].insert(
+            3, "prediction.phase_segments")
     summary["derived_state"] = {
         "snapshot_time": snapshot.time.isoformat(),
         "battery_voltage_V": snapshot.battery_voltage_V,
         "bus_voltage_V": snapshot.bus_voltage_V,
         "total_load_W": snapshot.total_load_W,
         "phase": snapshot.phase,
+        "battery_soc_input": getattr(snapshot, "battery_soc", None),
         "current_task_unit_power_W": snapshot.unit_power_W,
         "background_load_W": background_load_W,
         "solar_source": solar_source,
@@ -2094,6 +2269,7 @@ def forecast_from_plan(
             float(solar_provider.bus_transfer_efficiency)
             if solar_provider is not None
             and hasattr(solar_provider, "bus_transfer_efficiency")
+            and solar_provider.bus_transfer_efficiency is not None
             else None),
         "solar_load_following_charge_margin_W":
             solar_load_following_margin_W,
@@ -2110,6 +2286,7 @@ def forecast_from_plan(
             "end": segment["end"].isoformat(),
             "phase": segment["phase"],
         } for segment in phase_segments],
+        "automatic_phase": automatic_phase,
     }
     summary["evidence"]["solar_input_status"] = (
         "当前精确分钟遥测为阴影区，eclipse-only 方案按 0 W"

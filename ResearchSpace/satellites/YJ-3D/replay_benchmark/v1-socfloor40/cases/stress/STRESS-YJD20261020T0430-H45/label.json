@@ -1,0 +1,35 @@
+{
+  "case_id": "STRESS-YJD20261020T0430-H45",
+  "split": "sliding_stress",
+  "window": {
+    "start": "2026-10-20T04:30:00+08:00",
+    "end": "2026-10-20T05:15:00+08:00"
+  },
+  "observed": {
+    "terminal_soc_pct": 99.97582929668228,
+    "minimum_soc_pct": 99.9379722299198,
+    "remaining_Ah": 37.68089006191955,
+    "remaining_energy_nominal_kWh": 0.952196091864707,
+    "available_to_floor_Ah": 22.604890061919548,
+    "available_to_floor_nominal_kWh": 0.5712255718647069,
+    "minimum_available_to_floor_Ah": 22.590621733456768,
+    "minimum_available_to_floor_nominal_kWh": 0.5708650112044524,
+    "endpoint_v_soc_pct": 100.0,
+    "soc_saturated_state_count": 1,
+    "soc_saturated_charging_count": 0
+  },
+  "policy": {
+    "policy_id": "pbe-pro-yj3d-soc-floor-40",
+    "soc_floor": 0.4,
+    "floor_energy_kWh": 0.38097052000000003
+  },
+  "label_quality": {
+    "status": "pass",
+    "conditional": true,
+    "warnings": [
+      "V-SOC 表仅代表 7.84 A 放电曲线附近的条件映射",
+      "充电滞回、温度、倍率与老化未建模",
+      "SOC 是条件历史标签，不是独立飞行级绝对 SOC 真值"
+    ]
+  }
+}

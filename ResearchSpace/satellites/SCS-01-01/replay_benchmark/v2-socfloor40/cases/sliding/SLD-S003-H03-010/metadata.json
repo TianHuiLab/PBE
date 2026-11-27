@@ -1,0 +1,56 @@
+{
+  "benchmark": "PBE_Pro Curve Benchmark v1.0",
+  "split": "sliding_stress",
+  "case_id": "SLD-S003-H03-010",
+  "satellite_id": "SCS-01-01",
+  "date": "2026-09-06",
+  "season": "SON",
+  "month": "2026-09",
+  "segment_id": "S003",
+  "segment_start": "2026-09-06T11:28:00+08:00",
+  "segment_end": "2026-09-06T11:37:00+08:00",
+  "segment_observed_samples": 10,
+  "window_start": "2026-09-06T11:32:00+08:00",
+  "window_end": "2026-09-06T11:35:00+08:00",
+  "window_end_policy": "start_inclusive_end_inclusive_state",
+  "horizon_minutes": 3,
+  "phase": "sun",
+  "phase_flags": [
+    "sun",
+    "sun",
+    "sun"
+  ],
+  "phase_segments_actual": [
+    {
+      "start": "2026-09-06T11:32:00+08:00",
+      "end": "2026-09-06T11:35:00+08:00",
+      "phase": "sun"
+    }
+  ],
+  "unknown_phase_policy_for_planning": "unknown phase minutes forced to solar-zero; sun/eclipse mixed windows remain in the mixed stratum",
+  "load_mean_W": 208.50215,
+  "load_min_W": 199.38504,
+  "load_max_W": 221.38652,
+  "load_stratum": "medium",
+  "task_transition_count": 0,
+  "task_count": 0,
+  "task_stratum": "quiet",
+  "task_units": [],
+  "task_units_unavailable_at_start": [
+    "electric_propulsion_b",
+    "microwave_1a"
+  ],
+  "task_origin": "retrospective_reconstructed_plan",
+  "overlapping": true,
+  "overlap_group": "S003:all_sliding",
+  "window_index_in_segment": 10,
+  "window_count_in_segment": 14,
+  "is_independent_sample": false,
+  "legacy_case_id": null,
+  "label_quality": {
+    "soc_reference": "TMD019_v_soc_minute_mapping",
+    "solar_reference": "scheme_b_proxy",
+    "battery_reference": "inferred_bus_surplus_deficit_not_independent_measurement",
+    "usable_for_absolute_soc": false
+  }
+}

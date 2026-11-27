@@ -5,6 +5,10 @@
 `time/end/step_seconds/phase_segments/tasks`；SOC、当前负载、背景负载、任务单机当前功率
 和太阳阵功率由模型自动补齐。
 
+进阶入口另见 [`advanced_energy_forecast.py`](../../../advanced_energy_forecast.py)：
+它从显式当前状态、未来任务和卫星轨道/姿态/太阳阵配置自动计算未来阳照/半影/本影，
+不要求手填 `phase_segments`，并输出电池容量、可用电量、太阳阵和逐单机功率曲线。
+
 ## 文件
 
 | 文件 | 用途 |
@@ -45,6 +49,10 @@
 | [unit_power_model.py](../../../unit_power_model.py) | 校准、简化入口、任务语义展开和电池预测 |
 | [future_forecast_runtime.py](../../../future_forecast_runtime.py) | ClickHouse精确分钟遥测快照适配器 |
 | [solar_power_provider.py](../../../solar_power_provider.py) | 历史多项式、eclipse-only和外部太阳阵功率模块接口 |
+| [advanced_energy_forecast.py](../../../advanced_energy_forecast.py) | 进阶入口：轨道自动相位、物理太阳阵、电池容量/可用电量和逐单机曲线 |
+| [orbital_solar_power.py](../../../orbital_solar_power.py) | 配置驱动轨道/太阳方向、本影/半影、姿态和太阳阵理想 MPP 模型 |
+| [replay_advanced_forecast.py](../../../replay_advanced_forecast.py) | W01–W05 真实留出回放、forcing/planning 独立指标与收敛历史 |
+| [curve_benchmark.py](../../../curve_benchmark.py) | 82 个 core 和 1,166 个滑动压力窗口的曲线基准、分层统计与收敛门禁 |
 | [solar_power_calibration.py](../../../solar_power_calibration.py) | 从历史结果校准太阳阵多项式 |
 
 ## 当前时序验证口径（2026-11-18）
@@ -163,6 +171,69 @@ JSON 输出包含：
 
 CSV 时间线包含 `solar_power_W`、`background_load_W`、`unit_load_W`、
 `total_load_W`、`soc_start`、`soc_end` 及每个单机的 `P_<unit_id>_W`。
+
+## 进阶轨道/太阳自动相位入口
+
+进阶示例的当前状态和轨道/数组参数均为合成值，用一条命令生成逐分钟 CSV、
+摘要 JSON 和离线 HTML：
+
+```powershell
+python advanced_energy_forecast.py `
+  --request satellites/SCS-01-01/advanced_forecast/example_advanced_input.json `
+  --models satellites/SCS-01-01/power_model/unit_power_models.json `
+  --orbit-config satellites/SCS-01-01/advanced_forecast/synthetic_orbit_solar.json `
+  --profile-dir satellites/SCS-01-01/config `
+  --out-dir satellites/SCS-01-01/advanced_forecast/example_output
+```
+
+进阶时间线额外包含 `lighting_phase`、`sun_illumination_fraction`、
+`solar_array_dc_mpp_power_W`、`solar_array_bus_available_power_W`、
+`battery_charge_to_storage_W`、`battery_discharge_to_bus_W`、
+`remaining_start_Ah`、`remaining_end_Ah`、到 SOC floor 的可用 Ah/kWh，
+以及 `unit_power_<unit_id>_W`。它使用轨道自动相位，不能把结果称为飞行级
+定轨、太阳阵、SOC/SOH 或物理闭合证明。详见
+[20 号方法文档](../../../20_进阶未来能源预测_轨道太阳与电池簿记.md)。
+
+真实留出回放使用同一冻结模型，不重拟合：
+
+```powershell
+python replay_advanced_forecast.py `
+  --profile-dir satellites/SCS-01-01 `
+  --cases W01 W02 W03 W04 W05 `
+  --modes forcing_replay planning_replay `
+  --run-id baseline-w01-w05-20261118
+```
+
+结果与收敛指标写入 `satellites/SCS-01-01/replay_evaluation/`。任务来源标记为
+`retrospective_reconstructed_plan`，SOC 为 TMD019/V-SOC 条件标签，太阳为方案 B
+代理。详见 [21 号方法文档](../../../21_真实在轨预测回放与收敛评估.md)。
+
+完整曲线基准：
+
+```powershell
+python curve_benchmark.py `
+  --profile-dir satellites/SCS-01-01 `
+  --run-id curve-benchmark-v1-core-sliding-20261118
+```
+
+核心集每段一个窗口，共 82 个；滑动压力集共 1,166 个重叠窗口。当前主集
+SOC NRMSE 为 forcing `1.1072% ↓`、planning `1.0072% ↓`，planning
+太阳能 NRMSE 为 `10.8408% ↓`。滑动集不能作为独立样本。
+详见 [22 号方法文档](../../../22_PBE_Pro曲线预测基准v1.md)。
+
+PBE_Pro 运营 40% SOC floor 使用独立 policy，不复用旧 5% 结果：
+
+```powershell
+python curve_benchmark.py `
+  --profile-dir satellites/SCS-01-01 `
+  --out-dir satellites/SCS-01-01/replay_benchmark/v2-socfloor40 `
+  --policy-config satellites/SCS-01-01/replay_benchmark/policies/soc_floor_40.json `
+  --run-id curve-benchmark-v2-socfloor40-20261119
+```
+
+floor energy 为 `0.728 kWh`。太阳阵母线可用 W/逐步 Wh 与蓄电池可用 kWh/Ah
+分列，不求和；SOC 图使用红色 40% 虚线。详见
+[23 号方法文档](../../../23_PBE_Pro_SOC下限40与可用能力拆分.md)。
 
 ## 复现
 

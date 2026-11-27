@@ -1,0 +1,2256 @@
+{
+  "benchmark": "PBE_Pro YJ-3D 曲线预测基准 v1 · SOC 运营下限 40%",
+  "version": "1.0-socfloor40",
+  "schema_version": "1.0",
+  "satellite_id": "YJ-3D",
+  "run_id": "yj3d-pbe-pro-socfloor40-final-20261119+0800",
+  "generated_at": "2026-11-19T11:10:45+08:00",
+  "policy": {
+    "schema_version": "1.0",
+    "policy_id": "pbe-pro-yj3d-soc-floor-40",
+    "benchmark_id": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40",
+    "benchmark_version": "1.0-socfloor40",
+    "display_name": "PBE_Pro YJ-3D 曲线预测基准 v1 · SOC 运营下限 40%",
+    "output_slug": "v1-socfloor40",
+    "satellite_id": "YJ-3D",
+    "scope": "YJ-3D chronological-holdout operational forecast",
+    "soc_floor": 0.4,
+    "rated_capacity_Ah": 37.69,
+    "nominal_voltage_V": 25.27,
+    "floor_energy_kWh": 0.38097052000000003,
+    "eta_charge": 1.0,
+    "eta_discharge": 1.0,
+    "efficiency_status": "provisional_unverified_design_assumption",
+    "comparison_policy": "new_satellite_policy_baseline",
+    "notes": [
+      "40% is an operational planning floor, not a battery design minimum or SOH conclusion.",
+      "The 1.0 charge/discharge efficiencies are provisional design assumptions for YJ-3D and are not validated hardware efficiencies.",
+      "Solar-array availability is BCR output-side bus power and per-step energy; it is not added to battery stored energy.",
+      "The historical YJ-3D design floor of 0% remains unchanged in design_params.json.",
+      "This benchmark is not directly comparable with SCS-01-01 because SOC labels, BCR/solar reference, capacity, voltage, task support and holdout windows differ."
+    ],
+    "rated_energy_kWh": 0.9524263,
+    "core_case_set": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40-core_nonoverlap",
+    "stress_case_set": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40-sliding_stress",
+    "source_path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\policies\\soc_floor_40.json",
+    "source_sha256": "79b10d7b27ea9d7cc743c4d9f43923c88628bda9365cc6d2a5c81983f4c75c74"
+  },
+  "core_case_set": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40-core_nonoverlap",
+  "stress_case_set": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40-sliding_stress",
+  "contract": {
+    "train_end": "2026-10-08T23:59:00",
+    "test_start": "2026-10-09T00:00:00",
+    "test_end": "2026-10-27T23:59:00",
+    "no_test_refit": true,
+    "core_horizons_minutes": [
+      10,
+      30,
+      45
+    ],
+    "stress_horizons_minutes": [
+      10,
+      30,
+      45
+    ],
+    "stress_seed": 20261119,
+    "stress_selection": "one SHA-256-ranked candidate per date × horizon over a 30-minute grid; overlapping and non-independent",
+    "legacy_case_set": "YJ3D-W01-W02-W03-W04-W05-W06",
+    "legacy_excluded_from_core": true
+  },
+  "coverage": {
+    "source_segments": 3,
+    "source_dates": 19,
+    "source_model_support_minutes": 26138,
+    "source_power_minutes": 25019,
+    "source_missing_power_minutes": 1119,
+    "source_phase_counts": {
+      "sun": 25005,
+      "mixed": 14
+    },
+    "source_power_coverage": {
+      "model_support_minutes": 26138,
+      "power_rows_available": 25019,
+      "missing_power_rows": 1119,
+      "missing_power_by_date": {
+        "2026-10-22": 1,
+        "2026-10-27": 1118
+      },
+      "missing_policy": "模型支持边界保留 26,138 分钟；缺失功率分钟不插值、不评分、也不进入候选窗口"
+    },
+    "source_bcr_coverage": {
+      "rows": 25011,
+      "expected_rows": 25019,
+      "missing_rows": 8,
+      "comparison_basis": "minutes_with_available_data_power_minute"
+    },
+    "core_nonoverlap": {
+      "n_cases": 19,
+      "dates": 19,
+      "segments": 3,
+      "phases": {
+        "sun": 19
+      },
+      "horizons": {
+        "10": 7,
+        "30": 6,
+        "45": 6
+      },
+      "load": {
+        "high": 6,
+        "low": 7,
+        "medium": 6
+      },
+      "task_change": {
+        "multi_transition": 19
+      },
+      "case_ids": [
+        "CORE-YJD20261009T1300-H10",
+        "CORE-YJD20261010T2224-H30",
+        "CORE-YJD20261011T1100-H45",
+        "CORE-YJD20261012T0000-H10",
+        "CORE-YJD20261013T2200-H30",
+        "CORE-YJD20261014T2030-H45",
+        "CORE-YJD20261015T0600-H10",
+        "CORE-YJD20261016T2000-H30",
+        "CORE-YJD20261017T2000-H45",
+        "CORE-YJD20261018T2130-H10",
+        "CORE-YJD20261019T1500-H30",
+        "CORE-YJD20261020T0700-H45",
+        "CORE-YJD20261021T0830-H10",
+        "CORE-YJD20261022T1307-H30",
+        "CORE-YJD20261023T0300-H45",
+        "CORE-YJD20261024T0330-H10",
+        "CORE-YJD20261025T0630-H30",
+        "CORE-YJD20261026T2030-H45",
+        "CORE-YJD20261027T0000-H10"
+      ]
+    },
+    "sliding_stress": {
+      "n_cases": 57,
+      "dates": 19,
+      "segments": 3,
+      "phases": {
+        "sun": 57
+      },
+      "horizons": {
+        "10": 19,
+        "30": 19,
+        "45": 19
+      },
+      "load": {
+        "high": 13,
+        "low": 9,
+        "medium": 35
+      },
+      "task_change": {
+        "multi_transition": 53,
+        "single_transition": 4
+      },
+      "case_ids": [
+        "STRESS-YJD20261009T1430-H30",
+        "STRESS-YJD20261009T1730-H10",
+        "STRESS-YJD20261009T1900-H45",
+        "STRESS-YJD20261010T2024-H10",
+        "STRESS-YJD20261010T2024-H45",
+        "STRESS-YJD20261010T2054-H30",
+        "STRESS-YJD20261011T0730-H45",
+        "STRESS-YJD20261011T1200-H30",
+        "STRESS-YJD20261011T2130-H10",
+        "STRESS-YJD20261012T0230-H10",
+        "STRESS-YJD20261012T0500-H30",
+        "STRESS-YJD20261012T1300-H45",
+        "STRESS-YJD20261013T0700-H10",
+        "STRESS-YJD20261013T0830-H30",
+        "STRESS-YJD20261013T1900-H45",
+        "STRESS-YJD20261014T1530-H30",
+        "STRESS-YJD20261014T1600-H10",
+        "STRESS-YJD20261014T1900-H45",
+        "STRESS-YJD20261015T0530-H45",
+        "STRESS-YJD20261015T0630-H30",
+        "STRESS-YJD20261015T1930-H10",
+        "STRESS-YJD20261016T0230-H30",
+        "STRESS-YJD20261016T0330-H10",
+        "STRESS-YJD20261016T0830-H45",
+        "STRESS-YJD20261017T0100-H10",
+        "STRESS-YJD20261017T0700-H30",
+        "STRESS-YJD20261017T1030-H45",
+        "STRESS-YJD20261018T1330-H45",
+        "STRESS-YJD20261018T1500-H10",
+        "STRESS-YJD20261018T2000-H30",
+        "STRESS-YJD20261019T0100-H45",
+        "STRESS-YJD20261019T1130-H10",
+        "STRESS-YJD20261019T1630-H30",
+        "STRESS-YJD20261020T0430-H45",
+        "STRESS-YJD20261020T0700-H30",
+        "STRESS-YJD20261020T1430-H10",
+        "STRESS-YJD20261021T0700-H10",
+        "STRESS-YJD20261021T1330-H45",
+        "STRESS-YJD20261021T2130-H30",
+        "STRESS-YJD20261022T0500-H30",
+        "STRESS-YJD20261022T1037-H10",
+        "STRESS-YJD20261022T1907-H45",
+        "STRESS-YJD20261023T0600-H30",
+        "STRESS-YJD20261023T0700-H10",
+        "STRESS-YJD20261023T0730-H45",
+        "STRESS-YJD20261024T0630-H30",
+        "STRESS-YJD20261024T1630-H45",
+        "STRESS-YJD20261024T1800-H10",
+        "STRESS-YJD20261025T0300-H30",
+        "STRESS-YJD20261025T0600-H10",
+        "STRESS-YJD20261025T2100-H45",
+        "STRESS-YJD20261026T0700-H10",
+        "STRESS-YJD20261026T1030-H30",
+        "STRESS-YJD20261026T1600-H45",
+        "STRESS-YJD20261027T0000-H10",
+        "STRESS-YJD20261027T0130-H45",
+        "STRESS-YJD20261027T0200-H30"
+      ]
+    },
+    "legacy_reference": {
+      "n_cases": 6,
+      "dates": 6,
+      "segments": 2,
+      "phases": {
+        "sun": 6
+      },
+      "horizons": {
+        "45": 6
+      },
+      "load": {
+        "high": 6
+      },
+      "task_change": {
+        "multi_transition": 6
+      },
+      "case_ids": [
+        "LEGACY-W01",
+        "LEGACY-W02",
+        "LEGACY-W03",
+        "LEGACY-W04",
+        "LEGACY-W05",
+        "LEGACY-W06"
+      ]
+    },
+    "phase_coverage": {
+      "eclipse_minutes_in_holdout": 0,
+      "mixed_or_unknown_minutes_in_holdout": 14,
+      "valid_core_phase_counts": {
+        "sun": 19
+      },
+      "eclipse_core_coverage_status": "unavailable_no_TMZS003_eclipse_minutes_in_2026-10-09_to_2026-10-27_holdout",
+      "mixed_core_coverage_status": "unavailable_unknown_minutes_coincide_with_battery_and_bus_range violations_and_do_not_support_valid_SOC_labels"
+    },
+    "independence_contract": {
+      "core_nonoverlap": "one non-overlapping window per holdout date",
+      "sliding_stress": "deterministic date×horizon sample; temporally non-independent; no confidence interval",
+      "legacy_reference": "W01-W06 separated from core and stress aggregates"
+    }
+  },
+  "provenance": {
+    "inputs": {
+      "stage2_profile": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\config\\stage2_profile.json",
+        "sha256": "422f7f1f7c56b11dba2608e110eeaea842089df58004d13f7792bc4fc49e88dc"
+      },
+      "power": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\data_power_minute.csv",
+        "sha256": "6ef0dede4137df6d534e6928ec5a170dabd6ba1fae0d428499f68e5e45f92c35"
+      },
+      "bcr": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\bcr_output_minute.csv",
+        "sha256": "ed85dee65e84f55de817b238adf5b8503fc63ecea03d2148ae9e259fc86e4a56"
+      },
+      "units": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\physical_unit_power_minute.csv",
+        "sha256": "b6c0636ba0276b14506c2df9819d8b1d585e68fe2fd5c34b3a18283ba79ebbc8"
+      },
+      "physical_models": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\physical_unit_holdout_models.json",
+        "sha256": "26e72927e44a9fb68994c59d288073ea3d741568a045ca3a202faac78e353d00"
+      },
+      "branch_models": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\unit_task_holdout_models.json",
+        "sha256": "929d66194dc2606d733e25cdb8e85c3d931676ea622c8ac618445d867bef949d"
+      },
+      "physical_components": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\physical_unit_components.json",
+        "sha256": "3fca990269fcbd4e8820a156fd92dc96fed06ca463250abe80afe1ef7f8695ae"
+      },
+      "v_soc_curve": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\v_soc_curve.json",
+        "sha256": "24b9ba2e48e8600d31e44ae47f39e6a1c6c8cb6a4412e018f1d7b4b6c4eba97e"
+      },
+      "design": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\design_params.json",
+        "sha256": "c69c37464d4f81c0600aa1047fdaf3d0a684ece10ab8068c93f3b104b48752da"
+      },
+      "solar_model": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\solar_power_model.json",
+        "sha256": "3a0f2cdd93f87a3cb554a032cfe429abc0d316b6344c400bba61fcf1daeab907"
+      },
+      "solar_model_late": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\solar_power_model_load_aware_holdout.json",
+        "sha256": "7a12576840e68a4b0fdf1b53a2972f75f882ef06fc40fc944acb47786a656885"
+      },
+      "validation_split": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\validation_split.json",
+        "sha256": "4531373d362d6b54b84010fcb96a59793f46e4c2d81d7e3de7cf5d8481a45d1d"
+      },
+      "telemetry_params": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\config\\telemetry_params.json",
+        "sha256": "deb921a4db42329e697fd3674f3209a3efde845a3d5e49c3ceb2fbfbaf3c9af7"
+      },
+      "assessment_params": {
+        "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\config\\assessment_params.json",
+        "sha256": "7f6c9a86a78ed021ad0a4a5c17376e6212e4dcfdb23e83c223610c73f9d61385"
+      }
+    },
+    "inputs_sha256": "1d657aa10e74e4e8bf0dc3414ac4f572876cd3fe7b1e3d9e5659a9b55c3e6f7d",
+    "excluded_temporal_leakage_input": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\power_model\\solar_power_model_load_aware_holdout.json",
+      "sha256": "7a12576840e68a4b0fdf1b53a2972f75f882ef06fc40fc944acb47786a656885",
+      "training_end": "2026-10-27T05:21:00",
+      "used_for_primary_planning": false,
+      "reason": "训练窗口延伸到 2026-10-27，覆盖留出测试期；会造成时间泄漏，因此仅纳入 hash 追踪，不参与 planning_replay"
+    },
+    "time_contract": {
+      "raw_source_timestamp": "UTC for chdb_3D.yc_history",
+      "data_power_minute_t": "Beijing minute",
+      "bcr_minute_utc": "UTC",
+      "bcr_minute_beijing": "checked equal to UTC+08:00",
+      "report_and_case_time": "Asia/Shanghai"
+    },
+    "model_contract": {
+      "unit_training_end": "2026-10-08T23:59:00",
+      "solar_training_end": "2026-10-08T23:59:00",
+      "cutoff": "2026-10-09T00:00:00",
+      "no_test_refit": true
+    },
+    "code_path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\yj3d_curve_benchmark.py",
+    "code_sha256": "2c9be38caf3994ead742a0591f0ccdf92cbf486fc3314698d43beced228efe59",
+    "repo_commit": "1ce635e07e08fe3ded9cd7fa96b3165d445084ad",
+    "repo_dirty": true,
+    "policy_source": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\policies\\soc_floor_40.json",
+    "policy_sha256": "79b10d7b27ea9d7cc743c4d9f43923c88628bda9365cc6d2a5c81983f4c75c74"
+  },
+  "history": {
+    "global_json": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_evaluation\\history\\convergence_history.json",
+    "global_csv": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_evaluation\\history\\convergence_history.csv",
+    "benchmark_json": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\history\\convergence_history.json",
+    "benchmark_csv": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\history\\convergence_history.csv",
+    "benchmark_entries_json": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\history\\benchmark_convergence_entries.json",
+    "copy_audit": {
+      "convergence_history.json": {
+        "source": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_evaluation\\history\\convergence_history.json",
+        "destination": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\history\\convergence_history.json",
+        "same_file": false,
+        "copied": true
+      },
+      "convergence_history.csv": {
+        "source": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_evaluation\\history\\convergence_history.csv",
+        "destination": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\history\\convergence_history.csv",
+        "same_file": false,
+        "copied": true
+      }
+    },
+    "appended_entries": [
+      {
+        "run_id": "yj3d-pbe-pro-socfloor40-final-20261119+0800",
+        "recorded_at": "2026-11-19T11:10:45+08:00",
+        "mode": "forcing_replay",
+        "case_set": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40-core_nonoverlap",
+        "case_ids": [
+          "CORE-YJD20261009T1300-H10",
+          "CORE-YJD20261010T2224-H30",
+          "CORE-YJD20261011T1100-H45",
+          "CORE-YJD20261012T0000-H10",
+          "CORE-YJD20261013T2200-H30",
+          "CORE-YJD20261014T2030-H45",
+          "CORE-YJD20261015T0600-H10",
+          "CORE-YJD20261016T2000-H30",
+          "CORE-YJD20261017T2000-H45",
+          "CORE-YJD20261018T2130-H10",
+          "CORE-YJD20261019T1500-H30",
+          "CORE-YJD20261020T0700-H45",
+          "CORE-YJD20261021T0830-H10",
+          "CORE-YJD20261022T1307-H30",
+          "CORE-YJD20261023T0300-H45",
+          "CORE-YJD20261024T0330-H10",
+          "CORE-YJD20261025T0630-H30",
+          "CORE-YJD20261026T2030-H45",
+          "CORE-YJD20261027T0000-H10"
+        ],
+        "status": "PASS",
+        "baseline_established": true,
+        "decision_reason": "baseline established; no previous same-mode run",
+        "acceptance_rule": {
+          "version": "pbe-yj3d-benchmark-acceptance-1.0",
+          "first_run": "首个 YJ-3D 40% policy run 建立基线；不声明相对历史 0% policy 的改善",
+          "subsequent_run": "all three convergence-vector metrics must be non-worse than the previous run of the same mode and case set; at least one must improve by >=5%; solar/load NRMSE must not be significantly worse",
+          "significant_solar_load_worsening": "current > previous * 1.10 + 0.5 percentage points",
+          "missing_metric_policy": "null solar metrics are not applicable and are excluded; load metrics are required on the current five-case set",
+          "solar_reference": "YJ-3D 八路 BCR 输出侧功率和",
+          "soc_reference": "窗口起点 V-SOC 锚点 + TMEA006 电流积分；仅条件标签"
+        },
+        "convergence_vector": {
+          "soc_curve_nrmse_pct": 0.03889318727306088,
+          "terminal_soc_abs_error_pp": 0.04842685042500376,
+          "minimum_soc_abs_error_pp": 0.04909804656709584
+        },
+        "metrics": {
+          "soc_curve_mae_pp": 0.030639383744364434,
+          "soc_curve_rmse_pp": 0.03889318727306088,
+          "soc_curve_nrmse_pct": 0.03889318727306088,
+          "soc_curve_p95_abs_error_pp": 0.06338053248463155,
+          "soc_curve_max_abs_error_pp": 0.06945321802270926,
+          "terminal_soc_abs_error_pp": 0.04842685042500376,
+          "minimum_soc_abs_error_pp": 0.04909804656709584,
+          "battery_available_energy_terminal_abs_error_kWh": 0.00046123005970934524,
+          "battery_available_energy_curve_rmse_kWh": 0.00037042894449683893,
+          "battery_available_energy_curve_nrmse_pct": 0.038893187273056073,
+          "battery_available_Ah_terminal_abs_error": 0.018252079925183483,
+          "solar_array_available_power_rmse_W": 0.0,
+          "solar_array_available_power_nrmse_pct": 0.0,
+          "solar_array_available_power_terminal_abs_error_W": 0.0,
+          "solar_array_available_energy_abs_relative_error_pct": 0.0,
+          "load_power_rmse_W": 11.633239141611138,
+          "load_power_nrmse_pct": 10.969622547652431,
+          "load_energy_abs_relative_error_pct": 4.5051206852344565,
+          "battery_charge_power_rmse_W": 3.7728629712338706,
+          "battery_discharge_power_rmse_W": 3.8930427842816964,
+          "task_unit_power_nrmse_mean_pct": 54.45607190745843
+        },
+        "relative_change_vs_previous_pct": {},
+        "solar_power_nrmse_pct": 0.0,
+        "load_power_nrmse_pct": 10.969622547652431,
+        "aligned_state_samples": 539,
+        "aligned_power_samples": 520,
+        "dropped_state_samples": 0,
+        "dropped_power_samples": 0,
+        "effective_dates": 19,
+        "code_sha256": "2c9be38caf3994ead742a0591f0ccdf92cbf486fc3314698d43beced228efe59",
+        "model_sha256": "1d657aa10e74e4e8bf0dc3414ac4f572876cd3fe7b1e3d9e5659a9b55c3e6f7d",
+        "repo_commit": "1ce635e07e08fe3ded9cd7fa96b3165d445084ad",
+        "task_origin": "retrospective_reconstructed_plan",
+        "phase_source": "actual_TMZS003_phase",
+        "phase_independently_predicted": false,
+        "solar_array_available_energy_abs_relative_error_pct": 0.0,
+        "battery_available_energy_terminal_abs_error_kWh": 0.00046123005970934524
+      },
+      {
+        "run_id": "yj3d-pbe-pro-socfloor40-final-20261119+0800",
+        "recorded_at": "2026-11-19T11:10:45+08:00",
+        "mode": "planning_replay",
+        "case_set": "PBE_Pro-YJ3D-Curve-Benchmark-v1-socfloor40-core_nonoverlap",
+        "case_ids": [
+          "CORE-YJD20261009T1300-H10",
+          "CORE-YJD20261010T2224-H30",
+          "CORE-YJD20261011T1100-H45",
+          "CORE-YJD20261012T0000-H10",
+          "CORE-YJD20261013T2200-H30",
+          "CORE-YJD20261014T2030-H45",
+          "CORE-YJD20261015T0600-H10",
+          "CORE-YJD20261016T2000-H30",
+          "CORE-YJD20261017T2000-H45",
+          "CORE-YJD20261018T2130-H10",
+          "CORE-YJD20261019T1500-H30",
+          "CORE-YJD20261020T0700-H45",
+          "CORE-YJD20261021T0830-H10",
+          "CORE-YJD20261022T1307-H30",
+          "CORE-YJD20261023T0300-H45",
+          "CORE-YJD20261024T0330-H10",
+          "CORE-YJD20261025T0630-H30",
+          "CORE-YJD20261026T2030-H45",
+          "CORE-YJD20261027T0000-H10"
+        ],
+        "status": "PASS",
+        "baseline_established": true,
+        "decision_reason": "baseline established; no previous same-mode run",
+        "acceptance_rule": {
+          "version": "pbe-yj3d-benchmark-acceptance-1.0",
+          "first_run": "首个 YJ-3D 40% policy run 建立基线；不声明相对历史 0% policy 的改善",
+          "subsequent_run": "all three convergence-vector metrics must be non-worse than the previous run of the same mode and case set; at least one must improve by >=5%; solar/load NRMSE must not be significantly worse",
+          "significant_solar_load_worsening": "current > previous * 1.10 + 0.5 percentage points",
+          "missing_metric_policy": "null solar metrics are not applicable and are excluded; load metrics are required on the current five-case set",
+          "solar_reference": "YJ-3D 八路 BCR 输出侧功率和",
+          "soc_reference": "窗口起点 V-SOC 锚点 + TMEA006 电流积分；仅条件标签"
+        },
+        "convergence_vector": {
+          "soc_curve_nrmse_pct": 0.03465384376987108,
+          "terminal_soc_abs_error_pp": 0.05189791203954113,
+          "minimum_soc_abs_error_pp": 0.05852366880575619
+        },
+        "metrics": {
+          "soc_curve_mae_pp": 0.027722973766173106,
+          "soc_curve_rmse_pp": 0.03465384376987108,
+          "soc_curve_nrmse_pct": 0.03465384376987108,
+          "soc_curve_p95_abs_error_pp": 0.055307375064627656,
+          "soc_curve_max_abs_error_pp": 0.05852366880575619,
+          "terminal_soc_abs_error_pp": 0.05189791203954113,
+          "minimum_soc_abs_error_pp": 0.05852366880575619,
+          "battery_available_energy_terminal_abs_error_kWh": 0.0004942893634153988,
+          "battery_available_energy_curve_rmse_kWh": 0.00033005232202512315,
+          "battery_available_energy_curve_nrmse_pct": 0.034653843769866834,
+          "battery_available_Ah_terminal_abs_error": 0.01956032304770261,
+          "solar_array_available_power_rmse_W": 9.442901888149699,
+          "solar_array_available_power_nrmse_pct": 8.671145788350264,
+          "solar_array_available_power_terminal_abs_error_W": 8.237456591603273,
+          "solar_array_available_energy_abs_relative_error_pct": 2.751033614528313,
+          "load_power_rmse_W": 11.633239141611138,
+          "load_power_nrmse_pct": 10.969622547652431,
+          "load_energy_abs_relative_error_pct": 4.5051206852344565,
+          "battery_charge_power_rmse_W": 1.7000927519308462,
+          "battery_discharge_power_rmse_W": 1.969856176453876,
+          "task_unit_power_nrmse_mean_pct": 54.45607190745843
+        },
+        "relative_change_vs_previous_pct": {},
+        "solar_power_nrmse_pct": 8.671145788350264,
+        "load_power_nrmse_pct": 10.969622547652431,
+        "aligned_state_samples": 539,
+        "aligned_power_samples": 520,
+        "dropped_state_samples": 0,
+        "dropped_power_samples": 0,
+        "effective_dates": 19,
+        "code_sha256": "2c9be38caf3994ead742a0591f0ccdf92cbf486fc3314698d43beced228efe59",
+        "model_sha256": "1d657aa10e74e4e8bf0dc3414ac4f572876cd3fe7b1e3d9e5659a9b55c3e6f7d",
+        "repo_commit": "1ce635e07e08fe3ded9cd7fa96b3165d445084ad",
+        "task_origin": "retrospective_reconstructed_plan",
+        "phase_source": "retrospective_frozen_phase_for_empirical_solar_model",
+        "phase_independently_predicted": false,
+        "solar_array_available_energy_abs_relative_error_pct": 2.751033614528313,
+        "battery_available_energy_terminal_abs_error_kWh": 0.0004942893634153988
+      }
+    ],
+    "sliding_in_convergence_history": false
+  },
+  "highlight_cases": [
+    {
+      "case_id": "CORE-YJD20261026T2030-H45",
+      "split": "core_nonoverlap",
+      "report_html": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261026T2030-H45\\case_report.html",
+      "prediction_curves_csv": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261026T2030-H45\\prediction_curves.csv",
+      "case_metrics_csv": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261026T2030-H45\\case_metrics.csv",
+      "files_sha256": {
+        "case_report.html": "68b1c3748bc7229786dc7a3774be1c8b98efe36c483a51a791c6f73a78523f60",
+        "prediction_curves.csv": "e0f792b3ce51390ab1739d4a4cc30f572a26989a21c457172e74c7f8e9933392",
+        "case_metrics.csv": "359b3832d304491368b5e581bf4d0dcf80c737218647e1fb352acfdc4f1b0cd4"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261014T2030-H45",
+      "split": "core_nonoverlap",
+      "report_html": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261014T2030-H45\\case_report.html",
+      "prediction_curves_csv": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261014T2030-H45\\prediction_curves.csv",
+      "case_metrics_csv": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261014T2030-H45\\case_metrics.csv",
+      "files_sha256": {
+        "case_report.html": "dfe5d7cb95d0a96129b7669a904822c9cdaa43968b24fd27f9ccf43b1fb0e758",
+        "prediction_curves.csv": "0c738b6e0e23cd484215481505c0df3beccb5c87f392de660ce4cc89bdc3ab7c",
+        "case_metrics.csv": "60431939d4c3a4b575644d0eeea69214d56f1974948789cc6429d414ccf99b8e"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "CORE-YJD20261009T1300-H10",
+      "split": "core_nonoverlap",
+      "date": "2026-10-09",
+      "segment_id": "YJS001",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261009T1300-H10",
+      "sha256": {
+        "input.json": "cce3bf421a82167aa86c138c178019d2d8d6096b961629acb2157018c422a4b4",
+        "current_state.json": "5e5a2ef57f906344a51724b2b49c3f1ce9a8f0c6c3cc07c4fb200e345c008e6b",
+        "task_plan.json": "25a5e93dc7be68418e7386f509ed97c8e6b783de1d83db4852a48454fe5fe716",
+        "label.json": "740e52a8e7f9d05267c5ce2e73da20a08fc48fc1a2f1697081e0efd10bc7afb6",
+        "metadata.json": "7118aa27a2477de2288d32361c8a94fdc87bfa6b6ba6c324e821b8d516773b85",
+        "observed_curves.csv": "eb705199273364a112b4e0264c140e07dc163263c259d013e54119252e4bbae6"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261010T2224-H30",
+      "split": "core_nonoverlap",
+      "date": "2026-10-10",
+      "segment_id": "YJS002",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261010T2224-H30",
+      "sha256": {
+        "input.json": "d5f76d9a5c8ecb129858bbecb46d11e3d968b2e98378b20225d108bf4b94318f",
+        "current_state.json": "4a980cfbad8fa9f0c2e9c26cad3a98f4872b385f3587dc716e83df265a2e2148",
+        "task_plan.json": "c73eda66383217fb8c5a3d3db318f57127888b9792e3c8595f6f785fa04a7dd5",
+        "label.json": "4699feb5a0eed098516bb2cc368498011417d8e6a2fdf2d2c1fe6f71de6a87e0",
+        "metadata.json": "4b800e3576dae94b19fe57931ae0312ba99a6b0010d83d5bf0853f14b31c89f2",
+        "observed_curves.csv": "2eb483225c4a7ce687ca96c9789ce2a19a9cfb4dea13599594af4d95a3b79f0d"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261011T1100-H45",
+      "split": "core_nonoverlap",
+      "date": "2026-10-11",
+      "segment_id": "YJS002",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261011T1100-H45",
+      "sha256": {
+        "input.json": "0fb7737b7969efd8f4e58279b1e3564c4347195ce296ed41b628b1abae249b99",
+        "current_state.json": "452ecaebe60904ada9fb8859b59e9724ebaa9355bff86bf91eb60071625e1cfb",
+        "task_plan.json": "366d9b67b90b0d0b1205e42d44b24a247b6b5996cead83afa0ce72fd4e2f2e97",
+        "label.json": "a0c1e07daaf5993e230928021817f3dfb8ee674be757946d2c899e19bef8428c",
+        "metadata.json": "5121022cd56303657fc3428f3a80de0d5f3b5e3834c0e72c657dc88b8e8d0839",
+        "observed_curves.csv": "956076ea1886dda93f3a5926cad9d53fbeb76636fe3c78cca89a14a28178c692"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261012T0000-H10",
+      "split": "core_nonoverlap",
+      "date": "2026-10-12",
+      "segment_id": "YJS002",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261012T0000-H10",
+      "sha256": {
+        "input.json": "30d42fcd5ae5b3e129d3bd58386a0c0eeab335d623c250c0634f36da451ac592",
+        "current_state.json": "19aefc34072cfc6e094184c49b3711dc27247cd0fa3bcd123dc20ff3906206dd",
+        "task_plan.json": "c5216dece7111e5327be567c2a7bb4da05f1de9ea52790e8d2840b36d17d82ad",
+        "label.json": "0587ae736d7564d592b72f0702383b3eeaf743dc3abdac63cd16b7e0b542b837",
+        "metadata.json": "e4ede31819226cd49aabf01249fd2f32dcfea7a4021e464a14993d9eaa7f8086",
+        "observed_curves.csv": "33f2e91f3391d5f34c529ce6bc71cba27a7a31cf1f82fb485bddf3d7943906c5"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261013T2200-H30",
+      "split": "core_nonoverlap",
+      "date": "2026-10-13",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261013T2200-H30",
+      "sha256": {
+        "input.json": "df7398b84becac4edcffb4df502e459962f2b826417e0f9ece67c27a2f7591e5",
+        "current_state.json": "9f75d77e500a73e2ed55c06b0eef40d203af6343a914fc30ed81206e08138daf",
+        "task_plan.json": "4b46fdf0dc80fc8c06258700ce0301ef5f6ad1ee1202238d2f42aff7ece84b4d",
+        "label.json": "d8624430d54410c51ce07a86c22f2f42fd85f946dbd7c409a53e55dbfa8e7906",
+        "metadata.json": "742922c21ec78a3ba5fc121485306dba9d45f1c17f4a9f181e454a2411416624",
+        "observed_curves.csv": "bb3e4a35956133845f618efa3771f80fe3d355a911e25cfeb43cc06e8cff72cb"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261014T2030-H45",
+      "split": "core_nonoverlap",
+      "date": "2026-10-14",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261014T2030-H45",
+      "sha256": {
+        "input.json": "8bb5ad7adb2383911d65fb4788e9cbcce96e5dc75eb8c6d00808281b76abceee",
+        "current_state.json": "752407f02f5ae872a221df66f8ec1b2d48dcce85bc97478bb6654ec6ad7901ce",
+        "task_plan.json": "02a1c7a6815e360448c396ea6823c20f54db0b237c9595e86660d220dd22f5c3",
+        "label.json": "34f81815f307e6d050bd79df5a3949ab85314984b3c7e6928bab72a8b909c4f1",
+        "metadata.json": "37336cecbfbc65f9af7e0c717d946d2339614a82043a29cdf282980e47423cbf",
+        "observed_curves.csv": "a33ded389415739cb7ea71e9cf9ce27e24c472441031eec1e998d684642332b7"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261015T0600-H10",
+      "split": "core_nonoverlap",
+      "date": "2026-10-15",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261015T0600-H10",
+      "sha256": {
+        "input.json": "15d4f6d89086b16744f7a203bff98f7fa28b7eb68ec98a0645e8cb660f1586a8",
+        "current_state.json": "e4b1eae4918e5c2ed2ec431d9407533e1543abd2b833a28b231a5fd081c2d6bd",
+        "task_plan.json": "9b7553edb67f06ee719e6c2065cf7fe20dd96fc30fef73fb512d68624dc97bc1",
+        "label.json": "bd1e2d522cf303847343238cf4a49a08c6bb53fce84f06a77db2be1f313ef245",
+        "metadata.json": "11911dbac667409fea9b143c7e21baf8e17cb39406b953d3d1a2ee9d31bf0300",
+        "observed_curves.csv": "1c2d8506584d3a09f174a5e54ed82e02b224fd825ca50d05ea7e330eb840d6b7"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261016T2000-H30",
+      "split": "core_nonoverlap",
+      "date": "2026-10-16",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261016T2000-H30",
+      "sha256": {
+        "input.json": "f99699dd03ecd4be26994ddcf0e1a9d9aa91a913822f1b8405c04e21bdcdd1b6",
+        "current_state.json": "98bbb75e3ce910091d1d88abe81902a0c1663dbb5c10d4fb2a994e5428400b11",
+        "task_plan.json": "dce7d77034a915f2483ed4074e79ce8042a2566ba81ba80676415263a4c05b16",
+        "label.json": "d77acf882574bb00b0cb4f1684d6571223dc60ad7c8482f6a48a92146e3f0824",
+        "metadata.json": "9a02aedf81da9cfeae70e558239fa320e0cacfe5cc1eba39d68adf613931b69f",
+        "observed_curves.csv": "7e3dda2ba513e380567ff28fd406503c1057ec38e3d2595f9ce45acba9196bf8"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261017T2000-H45",
+      "split": "core_nonoverlap",
+      "date": "2026-10-17",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261017T2000-H45",
+      "sha256": {
+        "input.json": "25dc5395c03e5de9536d14790d3e04584761195343fb75a4d5cd1eca65ba08f2",
+        "current_state.json": "3b4e5abc4527674d60f9a45428819f1e0d8383bb342f82b527ac3e08bf2a4bbc",
+        "task_plan.json": "325083fac54f31ede821933a7f4fcaa7c32f74aa99deda804f0ff18ce77e9240",
+        "label.json": "2a389df9c9c365d582458b211fc9087e80b1c1b04150e45c2c4070e7400bbf6b",
+        "metadata.json": "0e3b0e0632ec521b0b8e34c5e18da8df5b8835be8be53344c4af7307d9c8b321",
+        "observed_curves.csv": "c45811c3246d2f06c277ffe1d1f7b588b05782093e532ab5626d0fe2598a1214"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261018T2130-H10",
+      "split": "core_nonoverlap",
+      "date": "2026-10-18",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261018T2130-H10",
+      "sha256": {
+        "input.json": "56b4f07218c153a8120c5010b9619724c9b65add43ca1eb1d61940c19a915b2f",
+        "current_state.json": "5054cf784076e6bc38987a47bf3bb8da5655e59e65ae2d3792d7e58c5aacfbef",
+        "task_plan.json": "56f9a1c4cbce22878086abd54946635715308af8fab3a66dff1be07127008612",
+        "label.json": "017c5c7c8b0eb3daa506898883d28b6b9873922d0f26624f666a56d3c6d217ed",
+        "metadata.json": "f92833889d22e6df93a59be7ba30e0efd157d01c7ac0bcd7cc6d67d2d6045f17",
+        "observed_curves.csv": "cb1dc90819da0413a1b64f9fbcabedd3eb30f96758c7ed85e1ef9d0720a8bd2c"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261019T1500-H30",
+      "split": "core_nonoverlap",
+      "date": "2026-10-19",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261019T1500-H30",
+      "sha256": {
+        "input.json": "9abcab5cd91ef7ea48d2c4470442e9ae5c46008388d7020f57c9f80f59d57ae3",
+        "current_state.json": "bc9ef19ecbd95ff24db9e6a6007f1d10aa6a2368cb86b7641093386639462501",
+        "task_plan.json": "87c1f310dc5e7bc88d936e71771f4c4fdfaf092da8ebb72ae55b375f3db2d3f9",
+        "label.json": "a8df0ad4166381ff06063f1ecd09cd3168b51ff319cd9ac0b03805050f4b6940",
+        "metadata.json": "715ecb1c8d0be8a051d488d83c30cc295a56834903d35cc4f7c4f30a86bab1e7",
+        "observed_curves.csv": "1c98cf757f3b677ab6acf2d968b0709abef4da954ec700375589f4c6940eabae"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261020T0700-H45",
+      "split": "core_nonoverlap",
+      "date": "2026-10-20",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261020T0700-H45",
+      "sha256": {
+        "input.json": "680c394beece5287196f8afc118cfb950ec7a350be2f4671a7c56c50920f29de",
+        "current_state.json": "0f5d273689925f8ea693f649e45d6e2b12e6af3508ae04b14eced5fd0d196aba",
+        "task_plan.json": "af5226700c0fe9e54fd162ef9dfd9dcc89eaa6dee42b8140cfcd02a33dfd5b4f",
+        "label.json": "76ebb2f5d8f834304390e8a33524778346e2e726437a4cc2d26da02907ba986f",
+        "metadata.json": "aaced703134c7121c75d0898c015e0cc24e22a89e2d4c2104d59c819d190c45b",
+        "observed_curves.csv": "d189b34649ec0fbdb1900b0ffb4d75951e76cf6fb1984bc393f5ae4360c47f5b"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261021T0830-H10",
+      "split": "core_nonoverlap",
+      "date": "2026-10-21",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261021T0830-H10",
+      "sha256": {
+        "input.json": "877c23ab7f3e0bc7c4aaf4aca9985f7b9d95584e05087f827aadaadd0b1b7d5e",
+        "current_state.json": "ba9f82ad0f9316916cbae1dfee8c50f7edabbc1a397d22cc5994a8f2abb4cc10",
+        "task_plan.json": "4de267aa1e4426b8f075f520d7e60a3b3ffd3d9598bf1d6bad0f4318f3017541",
+        "label.json": "7a9be518a3431f5f5c4648a00d655a271ac68916d4db286828512b01fe42ea21",
+        "metadata.json": "9e13454ff8188ed3cdd9a8db875cc796882ae1c8c450a1eedb3ad5cdfb96b0b3",
+        "observed_curves.csv": "7ecb18469f14efb0497c4b00dec3408b6f0e8c43353501115ebb2f1b04586733"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261022T1307-H30",
+      "split": "core_nonoverlap",
+      "date": "2026-10-22",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261022T1307-H30",
+      "sha256": {
+        "input.json": "5086e6e8d1290589dd52d9e67714ffd8a2012d78ed25f426ace55ca56e311365",
+        "current_state.json": "cf0f245da66d14c81f60ec93b6224ceaf82139b36d72f4c5b5f3c0b531179497",
+        "task_plan.json": "b1240ebc55a7dd49132c85ad38fd7001ed46da833aa582ed9cb2f5195e9f1d55",
+        "label.json": "85b4c1fa0ac60f36b6651246ca2972a86b2d9b40d11dd39696f403b7d631401f",
+        "metadata.json": "ba94103522bb6e5e745febd79f41b47610b74648f0507249da78ceaf3afc8eb9",
+        "observed_curves.csv": "ccbea09bd16d66417d659c86defa9db072df5a692092260d5214d624795939b8"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261023T0300-H45",
+      "split": "core_nonoverlap",
+      "date": "2026-10-23",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261023T0300-H45",
+      "sha256": {
+        "input.json": "dc7ce3f8d0ee48fc6f9fe7cee74d448830cee4d15281777fbf1b3910657ec235",
+        "current_state.json": "29db6ceb86e27f52eddf9dc457e35bea9721403f7de56087c151d5456600d2d9",
+        "task_plan.json": "247b2a95f05a33c2ddadb5679afbb93bf25b18d25741e4bacaf98d699715de06",
+        "label.json": "dd452da5e492e65c95e2cea2cd5d49f7a352ab504f1a03a3addbd4871491a424",
+        "metadata.json": "43a51447ffab62066d6e85219665944c66b0fb7eb0673e9ea9b7db6388db0ffe",
+        "observed_curves.csv": "36378ad4600188b64fb0fbc3dc005f8c89109215a6142bbe280e2cf4b96267ff"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261024T0330-H10",
+      "split": "core_nonoverlap",
+      "date": "2026-10-24",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261024T0330-H10",
+      "sha256": {
+        "input.json": "030cdce8b408a74a477e6ce84fc64e9aeb274ac9d27aad6fd8fb7b39a3beb7a9",
+        "current_state.json": "111f1d4b862b8702318370499b020b2e4e9031a5d7be0aab5656834f189db3c9",
+        "task_plan.json": "0d80929f2efd129a3885e705437dad57b04291011da98fdc4f10851c82b21177",
+        "label.json": "6c929e7811c7071a48f1c99ae0833ce26b6ef9f4a6934fb5f54f379dd003f92e",
+        "metadata.json": "704b43407081d184fd10b512971a75e39b14c7737ea9b576434dfb5eea106778",
+        "observed_curves.csv": "c395d62f9be80571efdf466f0605b5e293e4b685ba76748af23b0ecbacb6eccc"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261025T0630-H30",
+      "split": "core_nonoverlap",
+      "date": "2026-10-25",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261025T0630-H30",
+      "sha256": {
+        "input.json": "9a1d16213d0b6c63c90185a03abc5fedc06f7f1c3eeb16c640f10c88c26fc320",
+        "current_state.json": "f16836ed0e13c86deeb06c32ca480610a894b865949eafcf997de430e30a1b41",
+        "task_plan.json": "eca4af180dd2baddb696bb060d491ce1ded1d7f28e842c1ce801cd377411cda4",
+        "label.json": "773ac0325cc82550517496415c80369b035e4fbb511700c8c56a88f1ed53dd51",
+        "metadata.json": "f4cdb9d1f3e1520636a22416c6c0a2de8e9981969266ceb1edec4ae6ad20b098",
+        "observed_curves.csv": "6c7af847cfd186f93216b165b8fbd1241515e662955a02863d99a49983f0ff60"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261026T2030-H45",
+      "split": "core_nonoverlap",
+      "date": "2026-10-26",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261026T2030-H45",
+      "sha256": {
+        "input.json": "92ad15283cc485a04d4e18943b14744d5bfa9dd894bc675740b4fcbfe985a9e8",
+        "current_state.json": "9cfb1cf2d5c8e545b21a7211ff6442bf30007bc023a066307adf7c1af2459e06",
+        "task_plan.json": "37c1f4237f3a1ab29dbcdcc3f53c8e893ee11a5e61c71f7ee1784a028f148ee1",
+        "label.json": "a5737ac68274266f96891cf2c449a9d080f46c1c185b940b9be1b9cdf6ada839",
+        "metadata.json": "8502b5d3f9a963bf648d99d6d9f6549758d2813872ba7dec8547ef0fa8e3fb05",
+        "observed_curves.csv": "203db30a55e9a12f5f88e73e659fbf2a78639b6eb108c83b0bdba205f0e040bf"
+      }
+    },
+    {
+      "case_id": "CORE-YJD20261027T0000-H10",
+      "split": "core_nonoverlap",
+      "date": "2026-10-27",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\core\\CORE-YJD20261027T0000-H10",
+      "sha256": {
+        "input.json": "82c3997cdac7e43109774763feeb032054bf2b21d2a7b1af439e131b4f448eea",
+        "current_state.json": "388442979869cb395f74908b68a2d2ccb7523a4564039f0d000b1efb7ef4a75b",
+        "task_plan.json": "300c77be7191ee2ed41f67bedf9d75e079806749eba89306d3b5d291f564140a",
+        "label.json": "91fec78749782ce7bf19aae39e167732f75c92d35964adcf30ff0469fa33b205",
+        "metadata.json": "8d3dbd667bca3564a71c978635880a8b09bb8352f6a451cb1536ed26bafc05be",
+        "observed_curves.csv": "4a6998acd0516ad07370c0bcc80dbe602c95e6280ebeb22a81a8fa41555443bc"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261009T1730-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-09",
+      "segment_id": "YJS001",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261009T1730-H10",
+      "sha256": {
+        "input.json": "28c3e32fd6826d7a7daa61fffbcdaa410d45fe5c615da7704614a2df7ea2347b",
+        "current_state.json": "4c476ee25265e87356a48ce755560f1bdc53530d218e43fbe68b639c845be5ea",
+        "task_plan.json": "af1e6e67e85873bfeeaee04178fb381686f3240955a9de834a9eae1e505cf80e",
+        "label.json": "ce69989fb3f9acdeb1d1e2bf9b85cec4e21402cc7d1a4dea951346665ae600fd",
+        "metadata.json": "63dd50c16f9a9bc96e233d0b39bdc4a0b5fb362272763f5bcb7e925b5358b5fe",
+        "observed_curves.csv": "966d1d1c1a40f8e26829e9255fc92b1690d457e99cf28aa81a53c31ef3c73eb3"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261009T1430-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-09",
+      "segment_id": "YJS001",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261009T1430-H30",
+      "sha256": {
+        "input.json": "d007865cdaae7fc0e0b4b65f6361a96a8dd8178e7304377a735665d6c62b521c",
+        "current_state.json": "3c4fa7da94143b0c1f620aea349ea788b31abfafa76aee32f5489a375f3a32f8",
+        "task_plan.json": "f5a3bc9546f6892969a134787f9d6552e7705cd8b5340d6281a563c6a2b28ca5",
+        "label.json": "d74121bbd608338017a37e5d49bb6c1715be74ce3fe6ae326eea26ec55d97aec",
+        "metadata.json": "739e45c92081177fd92b4c21f031b85f35f23579970945d8f0b4867dcf2f15bf",
+        "observed_curves.csv": "7fd5c38ed4a25748d1102ee4cfec59130f1ec7f67b565d76a3853fe709f2c7e7"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261009T1900-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-09",
+      "segment_id": "YJS001",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261009T1900-H45",
+      "sha256": {
+        "input.json": "fa8bf1e72984ca6a560d47b4188172ad809d96897e4466782669c418fd306285",
+        "current_state.json": "b3e5b85b8daee24a3269fd03304754074c6410ae090cafe4636751078f3c28bf",
+        "task_plan.json": "6d86bf49bcb0565f81db9b158cd0cff6f231ae5d729e4f9cee925c936d2dbf22",
+        "label.json": "33b66c79d948dac8b35f6613946f9443115648005436eefbd883560fa6c4aee3",
+        "metadata.json": "d024668e019f092c106680412688c2d9bbd6448837dc6233391da603ee07b7f2",
+        "observed_curves.csv": "c50dbf991d81b8a1a0a66102b38b9f9eaf12c4ff01842e359e4981f0990c8968"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261010T2024-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-10",
+      "segment_id": "YJS002",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261010T2024-H10",
+      "sha256": {
+        "input.json": "ce99ccf72c1a826b744139344519e9a39d05a8a04e25f6699beb03fd40009018",
+        "current_state.json": "4abe2d61fa2d359375b114a6950b8430cf9af9555430da8ed073f86e6e664fb0",
+        "task_plan.json": "cddc44c26026d10f981d911711b7a8f923ebf7cb0b5214ca3716cff388349778",
+        "label.json": "801dc674391fdc27617771391b6cc553d667b952bcf3b69f500e565dc477803a",
+        "metadata.json": "6362db2447c8d95d0b373c1b898f97de35cbadf6e82fa3ec0eedf8b46a49d0a0",
+        "observed_curves.csv": "c0d2ab21bf5e88e573628d29c147ee5761e9a95c845b6d5294a338e4eaeba546"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261010T2054-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-10",
+      "segment_id": "YJS002",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261010T2054-H30",
+      "sha256": {
+        "input.json": "e069e677cf1894866df24cb897a158c67ebbd12a5e06ef9d5ef02d8bdcac537d",
+        "current_state.json": "c363cdd537bf08bc22b3ca9d184ce69e8924bc9d18157b9231e06445a37e4fbd",
+        "task_plan.json": "fe90f281c8f5f5ce9ada64d12dc6e9f0e7755162c46608ca53c005d47299605a",
+        "label.json": "22d6697d4072c1b06d0b8cba2b48e9ddc052fa9c7647ed66b3e3d36438a09fe9",
+        "metadata.json": "5a0b1aafa8a66d0ae52a56ed39d4cc4e73e8a3af87b80a4d674d38272e2e49e7",
+        "observed_curves.csv": "cbe81654b89240f5bc44c6389b328ad493676c385b28bf29ec58171d9f020a76"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261010T2024-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-10",
+      "segment_id": "YJS002",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261010T2024-H45",
+      "sha256": {
+        "input.json": "d7359f2e78337afb2a189c9a9018205b432264450c898aeef82e66d7d64297a2",
+        "current_state.json": "e00c12f035d370921ab564026f6d139ea566c1a1b20f39928dabd76d52c7023f",
+        "task_plan.json": "c4ead3271f0edb8ae3181f2f8e8a89e9aa7c47580e7dfa36e6ad631aa04b6980",
+        "label.json": "d66daea0202abf44f75123c1526b97930117eef1f719e7575ea8018c21969e48",
+        "metadata.json": "7dbb4057a12174aab343973f3dc4d16928d579b2fad2495f532283225fcf4f97",
+        "observed_curves.csv": "ffee45de2327916f87f595d2d755d41e98eda52b69c882086730cbb375449a99"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261011T2130-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-11",
+      "segment_id": "YJS002",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261011T2130-H10",
+      "sha256": {
+        "input.json": "8cda8d9f361e4495e1fdb1bfad9ccfb5f5bd6e93616ca7603869cc6444a67ec6",
+        "current_state.json": "c58102aa23de9c384c247e55e83949a28feaeaac9eac4494c4a9d4b59cb5a840",
+        "task_plan.json": "8ff8f6c730277e5dad1a396eead0f152a3e3c41b1d49aba3e6155930173dade4",
+        "label.json": "3c62af2b25bffd9bc926b82d64387a997d0a879300c572fc967a0e080bf4190c",
+        "metadata.json": "b2e1df7e4ce87e8b11d3844007a301046887759504945501f884b574a1fef713",
+        "observed_curves.csv": "4745fb10cce35f847d92da3c0c244c5b780d58bc326da4ec1346b01ce50d3078"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261011T1200-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-11",
+      "segment_id": "YJS002",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261011T1200-H30",
+      "sha256": {
+        "input.json": "22e5e68238e2cc5f8ccc6867b6100c3a933c0a4827b7afd0432d8409b289b1c2",
+        "current_state.json": "b5ed8e7c4992bc53b0f3bae9e5649e823484a3ff559399fff28bd3ba8498e538",
+        "task_plan.json": "ae1316ce4bdfa72851d9b6ecc09a1190deb41d6b7922a5b11e61b31d98ee1cdc",
+        "label.json": "fb20b34222804625dc8c00e67615acb273888096536fa689a5d9615a66022337",
+        "metadata.json": "38678e15537e7e78e7b58b78c5f22b50ef64f277952c408914bf753865904af6",
+        "observed_curves.csv": "feca5127dc4f47e69eabaab11f28d49cdd3f0881ed8b1ea7774d795fa255a7f1"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261011T0730-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-11",
+      "segment_id": "YJS002",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261011T0730-H45",
+      "sha256": {
+        "input.json": "dcec90aca0abd57e301481c99988a8755b5e245bc50bd6014234af8dc4932714",
+        "current_state.json": "e33e6882c1379e5bc7f554dd362a95fbb1450dad10932d2a3c160860493f152f",
+        "task_plan.json": "ed10999fb3836ffde49d17069c8a94608fbd1973a11a6fca5e63e7db8591bcf2",
+        "label.json": "449eb518f54237a6d95eca72850edcecc36885b3b8ea81e8c8fb59cbdc1ea551",
+        "metadata.json": "ba3566cf0b1b69062b4cc7126e3ee0f88d2bec086fcc79969f13316c4f63f1cb",
+        "observed_curves.csv": "46fa6706197af81ee9fb616e3f159856308e6b09797feaedf88833b31ba8b985"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261012T0230-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-12",
+      "segment_id": "YJS002",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261012T0230-H10",
+      "sha256": {
+        "input.json": "24d0e894b282eef0e5c0e63ede08c27c1f2148a8d3e9a788e7b68cffadeabf73",
+        "current_state.json": "1e4238e8ebd0167ae6feeaa508e13e0c89783652260d175c96fd461b085706ce",
+        "task_plan.json": "74aeea310bf392bff78d6b9f79a64fcf8d5040c6a41b2588a92c78752c4dfe85",
+        "label.json": "84e5129db1ed8f96eaf6b12f060da5eac7a32127d291713b3d41ed9219dd9ba2",
+        "metadata.json": "48f9da85d549cedb977bb1d1ceccacf0a5a8e9790f80b22d73abd23b7aaa6ec3",
+        "observed_curves.csv": "dc4b2ea359e3502e2e16008ac21ee248e44a89b439432ff2a1ca6c752cb09def"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261012T0500-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-12",
+      "segment_id": "YJS002",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261012T0500-H30",
+      "sha256": {
+        "input.json": "1fe0aace6b9fdd8f155e225589938d9ae7d56063f094a7af1e4eef03c1ede7a5",
+        "current_state.json": "6886d31d356f41adbc49e6451e6b3aa7c29169d651308d262d6d1046f015a38b",
+        "task_plan.json": "5151b6657643a9e96d04da2e98b51f12ca05bdba0f5c3d1dbd375b2103264548",
+        "label.json": "7f326cf841d43b06d3c474e6839ef43d4b1ce929ce265f98ea912151998d8e1d",
+        "metadata.json": "bb7141a1ec3fa7787c62a4d1d26879331b377ba44d9d147bd0d31b3b5ec19718",
+        "observed_curves.csv": "a87406d2d3985e080ed4dd71c5480caf7b3b348b050380f469ab0b07f50f4ab4"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261012T1300-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-12",
+      "segment_id": "YJS002",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261012T1300-H45",
+      "sha256": {
+        "input.json": "fc5ca830ca1f55cced4d2813011ed6309131136b490fcb56a66da552e4314f1c",
+        "current_state.json": "a3958a2489e1f0d8dec663ca8fae2a8c3b9203d677fdc84e8fa85da715adce83",
+        "task_plan.json": "99d97d3e089396907af89d85a17d818abe51724034d7869698d413185f89152a",
+        "label.json": "f6a7e31d903fdf1a36ea27b0916fe72d394adb00b9fa6e8a88381c599885accd",
+        "metadata.json": "cdfc4c63c4487a03882684623aa94c454899c7c642a3772d17e90d8910a16d4c",
+        "observed_curves.csv": "7e06875b66b5cd57cdcd9f2809fc69b950978f21f0ad60ebee7fc6683e3b651f"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261013T0700-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-13",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "single_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261013T0700-H10",
+      "sha256": {
+        "input.json": "dad54ff941dcab7c09c4f22bb40c6329dc2d9cd2f7bf4c2813a8fe6ec6370406",
+        "current_state.json": "adad763bcf06db87939e52b2895334ac6c45e575e0528243018ce0df851cad63",
+        "task_plan.json": "33349050e0f23839c33edb5c6c3345b0988b188139aa4c54b2ab0e44b44a638b",
+        "label.json": "888a5d1ebba3aa35b92d7e590f15c4c3b4c3c1c80e875ce0b0f534f4b9872b46",
+        "metadata.json": "b3da148c6ddb1d7a5a44f94535071b1ffd2f4c7f451d54acf69cd0ed79713c0e",
+        "observed_curves.csv": "ec3850adbe5f22ae5e92542205143783671122eb662e57371d6f6798bf8f14f1"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261013T0830-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-13",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261013T0830-H30",
+      "sha256": {
+        "input.json": "b3ed7a7b2126a40bc5784fc08197d4943422ee04edfc02ff1c703397517b78b8",
+        "current_state.json": "b1bbe54c6a8563e90d308c4069d394ebad4cfad66a58a9f6c0e0e04cedb398f8",
+        "task_plan.json": "132229392d3e4cd5a8a9c28024ad63609ad4b2212ded40e0ace251db4fe24e85",
+        "label.json": "0036e9be2375cff299b1a130da94dc6adf9cf2f155f9a731da3e7b873384b6a1",
+        "metadata.json": "9b22c693123024f584cee72955c587421aff1111c130583ec2a7074042ed8480",
+        "observed_curves.csv": "bd8d4ef14b2efadf993b8162d5079cb974998b1daee6287c52d4486c7383f114"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261013T1900-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-13",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261013T1900-H45",
+      "sha256": {
+        "input.json": "5d4c94d7060cf499f30141dc0f3a529ba20486c18c814b520c5a6b50184d9910",
+        "current_state.json": "3e341495624686abfd33e91b07a4d0bbf0479afee96cf2c53d3c0bb6738aa3e7",
+        "task_plan.json": "c4889170e2eb90026c867fd3b774526f505c58915a1fcb9e57de7fde99380b18",
+        "label.json": "941fd1b435eb3efe660b0ce793399ea1b35a3e9abdfd30bdc28cf671f98810d2",
+        "metadata.json": "0f52de2a40c2cceb355eb5c244a85380e76ae74431948b9ec4e66bad0b405c64",
+        "observed_curves.csv": "f347bdb775e0768b54b651ecf3a08120eac8c10985d4c84e08e19a4a25930da4"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261014T1600-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-14",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261014T1600-H10",
+      "sha256": {
+        "input.json": "909dd3302a2cb303c7e4fe8891e500440b9383190838e1f7c8fb36cd7730c2a8",
+        "current_state.json": "c92bc918f84e37be76b64da64b3c14d86161ba0af84e61575660e7d35dc9f5f1",
+        "task_plan.json": "ce8a14afa2a15b59749bf72bb93b16e12bec50b0023c473f087b27c72a4c4206",
+        "label.json": "5fd745f40deb7c2c1f660403f75b28ebd4ff5bd5eb1ab5e83c10f9ce0bdee44a",
+        "metadata.json": "ab504ca3d31157fab2dde54be774619d826ba4f3e6f8e5b90757e7cbe79b6c69",
+        "observed_curves.csv": "097e3ad4461894a2d53f924df487085aceb40a126a05da6be14171d94f122c34"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261014T1530-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-14",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261014T1530-H30",
+      "sha256": {
+        "input.json": "117cef03cee146d0b18a738c6acb4045038e1d5b2afb62c0e42700e6d6994530",
+        "current_state.json": "6f70ca274e3fa6fb0f70e09b1cc594ba7ea8860be1148817f978394529a5d08e",
+        "task_plan.json": "85c7bb6d833a25086e9a7268ce5934bce380b7efdb821034cf1ba5ac176e89fd",
+        "label.json": "715f4d18b0e0c1ef94808ca4bdd990943288c8c672f6e88afda33d1ed466e310",
+        "metadata.json": "3051e75562862aeb6f011c38fb4dc49e29455f2132975286c7550fc14fe95a1d",
+        "observed_curves.csv": "0c58c4ce9ab66885d49fa7dfc94a43acf3af73ce327dd81013b6817275e963bf"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261014T1900-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-14",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261014T1900-H45",
+      "sha256": {
+        "input.json": "2e9570dd4551a591e85a6f19b01aa4b8ba8e9cce4c4c3613610367e2b2405d1a",
+        "current_state.json": "b018347523fb4217cee8aa9b4e1dd8f63eb98c29742ce9f003b7f17a0491bc4b",
+        "task_plan.json": "19960c68537cf5c97bf613c5261331dbee142cc1b43f1e23680ae0a5e4523c32",
+        "label.json": "b3e158db11818e7119bc6c5a01f2e9a83bda17d6d6bdda30a48dfc546118bf9b",
+        "metadata.json": "29727a626ae3cd14ef56f88daf42e61435ebf96184651b49a4dd7e496764fd5e",
+        "observed_curves.csv": "bf664dce1e13d2849c35df5bdb9cce3e7053a7bccb870b3a3f14aaeecdc77e96"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261015T1930-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-15",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "single_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261015T1930-H10",
+      "sha256": {
+        "input.json": "a6873b92b377ba2fffbed0969d3902402d3b2fd0a0c6429c839481f8c8c70105",
+        "current_state.json": "6c450f47b9e0413f95ec31b71f95513a0ad1660b01901c0e7a0cacf06599c55e",
+        "task_plan.json": "b3da5403294e4fda029ad6c138232c8b51f66a677a57474d3aa696dd369474f1",
+        "label.json": "7f39764977933c084a80460e4628c3a3f377e7b968a1d1e1fac80f8b7e4256cc",
+        "metadata.json": "5771667a56af388c3f23ff671ed6fd8fb48efec30ece56c46e5fb8aaad765d4c",
+        "observed_curves.csv": "7cd37e75bd745f7f8e4d20c8b7e217fe34da0db2bf64297ca036bfb8f25e6598"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261015T0630-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-15",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261015T0630-H30",
+      "sha256": {
+        "input.json": "b507653d8c64a8f24ccb71daa831cca74386b250e684e350d7837592bb07fe22",
+        "current_state.json": "f7e7291f2285cb98c15971426ee14d09a1c0b59eac08680543b15f1aaa6ecf98",
+        "task_plan.json": "a2e77f217fd7378e02d21179e2f4a7bef94b083a115e62a3ed80c778af7a0e2f",
+        "label.json": "f4f06b41ebed05e1d5c0ce1e3d093fa09d0dcf7b378b1b5ef1d9a4ab0e33c6f5",
+        "metadata.json": "121409cc583ee734ebda8bfa2561ef32527d914fef6451c60643058dce4e7c78",
+        "observed_curves.csv": "e6b3a5e7ef2c6840bca8a1569ba9025645791711f6cc88a7b373974779701559"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261015T0530-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-15",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261015T0530-H45",
+      "sha256": {
+        "input.json": "42297e9ab1f2eccce188eec7c1dcd2633e8066961102081840c7ae23e7469fc8",
+        "current_state.json": "994ba3125b43d0a20b60bab356fc87cc39dcaad6a34a15ea368e8306c39c145f",
+        "task_plan.json": "fec40aa03a2b1ca47621dcd3b3dfd8244afd7c9d2b0ae404ae05c37411bf4e91",
+        "label.json": "fa7936fda6b4ea4c23ac3a72646f1e12d15394872222b28e8a004ee587b339d7",
+        "metadata.json": "3b9dff4588abb16fb9cca48d799c1e7fac70d72805fdba99c200a771dc06209e",
+        "observed_curves.csv": "7d397a3195471cbc0c26bb49339aea6252a91e654822a05b78305f4edac21adf"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261016T0330-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-16",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261016T0330-H10",
+      "sha256": {
+        "input.json": "3db6c5b0f3bba8ae9d69c39abe4f51892924e33dbc763406a559036592c9205e",
+        "current_state.json": "0d1a9e5b4835b86a17f39021652bd835d09c7ecead3da408ffc633491754016f",
+        "task_plan.json": "4cc2ce3e2edc34fc22f8ea02b318d6330c6b3c6c3ba1867aed0ace5418dda2ba",
+        "label.json": "465e0eaa2c4c7316762e7b88927e0b2288274c99caa88e553747e1e708ce86c6",
+        "metadata.json": "d53f60c8d610f6b26d153fd0d8f6b0398e6a475fd70cfd013e0aa566e31f722b",
+        "observed_curves.csv": "864ac45c6cc644a88f7d3fa9f62927f018da1c0c6d0f9da1156aa9525b7931e7"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261016T0230-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-16",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261016T0230-H30",
+      "sha256": {
+        "input.json": "7edd59ef3a21d9bd91ed2147b186cce77f1115feb07ccc65682dd616568936d3",
+        "current_state.json": "f4b5d28c313e38dc345cbc763fbddee290a55c66492a9e7d8b08a4804fb41685",
+        "task_plan.json": "5f1d138b349b7b78484f32f937226f0d4303f5b42254450ca7ae227df2ef3692",
+        "label.json": "f7cebe7b54a517f27cfbda7b9502c45c981b10bf765d90ba0fa5c7602a0dcf3b",
+        "metadata.json": "2f1a838b72f47963685ed663d31cdf811039d142083253184b510e14d27ef808",
+        "observed_curves.csv": "a613e16ec1563fd87f443b3751a64f03370f5671b32be39fccec81b110684372"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261016T0830-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-16",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261016T0830-H45",
+      "sha256": {
+        "input.json": "d714d1665b81eb4ed547b075e688db16ed068c91594b3b4b3be9939f574a4bf2",
+        "current_state.json": "ad50167377cd66d337238642264e3bf5e22b1427d2f3024f364a3f899a629947",
+        "task_plan.json": "19fbe4cc59905ecc094266a8c08603ea93f9729ef512a72e477a61c0fa7a749c",
+        "label.json": "14aa880bd8d875150c790379cfeb80809f14f73c7106a0dfb1c6b59aac09c3ac",
+        "metadata.json": "e778b4ce4c1def92a70b605f099021a97e5d1b041ec0bacb17b1802257ee3add",
+        "observed_curves.csv": "1d65d9e98df8e6b61d4306c045239f13136059920288445fbea736ebe92291f8"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261017T0100-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-17",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261017T0100-H10",
+      "sha256": {
+        "input.json": "c64671084e2dc7edfd7a55676fbc72665db125f83e3fd951e7cf2fcbc458dfcd",
+        "current_state.json": "96c17dba166c8d73bd872da1e0e0cf0a5271ec9b34b0742294f4e23546275660",
+        "task_plan.json": "70637482cee3a39f8d4ef0cd36dbbbc45091305731d050a93d7bcae1491f3256",
+        "label.json": "70c976e39a2ab3f4c12dba0b68e66bf2d8972ab0a4fe3d9f280f62de3ad2b67c",
+        "metadata.json": "90c0ee92b13a753764f3e21481d4909d7b515c617eb300c587789160df714bfa",
+        "observed_curves.csv": "b0f1bff26adbfec97ca46f3fd9d11769010eda4e06a2b34e44b9e2a51723978a"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261017T0700-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-17",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261017T0700-H30",
+      "sha256": {
+        "input.json": "36d46401c286f1f5e49508b521c6d42c798cf2847e7770d09c6ae5f6604b7264",
+        "current_state.json": "dbd811407551bc16f9f61ddb43cacaee2dc2c8829051c4fc224398bc816a9940",
+        "task_plan.json": "9edf1a03406f71c8e8de56de25c20a5876e4ccf84192bcde728e1bdbe158baab",
+        "label.json": "b9d29f6df12505d6756e67f2506b7e324f604c4ad29487416004edff8ced3c63",
+        "metadata.json": "ac24c0707c2894d75f7b84bf517ae8f09aab8638723ef3aeffe93d65469331ed",
+        "observed_curves.csv": "ccad6da66c4bdec5326466a698e4c8a91ce844f7b57c0a1ebade3bc38b37bb76"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261017T1030-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-17",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261017T1030-H45",
+      "sha256": {
+        "input.json": "c83c7c7a89f7e823400030a0ac9bba26a27b2dc898d978a9af82c44578038842",
+        "current_state.json": "a2204e616dc9c5c70e1e1537fba4dd483e9e89ec08084f70501239ba3ce8ee6e",
+        "task_plan.json": "240159e1d4bf550fb347440e00c32ca80b38f76afa206349a63a040929d976fd",
+        "label.json": "3159dd82fde891d8478af1f43660779db12b3bc23420f8235b2a844655b6c41e",
+        "metadata.json": "2a4a4b8afb45dfd366117076d3496d232f55b7f9f0c595fb463c99c3e19b1b10",
+        "observed_curves.csv": "01f4888cf21c45d2ee52526ae14e3457b74801e5fbcb978f40d8b529c3d7f951"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261018T1500-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-18",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261018T1500-H10",
+      "sha256": {
+        "input.json": "1e365e9c0c5f9214328459692d36cbb9a5c708e5ac920f5919c6d15290c569a6",
+        "current_state.json": "cb6913bdf195beb1bf5277cc0d6caf8d53449a5acb2108b8f4776fa74cd5ec9b",
+        "task_plan.json": "d8da36cbebc523c20326a4ee27bc444a724e2af8905a5b6debcdd3c43f4ca806",
+        "label.json": "87bb3a403dd9b045a02950135617f90c4c45e599af6372bc6daa142c4e482422",
+        "metadata.json": "f9a63a174ccfcbb941a93112bf40254cab882144c9d96136a8d0a18374709e62",
+        "observed_curves.csv": "8e827afd92b179de7f64ec8170e38328ea7870b3fd88a8f579ca3ce8152a5081"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261018T2000-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-18",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261018T2000-H30",
+      "sha256": {
+        "input.json": "2c76842a9a2704f9379979ed5b72fadd40e862691a40db6d1eefcd234f2068f6",
+        "current_state.json": "2b74393ecc966c5aec5a572714e9fad81e3423f32349f5498f354500a1024d71",
+        "task_plan.json": "ece5207dc300c7d2f73556b82d8f2b877c4ce2daf89f33b85cd0721987415f7a",
+        "label.json": "eb4efbf3fbdc31c2429aecfc2a2990d486ee12732b58b3bc6fe392633af15fe6",
+        "metadata.json": "05ec128f3ce1f00f623a57267db385c3327f2001db3c893b75d7f59a43780cee",
+        "observed_curves.csv": "c4001a3750e43b79599cd1d508b6f3e81bb39e1a25235a2959ce8f100fc4a3c8"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261018T1330-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-18",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261018T1330-H45",
+      "sha256": {
+        "input.json": "c97a1a5457b4a561fd03f14ba4f8a62b0ee10a4356d71aff0d93331f05c918a2",
+        "current_state.json": "cef7213cfdc8c1fcf317135c480dd4c21ad2c643b152d48395dabde8fa4ab0e0",
+        "task_plan.json": "da563cd4b4a606598480cc8c61dfe1ecf182cfe8c2f7408eece66cc3f8ad087e",
+        "label.json": "4d0cba9ce116f8c6df0c689476e825cd4d54223b89a578f5abc9ccead80bb572",
+        "metadata.json": "f43e400e154f106a8a7faceab3fa178d12da839f3b177f8a1c1a22c19e98e048",
+        "observed_curves.csv": "598d0d6dd023b9f59d09f5a5d890a09091fe62d9f7197159192c6118b942b3ed"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261019T1130-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-19",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261019T1130-H10",
+      "sha256": {
+        "input.json": "ec9c38118cb5e51cc66aa90d991069e8e6b3d27c620b48a4d638a26bb9717a59",
+        "current_state.json": "d0d0d68abf4dfabf08fea06afa5c26eef45e9965cb7b40b7c262758f8e04a8a7",
+        "task_plan.json": "314c05032943457f816689b95a46dc3c654f6f25283e58be7b87f51a729a99d6",
+        "label.json": "04c5f7c93b7a562c6c749f02d9b39053416986083d0fefcb3b606094a163b34b",
+        "metadata.json": "90af53bc4e370e30831788e158c759a61c6edee605e6b5c07386f11fa6ffc8b0",
+        "observed_curves.csv": "123e490261a04b454f2b83ac78d4d3df2239006595d191c52dbfe3d97b325aa4"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261019T1630-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-19",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261019T1630-H30",
+      "sha256": {
+        "input.json": "de7f65554681d267f68542a758a583c31d686ab003a7e3bb6a8da61f50d7860f",
+        "current_state.json": "a657407a2ee9a775bfcf133af7999d447eaeb7008554e3e0131e748a33dec5b1",
+        "task_plan.json": "a4ba54f1e4dfd209ec06fdda39ade8a84b900c0c1cef2be1a5fded13126092c7",
+        "label.json": "280734dfdf4abb21b4b2676d5e3c0f1f5444a214293658bd91468de073f0efb2",
+        "metadata.json": "38bcb57dcc5ec1718edddc33b0435b7dc7742c10006544900eef8c6b705f788c",
+        "observed_curves.csv": "bdb90a5af13ddf0f9fe2890575685c800a796482db987e83491cf0bf51480754"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261019T0100-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-19",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261019T0100-H45",
+      "sha256": {
+        "input.json": "733608ace09d5d019ca8cd2bd5322df1d78af85f462bfb4334f18293062893dc",
+        "current_state.json": "34644842ff619820c0999377ba67aee6c11c1bca7e9bad2031907d6218a4f02e",
+        "task_plan.json": "b7a5d3267b4c984e1486836c845146dfb32c511c6b4d049926fbb4039500ab04",
+        "label.json": "830ef969a763064ef2c3cbab0015962c170a2fc070153daba3058dbb2bf6dbee",
+        "metadata.json": "c5a008504ceb69c2914305ec05327a4607460e43f6950df7da017c548803d3ba",
+        "observed_curves.csv": "d78072f7a77d5268dee96c978a7f8a706c8ed58e6f5b12648777063cb0b37ade"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261020T1430-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-20",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261020T1430-H10",
+      "sha256": {
+        "input.json": "1fb33a46382c37a808394e0f133de6af63686bdb32dfda234641e701d1ce4252",
+        "current_state.json": "6a4e3472318c1d85ee7738702f30f5430a93f3eb9e09bc8c4d373a123bcabc08",
+        "task_plan.json": "de4b913089c7d19cb22405a87abafc49bc3dd1f8bd2a6ad057accd8f308c6241",
+        "label.json": "2880539d96f2c1108961b2a7f5a5afb3d8004b0ea980f4144da76fb1953bcf10",
+        "metadata.json": "3b904ac1e88ea05d18f352025c1e83c201c05726b735b15dda63571d4f309c2b",
+        "observed_curves.csv": "7d5deabce377c81d899fddd6e96ddbf914f7245e52cada94ac154c06a37e59bb"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261020T0700-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-20",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261020T0700-H30",
+      "sha256": {
+        "input.json": "43bcbd273f1ff4da1f80f9407f7fbc734bc9de8d1e90a78970fddfaabf847a72",
+        "current_state.json": "ea32435ddd483648650d5475f8ad7994871f979a5f9f7c9293d2498a6408d2ce",
+        "task_plan.json": "16b64bd174e01756f4247beaf9207f4135b9497b2f4bf84d48b6093fa99f0c60",
+        "label.json": "8ce3cf45be8884fea4c16b9dd19fb9eef1f19604e133e43f570b320d8cd67d77",
+        "metadata.json": "5e05da54b492a289f56352203f01ae6235468f9d0ffeeda8dae5de172cc47abc",
+        "observed_curves.csv": "0c6b74e48fea97b15cff7f26c05a3f41377dad59b4287c0067e4df902cd4a8f3"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261020T0430-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-20",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261020T0430-H45",
+      "sha256": {
+        "input.json": "76677bfe6ed5ac93ce6b091790d9f1873ee4f0f7b7600ddd7453b6b05db6011a",
+        "current_state.json": "2ead60918be4abc6c8c459ce0916418fa0c7fa776245aca8a98da99fa76a2091",
+        "task_plan.json": "13087e3b66123275d4270aeb69d16ac6f3f18cdd8e9e3e5967b68d69536de6e3",
+        "label.json": "7ab6dfc41a9b8a18a2d5aa9a350a9ea117244af7b4e17485ec4d2e8310222154",
+        "metadata.json": "746fe57f61d350e141a637bf51861e74a7d009b67ffda53cf53f555cfc2a244d",
+        "observed_curves.csv": "139a2056c02c226e51701f9a72b872ef49925ff8bff3d7db9c47761e95578258"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261021T0700-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-21",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261021T0700-H10",
+      "sha256": {
+        "input.json": "e4166eeedd0f6a7f3137b3eae516ec7193258cff22ccd1f5242ddc2cfac44e7c",
+        "current_state.json": "17c9f538d104577596687a3322cd4bca64583145865cf25a5ae8f3c902f0d015",
+        "task_plan.json": "000c684690495d932de6c1576902e934e44e9f56877073b835b3b687a3ca816f",
+        "label.json": "f6e859a65a67a97b17de57f887ed9281fabc2d9873bbbc0ab799c2350e5bb25f",
+        "metadata.json": "f3ce28db98c213e529f9b2f7ce10534bfe13104f1e103c3d623ee8bf96931b53",
+        "observed_curves.csv": "962465859b886badab3e46975b88884ab5c13b51abcefa8fbef78559397ff276"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261021T2130-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-21",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261021T2130-H30",
+      "sha256": {
+        "input.json": "44a75e0560f92eaaaaec4416c5afbd6c94fb342b1bd42f80a4eb238521da7510",
+        "current_state.json": "81eaeb920c0b00451e737eb1ae9f5dea57d56cddab2bfb7c534186f0f8c60384",
+        "task_plan.json": "8854d506fc7462b9d8ebf814f403717e7c6c21899fbd4abadbc141760875ee70",
+        "label.json": "7215e9102a487cfd63a74d237f1ac52fcd788f9e3f62c76159967ec20dbcbf59",
+        "metadata.json": "51816b071cda861bee62a379234581d76980a351e29508c9d7c7631de9eb4b27",
+        "observed_curves.csv": "dc2a1ee0c13e6235b41c6604453fea907d49d50ece7595813ee3f8aa7f7b4d6c"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261021T1330-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-21",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261021T1330-H45",
+      "sha256": {
+        "input.json": "f6014d1361399fc71b4897b67184f98877946704eaa4e121bb0366c22a711f11",
+        "current_state.json": "44531724d3a5067c6bc3e5f55ff23c4ebcf41997b52cfb4150732865689f17d5",
+        "task_plan.json": "30e4c373ac59e50abd0f47225437fc40f5495bbe13cf337c62449f1b7ef53ede",
+        "label.json": "44c1cae899225b9a836cf267012dbab091ee81b40318e2b939d60d1d8f6ded0d",
+        "metadata.json": "b584d9a64dd0a9f8cd018afc8c2ce1d4e9d10493830e8fdf1d51c9c03960f493",
+        "observed_curves.csv": "4728ecb35d985e7828c5e1a42df68e50a06a73b6c8d99ed8ab424c911c2be8cd"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261022T1037-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-22",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261022T1037-H10",
+      "sha256": {
+        "input.json": "4f1e9a021c53861f7468811061c4999397684e9b2bc36285256ba9cfec90d994",
+        "current_state.json": "adcf5be5ff64809784b1a4d789de9dee91dec26d393fade9486acba97a31b214",
+        "task_plan.json": "dd3b3d1e0ca3ce40fe09c30e99154c101de0b632871c350fe6f3d715bec5508b",
+        "label.json": "d3bd3a0621a3acbbc783a856ff62b2584fa2059c52619908e7cb0d3aa19e499d",
+        "metadata.json": "5329a5cee868c4b01e53de5cd51908ba3ed9953cc93e8013675ad8ba557930c3",
+        "observed_curves.csv": "37c80d8a6aef88b5ec342fb95d19e63148d9ee3738ee24b31fd1be7f52e211bb"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261022T0500-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-22",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261022T0500-H30",
+      "sha256": {
+        "input.json": "0ffa233038a7ee8ba84575351cd8f66e71b11ef60f8dae5e188715847219df94",
+        "current_state.json": "f3ffd6c98a324789df33fe7f5289b8d1bf754249a71649731ec8ec3cb4b13612",
+        "task_plan.json": "108464a14c984dc47c81ddbd4a0817bf6f128c9d3def232984c347a5f2061f7f",
+        "label.json": "a5e811e6d7f2b668210dc1fee9f1ec53e5107c4f23fffb2490080ce4aeef4002",
+        "metadata.json": "8438c34366abf35d02ce39e0da47252f328b138fc1b5bcb68e762ecbf46d30e2",
+        "observed_curves.csv": "53fb3445d6eeaf5fab2dc794f49c5e800d1ad24e7171d8c9c29cbf832f75f49f"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261022T1907-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-22",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261022T1907-H45",
+      "sha256": {
+        "input.json": "d79f3eb51287eec124f544bc63ff8605972b3bc1c36594a5622c0ba12f6d1eab",
+        "current_state.json": "bd8d83c9dc21802c86935193a4fece37d3638ba8a6354a0a91bfb3864a09a2a0",
+        "task_plan.json": "a74886fb4896e54008189f56de905e1fb48e8131aa2ec4d8c9d8223a372cc2a5",
+        "label.json": "2e695bde802c7baccd21768f8a6ebf23af8fba4f733f29f66146766053b2bf8a",
+        "metadata.json": "68bbc63184cabe033f2ed1cdeb4a6595a4f77329fc9e95e17dbca32c1b9b4deb",
+        "observed_curves.csv": "4ac1430a7e27c448ee31486015f1392d45c687d5f88fac6e3fc4617e28ae8d40"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261023T0700-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-23",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "single_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261023T0700-H10",
+      "sha256": {
+        "input.json": "b4a9dcfe59307d7e7a24c0dfbfdfe4fc0a4f9d3681b0857899ee29d3e0e44297",
+        "current_state.json": "ff91cec1513431e03d24c90f8db3ef0ae7a1ee41a74edccdd1f263d88ed82f15",
+        "task_plan.json": "d437d2e3dcf0beaa463cc0013ca1c06aa4fa0721e515bc339c6fbb4e6231caff",
+        "label.json": "f8618f31f2976e95702f30634dba17a72d846843e4d522a56002d6dc6987416d",
+        "metadata.json": "cb344649affaa81e8c69c3510e5eed26d84cb11b0be7f578a408a0fe91870b2c",
+        "observed_curves.csv": "9d200d744e29d2fff08636298b89d77a7c46b933c2ff077ebb18627b166c18e0"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261023T0600-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-23",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261023T0600-H30",
+      "sha256": {
+        "input.json": "62ebd8edd3abb3f2a6e58d47d8757c7ed8126e2164578508ab536f2c69d13f61",
+        "current_state.json": "2eacdb3a5837f485104f334adb30c7925f9098252e17635b3c3e803a80e7e05a",
+        "task_plan.json": "eec136005edfe276135428b6849002da6f6d5c13e229689d60af664f0df2af3b",
+        "label.json": "84bb2bc462a45c61721ce369da05d388e2984572922a384313b0188bd5200821",
+        "metadata.json": "2649b9c736cf374c3f2d8619660247df4aa04f425e7ab84812842e34036d8f29",
+        "observed_curves.csv": "8673a2c5b1ac284c48ea20767ac130ec464d0ba9e185078ea6000b9eba3a6e49"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261023T0730-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-23",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261023T0730-H45",
+      "sha256": {
+        "input.json": "01636f6a64f31738894d01d8a08a6e7b55385d5426b6f344a05a8f7bab8e5f04",
+        "current_state.json": "fdf2e455f2e198a24817138a6e1edbf2dfd3883ae2d880dd06e7e4d1e81eb834",
+        "task_plan.json": "782b40c9f8e3431b6cd4f8d499463483d82ff7c2555a67483c272cf31ac5a6db",
+        "label.json": "0b671627a80cc6f25dca6654d2ae41c611403059c7ece376ce03decb4549de84",
+        "metadata.json": "6707207616eaa1dbb664f9a685af347e040a1bb44b6209f5b0a272aa0158fb88",
+        "observed_curves.csv": "8dc43b66ac76841346c70999eecb25653990368d570222961123dffb86e13fae"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261024T1800-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-24",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "single_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261024T1800-H10",
+      "sha256": {
+        "input.json": "6fb4f5ac7bb90d959bf714dbe289f404770f7b7ff15a7bc82778b34e81e123d2",
+        "current_state.json": "a8dcace09fcc3c58740703098ae708fbaa27a3adc4ff377795cc957797b25a39",
+        "task_plan.json": "75b1bf84328b567e3120ab51c73c17e48612d4f2621cd40a90370f19283e5833",
+        "label.json": "9ea614de1547493175840c1dcd60a988ba45b7b44b1ad49a8aaa0acdfebdac80",
+        "metadata.json": "f3f5fae08bb0d5e54baba924df095684fd382049475473ae7cb9c7f89b55ca3e",
+        "observed_curves.csv": "c53f60247702ac63718f38cb453ff82953fc4c71977c539e6eaf40c523e4d70f"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261024T0630-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-24",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261024T0630-H30",
+      "sha256": {
+        "input.json": "5f4686a1a67d2fea9c5ddb3d645ceca2bebf4248f912a0b72c943188d0cacc34",
+        "current_state.json": "06459b8eb314aca3e1a6e6ea331c2b59c55f132d0dee4f5050d52e7340244e44",
+        "task_plan.json": "415eb98af97925f47967c777f48df554cbdbb91583f6b66a7d69dc6d50ac4376",
+        "label.json": "0e7e0ba510983f4ba84bdc75741d8d63ef612d70313c848c8205f2f199b98224",
+        "metadata.json": "e03637a6b3aa8f83ce97f64a019118056a68d6c52db3850bd65c3b8de0aa8c88",
+        "observed_curves.csv": "56e07d8c4384ac5a3beb5dbd4916b2bd82f9a6c45ae7aa75dcc58c5fd574a372"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261024T1630-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-24",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261024T1630-H45",
+      "sha256": {
+        "input.json": "de443c5b2fdca77147384542c0001e6eab785767bdce1edaa3ada7082f2fd028",
+        "current_state.json": "9e4c386359e4c3e363bb14f6175428cd0fe6c7e6968ce6b7813dd146443ce222",
+        "task_plan.json": "b75b2b05a9c3f211ff6f4532a059a5a3ab0d7a54e5f2b4b7e6077f3890406834",
+        "label.json": "bf8b6d6d4f8ed43fa493a99d3e12cca4ae82b687b0fa75077fc69e4e4ef0bed9",
+        "metadata.json": "7513aebdeb295b333ceb138023424fd637b7ebcb340ec43f102a208886dbb4ba",
+        "observed_curves.csv": "6e280a8aa92d411bbd79920ff8d256f90956900ad0cfaf896a671b60a84f4e77"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261025T0600-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-25",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261025T0600-H10",
+      "sha256": {
+        "input.json": "6f30878ea735d3ccfc6fca92263d3b8d1b539fc15ad2704cd8172a3f77dfbdb5",
+        "current_state.json": "238f9c3b7a166cdac3cb7b3451f502aa8c6999f7b9ab9ad4f5cb637819857d8b",
+        "task_plan.json": "f2ad3370de635f9b8edb1fdd0dee54815b9552e55938e6cb44028010ede3624f",
+        "label.json": "cafae6051d75894ae6f61ef6f9893ee18bee8e652994e873ee7a5d7046b386b7",
+        "metadata.json": "3d074e8dcb6743c89b52c861c0da12069a9c910d29a03eefe35261a6fdcb63db",
+        "observed_curves.csv": "f32cd5a64331cefc07c417165792ed641e2cfc2320e29faf0688f9fb301ea086"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261025T0300-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-25",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261025T0300-H30",
+      "sha256": {
+        "input.json": "ee2f7ac3a7db1c05795f8fe26f753fa9fbb55b88025a92516412ae4b22e6f5e9",
+        "current_state.json": "64aac53d3af4cec2f327e2f922d988c7669822212edaf18d0de76c2c666507d1",
+        "task_plan.json": "06ecce0db2a1e3b30f7795a0a3b032d5578223127a91e61840de04c9003b0001",
+        "label.json": "0f8ddea6279199031409dacd4ea837c863e6391ebf2467405e9c159e61d73a52",
+        "metadata.json": "ec1181b5102b11648d3d06ecc50849fc0d53117e376250dc2e3c3a6228ee9c6a",
+        "observed_curves.csv": "8a0f1f7d021e84b62cfb3a2985127dbb5be5cd61b7e0ca7589bbf09cf1007e24"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261025T2100-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-25",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261025T2100-H45",
+      "sha256": {
+        "input.json": "1a71911ed98db59d78cca049fa2c45f9335666b4137a780edf77b08f44e3670c",
+        "current_state.json": "4fe1ccdbec03603c0dde583647a749b821bb74eb183d5ef93f2946fb8d9123ce",
+        "task_plan.json": "161ff12fcead711a38a8ad0b81d0dda8c97eec7acc6d765f74255c8fcaf75edd",
+        "label.json": "6eb5ad0f01cb8b374fb38cf8dec17c7a23ed5269a5ffe54e4f97a61ed3b77f07",
+        "metadata.json": "e1059f537af67e7fd810ba701d92c56500fe7867084343bfa0111b99323f6314",
+        "observed_curves.csv": "505e3f8a8b7b9e6f11913b8c1726507fd511f5ffc4f47dfe0f7395c45a737ab6"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261026T0700-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-26",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261026T0700-H10",
+      "sha256": {
+        "input.json": "046c208637858476af8fc418c532f527d4ab827baa0347724a8631a850c2e76f",
+        "current_state.json": "2d03ca3febcb60adee4be758dd473fa3fc8745d5ce5771a58a1a640e47b492be",
+        "task_plan.json": "d7e093e6c3dce2a36f225461250f7284553160d10c895defab18ff43a331d185",
+        "label.json": "42d0e28145d9cfdcb14e5db996c96245d94a5582e2a3cc26559ac82fa06b02ae",
+        "metadata.json": "1b8f0c301d8a8354cc1debd569d1e40d0ac2e863fddcde583e275d4a0f253aa9",
+        "observed_curves.csv": "03c7c8c699efe7fb5f85d5eee8f5d86579b5fdb628fbd1390f701b224f0f04f3"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261026T1030-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-26",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261026T1030-H30",
+      "sha256": {
+        "input.json": "b10990541b8f373ab028d6976de862b3372f972bed7ca394bc9c38d5207bf424",
+        "current_state.json": "cf83bc6ffb58f8cab52b08e7e2d44c2fec854759ab52491d316060dfca699275",
+        "task_plan.json": "9f47178085fb40d6f7ac36b52161bb52aecb80fca6d72eb9648e3eb4a65e3098",
+        "label.json": "40344071c646eca5d119dbad5a662d8988dc1f0d24662e665bb6eac1edefb849",
+        "metadata.json": "49b8ac69f945833bf435716e063b049e8b25ed868890ff9c9b913fb668baf085",
+        "observed_curves.csv": "7b6a7070dcca84396dcd7e8418b2ad7a63271bfb84e84a79f2495c43c06d2bc5"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261026T1600-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-26",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261026T1600-H45",
+      "sha256": {
+        "input.json": "6d03e7fc8c2569c846b66d1bcb6300c91042ef52cfbb348a95616bc544adf2f1",
+        "current_state.json": "6595f808cabdc4fecae38769fb8846e634743c952b2c56cb9e859ba6a282c7be",
+        "task_plan.json": "4c2cf85322b15486712dbfbda84d3ccc9e8b1654d4986055f3cc18f59c972107",
+        "label.json": "7980ff98781a1309109f4be291bfd006c39c2b50add3c3d521ea35f35a907fff",
+        "metadata.json": "e64a46f961c18d0348614d4340c2b5b44d8b1c55ac2f100e3b13b110c24a63e8",
+        "observed_curves.csv": "4d65dd8b00d7e7916297591ac744b24b40fa7811cc3b6511a84939b46326dde0"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261027T0000-H10",
+      "split": "sliding_stress",
+      "date": "2026-10-27",
+      "segment_id": "YJS003",
+      "horizon_minutes": 10,
+      "phase": "sun",
+      "load_stratum": "low",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261027T0000-H10",
+      "sha256": {
+        "input.json": "82c3997cdac7e43109774763feeb032054bf2b21d2a7b1af439e131b4f448eea",
+        "current_state.json": "388442979869cb395f74908b68a2d2ccb7523a4564039f0d000b1efb7ef4a75b",
+        "task_plan.json": "300c77be7191ee2ed41f67bedf9d75e079806749eba89306d3b5d291f564140a",
+        "label.json": "27baa75e08327588c90b074b082f699ddbf61a1bedb52dc0f695518d3d45dcfb",
+        "metadata.json": "0b7e30b8525f3e25313ed9770ae3a3836129bc56ce4f680cf453a515b1049c70",
+        "observed_curves.csv": "4a6998acd0516ad07370c0bcc80dbe602c95e6280ebeb22a81a8fa41555443bc"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261027T0200-H30",
+      "split": "sliding_stress",
+      "date": "2026-10-27",
+      "segment_id": "YJS003",
+      "horizon_minutes": 30,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261027T0200-H30",
+      "sha256": {
+        "input.json": "c4b0ad81a17d27857e670e7cf72bd688ef5f4e05058fe1eb5a07aed9539f11ac",
+        "current_state.json": "adb0e40db456f4965a985414cd6f27074722ef2d7a934808981cf1be2e98681d",
+        "task_plan.json": "4be25e27baf8e5bd1b7f00f33e5df75ea1e1621452fd7583639ed51561a25671",
+        "label.json": "a4bb28c17baa41cc3f5c0217448528bdc5a9ee079c006956ac076bda4db05e93",
+        "metadata.json": "c38d0babd6908aadb5a97ee774ca33dff3fecb90f9d06d6a4f1b95ebc9cf86dd",
+        "observed_curves.csv": "ac0662bfda79b3c008ad75ef174f10d2b89e66dc1305bc34c38032a4ba87fc09"
+      }
+    },
+    {
+      "case_id": "STRESS-YJD20261027T0130-H45",
+      "split": "sliding_stress",
+      "date": "2026-10-27",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "medium",
+      "task_stratum": "multi_transition",
+      "overlapping": true,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\stress\\STRESS-YJD20261027T0130-H45",
+      "sha256": {
+        "input.json": "46d0c9f873ec4f320889d039481be3a4496618ee87b9d1167b2efcdefea74c82",
+        "current_state.json": "edadc677b7b231f3012c29200ebb798eb9a9c1bf08113a70db73e0c8733a3da8",
+        "task_plan.json": "940b0854a4089f3baff0f16d7bd034f230ccfa6d0a91f201ffa11d9ac0bd6a87",
+        "label.json": "3bb3deceb19427eb8ddde7ff2852ec18933f875d4a7a66715fb96fca45f1007d",
+        "metadata.json": "51fc5a2d2a5fa679fd79b3b5bc4c64cba1762555beabe76eb03ca00fb3464c2b",
+        "observed_curves.csv": "450eeb9699481cb45acf5f0d91c1078fcf0c76d5c2cbff8a570ab30ff30aa366"
+      }
+    },
+    {
+      "case_id": "LEGACY-W01",
+      "split": "legacy_reference",
+      "date": "2026-10-11",
+      "segment_id": "YJS002",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\legacy\\LEGACY-W01",
+      "sha256": {
+        "input.json": "89b42984faa2c0298abb4d634a14911278d744ac1b298ce5b93c04ff2991f824",
+        "current_state.json": "abff0104a6d3d5a781e6ce7a286cbbcb9b7fca6cb06ff88dc15721ad72fc62f9",
+        "task_plan.json": "49ae14038e7fb38a307651a09158d0d49cc4bf0f4f40e12cb2fa8262ea195736",
+        "label.json": "afa24c505a5b87e1161214cff029378c2b103e51c2cbab19437b4747276bb5de",
+        "metadata.json": "bb58f9082ed571beda62b518f00747572c07676d0f4236d4cf963d64fcb3ac43",
+        "observed_curves.csv": "5d3edccb202223dd41b4b3f4a98cf7d84b265ddefeade3b164ca9e77b26ed8a7"
+      }
+    },
+    {
+      "case_id": "LEGACY-W02",
+      "split": "legacy_reference",
+      "date": "2026-10-14",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\legacy\\LEGACY-W02",
+      "sha256": {
+        "input.json": "3516c2f9fd8fb6e99348d0c3f495a76ff9755318139d109956dc392396271541",
+        "current_state.json": "ba41d377c20355a7699f2d18f420aec94fea9994af294bc7600d4ebc8c95af02",
+        "task_plan.json": "d320ff9eeea135a8b7d48d629dac9733461872ea067240f7d700e322b78208cc",
+        "label.json": "f20b6943a576e425000b7f4abcb24c5136566c59b7c58d5ede715152f034a4f3",
+        "metadata.json": "c2616621c2d5805896a3b52aa6236fdf1f6c00df9a7743b0ab0ff650e7e078a6",
+        "observed_curves.csv": "d17c8cff7b5ea62d29093ea75f6347721c3d55e985dc8d39b647ee71a8b6331d"
+      }
+    },
+    {
+      "case_id": "LEGACY-W03",
+      "split": "legacy_reference",
+      "date": "2026-10-16",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\legacy\\LEGACY-W03",
+      "sha256": {
+        "input.json": "ec2874a82767f2d2032ad8510b146fee9366b9622ad0a78159b037ad1219254d",
+        "current_state.json": "aa5841ea3381cde1f3083b93163829954b9d7c35a67d8310d6e2788f4bb6d455",
+        "task_plan.json": "32cfba9c6773810594a15000a9fc97ca1fa5a7b8c625c1d65a04bd15e3457370",
+        "label.json": "97aecd88d2ddb60d1b89494a96de1ef75de063e8b90e53c907b687940522c922",
+        "metadata.json": "9eeefd9203de935160e676930ad3f820aa2e0d45a726862149c3b4e917dba23e",
+        "observed_curves.csv": "bbf263a746be9ad69664d4e9d2f8b83c2310f9bcb37b549150cf9c42ee097680"
+      }
+    },
+    {
+      "case_id": "LEGACY-W04",
+      "split": "legacy_reference",
+      "date": "2026-10-19",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\legacy\\LEGACY-W04",
+      "sha256": {
+        "input.json": "322ef4d300d80f6311098da0f33e77ca7ea5456fa7adc71928b06d18cd811d7a",
+        "current_state.json": "13168cccbf0407dc8b62e0386e32898e53ddedb647bc8ae954e7aeca8eddc3d9",
+        "task_plan.json": "f9fcb23e99a252f017639f789244e92356d796b36353d7a98d38deb29229d486",
+        "label.json": "368e38665acd8cba3d32494df719a351aae9e7ac5105ca6d03491bda1e834650",
+        "metadata.json": "e1cd7343e2c084898220c6bd27c6adffd7557dd3dabcceb54d9e0d723a5872d6",
+        "observed_curves.csv": "d739d6cdd94d1e752e808245a4bad5fc71c68f8e0a9d4643294357f44224ba9c"
+      }
+    },
+    {
+      "case_id": "LEGACY-W05",
+      "split": "legacy_reference",
+      "date": "2026-10-22",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\legacy\\LEGACY-W05",
+      "sha256": {
+        "input.json": "45af88dd14111a22653e7901addafbffdec417571a12b7fafe53edec0bec3c68",
+        "current_state.json": "19a8bc38f473b490f8226ec97f308cfe3ff79b5b459def7f8395549b6c51132b",
+        "task_plan.json": "2990d266c2cd64e870003e0dc0538fe173e003435308025fa34298f112100033",
+        "label.json": "1f8b609e04d4d0b3ff636eae40636b082a3d80d06c2d910adefb3d151fb0a197",
+        "metadata.json": "8fe9d1fb6ff98803f092aa0470c7af3c331f1e23306f6736b63810c1a1523339",
+        "observed_curves.csv": "099c25b8ead5862c0e81402e9519951eabbc71e2aceb23e87c3bf0bf50f6ebbc"
+      }
+    },
+    {
+      "case_id": "LEGACY-W06",
+      "split": "legacy_reference",
+      "date": "2026-10-24",
+      "segment_id": "YJS003",
+      "horizon_minutes": 45,
+      "phase": "sun",
+      "load_stratum": "high",
+      "task_stratum": "multi_transition",
+      "overlapping": false,
+      "case_dir": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\cases\\legacy\\LEGACY-W06",
+      "sha256": {
+        "input.json": "846a7518c606d407b50dbb26eeb5e100424e56562a7f35f8dc3816a6fb199877",
+        "current_state.json": "093c7e7acdad852b8bbf72cafabdcb3ed07f94bd27547bb99564f9d746f127b3",
+        "task_plan.json": "5994de4aa7f077ac9e9001e1115d7ecc57e956e5775692403e10afd564370c24",
+        "label.json": "26334e2f85c0fb462414b420bd4ef09eaae645b1defd7e2bd776a485c012d0f7",
+        "metadata.json": "c389bb043143b2402bde08b6b46a1feda1c5b123d53ed63ecd8df6d048c3d08f",
+        "observed_curves.csv": "f30607077fdc6b0e9c870ed6fda69827d5052cf32cea318ffd0f74d818e8d555"
+      }
+    }
+  ],
+  "files": {
+    "index.csv": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\index.csv",
+      "sha256": "80c62d72efe550d8a1469623638b1315a2fcfb8d92ad3bbb3a5b69916eddb976",
+      "bytes": 61828
+    },
+    "inputs.jsonl": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\inputs.jsonl",
+      "sha256": "b9a65de0680d3309b009a01b41338fbc3bc1825493c09971d52529c63f1a60fb",
+      "bytes": 440121
+    },
+    "labels.jsonl": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\labels.jsonl",
+      "sha256": "014963598439b1b00c1be6caec38ce5de71c351a4f474008f0387fe05cc0279c",
+      "bytes": 279427
+    },
+    "benchmark_metrics_windows.csv": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\benchmark_metrics_windows.csv",
+      "sha256": "17d10d18745637c42a228a3626cccba24a83b7815cb6b14d3c4c8bf54d0973ac",
+      "bytes": 186346
+    },
+    "core_metrics.csv": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\core_metrics.csv",
+      "sha256": "5e3971b712ffb600dfcc5deb93a8282b542e6b5eef1e7bd5d4dcbdabf1cb4705",
+      "bytes": 44002
+    },
+    "stress_metrics.csv": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\stress_metrics.csv",
+      "sha256": "f9067bdf708f95e36b7028faebadf3d86143b991e9e8bc4299ff5e14f9e92303",
+      "bytes": 130317
+    },
+    "legacy_reference_metrics.csv": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\legacy_reference_metrics.csv",
+      "sha256": "25f4afcd23056b640208287baefc93a269c8041586dc1b0b5123f69bbaf35429",
+      "bytes": 15639
+    },
+    "benchmark_metrics_strata.csv": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\benchmark_metrics_strata.csv",
+      "sha256": "64d7eec1ecaee41ad6a94d9a91562ddc015493f57b82d464423141e3ea2fe776",
+      "bytes": 42837
+    },
+    "benchmark_worst_cases.csv": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\benchmark_worst_cases.csv",
+      "sha256": "90b75f488dbdd53984d78b81ba557a0cebc911d7ee65bbe0847f739dc7da4b57",
+      "bytes": 6364
+    },
+    "benchmark_failures.csv": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\benchmark_failures.csv",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+      "bytes": 5
+    },
+    "benchmark_metrics_aggregate.json": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\benchmark_metrics_aggregate.json",
+      "sha256": "299410258c1633f322d2918e2ae951e184b7f79814144058b2246d9b569a46b5",
+      "bytes": 125684
+    },
+    "benchmark_report.html": {
+      "path": "D:\\Tianji\\project\\卫星能源评估\\ResearchSpace\\satellites\\YJ-3D\\replay_benchmark\\v1-socfloor40\\benchmark_report.html",
+      "sha256": "89b4191ebec640255844372c24437ac83d4239c192f58df00ec01cd39ffaa1d9",
+      "bytes": 10053
+    }
+  }
+}

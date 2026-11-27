@@ -1,0 +1,21 @@
+{
+  "task_origin": "retrospective_reconstructed_plan",
+  "unit_plan": {
+    "laser_processor_1": [
+      {
+        "start": "2026-09-20T10:09:00",
+        "end": "2026-09-20T10:14:00",
+        "mode": "idle"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "start": "2026-09-20T10:09:00",
+      "end": "2026-09-20T10:14:00",
+      "unit": "laser_processor_1",
+      "run_mode": "idle",
+      "after_mode": "idle"
+    }
+  ]
+}
