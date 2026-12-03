@@ -1029,7 +1029,10 @@ def _normalize_soc(value: Any) -> float:
     _require(isinstance(value, (int, float)) and not isinstance(value, bool),
              "battery_soc 必须为数值")
     number = float(value)
-    if 1 < number <= 100:
+    _require(not (1 < number <= 1.5),
+             "battery_soc 在 (1,1.5] 存在小数/百分数歧义；"
+             "请显式用 [0,1] 小数或 >1.5 的百分数")
+    if 1.5 < number <= 100:
         number /= 100
     _require(0 <= number <= 1, "battery_soc 必须在 [0,1] 或 [0,100] 内")
     return number
@@ -1160,7 +1163,11 @@ def _voltage_to_soc(voltage: float, table: np.ndarray | None) -> float | None:
 def _soc_to_voltage(soc: float, table: np.ndarray | None) -> float | None:
     if table is None:
         return None
-    return float(np.interp(float(soc), table[:, 1], table[:, 0]))
+    soc = float(soc)
+    equal = np.flatnonzero(table[:, 1] == soc)
+    if equal.size > 1:
+        return float(table[equal, 0].mean())
+    return float(np.interp(soc, table[:, 1], table[:, 0]))
 
 
 def _segments(raw: Any, name: str, timezone_name: str,
@@ -1439,6 +1446,13 @@ def predict_battery_state(
                  "battery_voltage_V 必须为有限数值")
         initial_soc = _voltage_to_soc(float(voltage), soc_points)
         _require(initial_soc is not None, "只有电池电压时必须提供 V-SOC 曲线")
+        if soc_points is not None and (
+                float(voltage) < float(soc_points[0, 0])
+                or float(voltage) > float(soc_points[-1, 0])):
+            warnings.append(
+                f"电池电压 {float(voltage):.3f} V 超出 V-SOC 曲线定义域 "
+                f"[{float(soc_points[0, 0]):.3f}, {float(soc_points[-1, 0]):.3f}] V，"
+                "SOC 按端点钳位，深放电/过充区间失真")
         soc_source = "battery_voltage_mapped_by_v_soc_curve"
     else:
         raise UnitPowerModelError("current_state 必须提供 battery_soc 或 battery_voltage_V")
@@ -1545,6 +1559,7 @@ def predict_battery_state(
     unit_energy_Wh = {unit_id: 0.0 for unit_id in models}
     unit_spread_squared_Wh2 = {unit_id: 0.0 for unit_id in models}
     total_load_Wh = total_solar_Wh = charge_Wh = discharge_Wh = unserved_Wh = 0.0
+    solar_accepted_Wh = curtailed_Wh = 0.0
     rows = []
     minimum_soc = initial_soc
     minimum_time = start
@@ -1616,8 +1631,12 @@ def predict_battery_state(
             discharge_Wh_step = accepted
             discharge_Wh += accepted
             if requested - accepted > 1e-9:
-                unserved_Wh += requested - accepted
+                unserved_Wh += (requested - accepted) * float(eta_discharge)
                 floor_limited_seconds += duration_s
+        solar_to_bus_accepted_step_Wh = (
+            min(solar_step_Wh, load_step_Wh) + charge_bus_Wh)
+        solar_accepted_Wh += solar_to_bus_accepted_step_Wh
+        curtailed_Wh += solar_step_Wh - solar_to_bus_accepted_step_Wh
         soc_end = energy_Wh / capacity_Wh
         if soc_end < minimum_soc:
             minimum_soc = soc_end
@@ -1726,6 +1745,8 @@ def predict_battery_state(
         },
         "energy": {
             "solar_to_bus_kWh": _round(total_solar_Wh / 1000),
+            "solar_to_bus_accepted_kWh": _round(solar_accepted_Wh / 1000),
+            "solar_curtailed_kWh": _round(curtailed_Wh / 1000),
             "load_kWh": _round(total_load_Wh / 1000),
             "battery_charge_bus_kWh": _round(charge_Wh / 1000),
             "battery_discharge_stored_kWh": _round(discharge_Wh / 1000),
@@ -1843,8 +1864,9 @@ def _normalize_phase_segments(
             _require(segment_start == result[-1]["end"],
                      "phase_segments 必须连续、有序且不能重叠")
         else:
-            _require(segment_start == start,
-                     "phase_segments 必须从 time 开始")
+            _require(segment_start <= start,
+                     "phase_segments 首段不得晚于 time 开始；"
+                     "阳照段可早于 time 开始以表达真实出阴影时刻")
         result.append({
             "start": segment_start,
             "end": segment_end,
@@ -1928,6 +1950,13 @@ def _normalize_task_plan(request: dict, models: dict, timezone_name: str,
                 unit_id, run_mode, models[unit_id], allow_restore=False)
             _validate_task_mode(
                 unit_id, after_mode, models[unit_id], allow_restore=True)
+        elapsed_offset = raw.get("elapsed_offset_seconds")
+        _require(elapsed_offset is None or (
+            isinstance(elapsed_offset, (int, float))
+            and not isinstance(elapsed_offset, bool)
+            and math.isfinite(float(elapsed_offset))
+            and float(elapsed_offset) >= 0),
+            f"tasks[{index}].elapsed_offset_seconds 必须为非负有限数")
         normalized.append({
             "name": raw.get("name"),
             "start": task_start,
@@ -1936,6 +1965,8 @@ def _normalize_task_plan(request: dict, models: dict, timezone_name: str,
             "run_mode": run_mode,
             "after_mode": after_mode,
             "power_level": raw.get("power_level"),
+            "elapsed_offset_seconds": (
+                float(elapsed_offset) if elapsed_offset is not None else None),
             "index": index,
         })
     unit_ids = sorted({unit_id for task in normalized
@@ -1985,6 +2016,8 @@ def _expand_override_tasks(start: pd.Timestamp, end: pd.Timestamp,
             }
             if task.get("power_level"):
                 entry["power_level"] = task["power_level"]
+            if task.get("elapsed_offset_seconds") is not None:
+                entry["elapsed_offset_seconds"] = task["elapsed_offset_seconds"]
             expanded.append(entry)
             cursor = task["end"]
         if cursor < end:
@@ -2091,6 +2124,9 @@ def forecast_from_plan(
                if unit_id not in snapshot.unit_power_W]
     _require(not missing,
              "任务单机当前功率缺测: " + ", ".join(missing))
+    _require(not getattr(snapshot, "missing_unit_power_W", {}),
+             "遥测快照登记了缺测单机功率，不得以 0 或最近值静默替代: "
+             + ", ".join(sorted(snapshot.missing_unit_power_W)))
     background_load_W = snapshot.total_load_W - sum(
         snapshot.unit_power_W[unit_id] for unit_id in unit_ids)
     _require(background_load_W >= -1e-9,
@@ -2338,12 +2374,13 @@ def render_markdown_report(model_document: dict, example_summary: dict | None = 
     }.get(model_document["satellite_id"], model_document["satellite_id"])
     if model_document["satellite_id"] == "YJ-3D":
         solar_target_rule = (
-            "- 云尖3D太阳阵目标采用直接代理：`TMEA003×TMEA007`，不使用方案B；"
-            "输出再乘模型中的经验母线传输效率，并按总负载加充电余量封顶。")
+            "- 云尖3D太阳阵目标采用八路 BCR 输出电流之和×母线电压的母线侧代理，"
+            "不使用方案B；当前部署模型 bus_transfer_efficiency=1.0、"
+            "无负荷跟随充电余量（load_following_charge_margin_W=None）。")
         solar_target_boundary = (
-            "- 太阳阵目标采用`TMEA003×TMEA007`母线电压条件代理，"
-            "再按经验母线传输效率折算并施加负荷跟随上界；"
-            "两者都不是太阳阵端独立测量。")
+            "- 太阳阵目标为 BCR 输出侧母线功率代理（load_aware_linear，"
+            "P≈截距+0.951×负载），不是太阳阵端独立测量；"
+            "elapsed 时间项对 YJ 近似无效（模型由负载项主导），其锚点语义见审计 25 号文档。")
     else:
         solar_target_rule = (
             "- 01星历史目标采用方案B：`P_load(TMD016×TMD018)+P_charge_est`。")

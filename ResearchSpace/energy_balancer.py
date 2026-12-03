@@ -211,17 +211,31 @@ class EnergyBalanceEvaluator:
                 ['日照', '地影'], default='未判定')
             return self._apply_phase_flag(d)
         known = d['I_solar'].notna()
-        sun = d['I_solar'] >= threshold
+        # 审计 3.9：表决只在非缺测样本上进行（缺测不投票，而非投"地影"票）；
+        # 有效票平票判"未判定"；窗口有效样本不足 3 时退化为样本自身判据。
+        votes = (d['I_solar'] >= threshold).astype(float).where(known)
+        own_sun = d['I_solar'] >= threshold
+        min_valid = 3
         # 旧输入在时间缺口处切段，避免跨越数日平滑。
         dt = self.design['dt_seconds']
         if isinstance(d.index, pd.DatetimeIndex) and len(d) >= 2:
             gaps = d.index.to_series().diff().dt.total_seconds()
             seg_id = (gaps > 3 * dt).fillna(False).cumsum()
-            roll = sun.groupby(seg_id.to_numpy()).transform(
+            grouped = votes.groupby(seg_id.to_numpy())
+            roll = grouped.transform(
                 lambda s: s.rolling(5, center=True, min_periods=1).mean())
+            n_valid = grouped.transform(
+                lambda s: s.rolling(5, center=True, min_periods=1).count())
         else:
-            roll = sun.rolling(5, center=True, min_periods=1).mean()
-        d['phase'] = np.where(~known, '未判定', np.where(roll >= 0.5, '日照', '地影'))
+            roll = votes.rolling(5, center=True, min_periods=1).mean()
+            n_valid = votes.rolling(5, center=True, min_periods=1).count()
+        n_valid = n_valid.fillna(0)
+        sparse = n_valid < min_valid
+        d['phase'] = np.where(
+            ~known, '未判定',
+            np.where(sparse, np.where(own_sun, '日照', '地影'),
+                     np.where(roll > 0.5, '日照',
+                              np.where(roll < 0.5, '地影', '未判定'))))
         return self._apply_phase_flag(d)
 
     def _apply_phase_flag(self, d):
@@ -280,7 +294,10 @@ class EnergyBalanceEvaluator:
         known = np.isfinite(vb)
         soc = np.full(n, np.nan)
         soc[known] = np.interp(np.clip(vb[known], vs[0], vs[-1]), vs, socs)
-        soc[known] = np.clip(soc[known], self.design['soc_floor'], 1.0)
+        # 审计 4.7：评估器保留观测原值，仅做 [0,1] 物理饱和；设计 soc_floor
+        # 只用于预测簿记，不再抬升实测 SOC（掩盖真实深放电）。低于设计
+        # floor 的观测样本用旗标标注，供报告/健康度使用。
+        soc[known] = np.clip(soc[known], 0.0, 1.0)
 
         surplus = pex >= 0
         p_charge = np.where(surplus, pex, 0.0)
@@ -292,6 +309,7 @@ class EnergyBalanceEvaluator:
         d['DoD'] = (1 - soc) * 100.0
         # 显式记录 SOC 是否来自实测电压锚定。
         d['SOC_observed'] = known
+        d['SOC_below_design_floor'] = known & (soc < self.design['soc_floor'])
         d['P_charge'] = p_charge
         d['P_disch'] = p_disch
         return d

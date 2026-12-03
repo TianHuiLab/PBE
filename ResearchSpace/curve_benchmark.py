@@ -148,17 +148,24 @@ BENCHMARK_METRIC_REGISTRY = {
     "solar_array_available_energy_predicted_kWh": {
         "direction": "↓",
         "unit": "kWh",
-        "definition": "sum of predicted solar-array step energy",
+        "definition":
+            "sum of predicted solar-array step energy over sun/eclipse steps "
+            "(mixed penumbra steps excluded on both sides)",
     },
     "solar_array_available_energy_observed_kWh": {
         "direction": "↓",
         "unit": "kWh",
-        "definition": "sum of observed solar-array step-energy proxy",
+        "definition":
+            "sum of observed solar-array step-energy proxy over sun/eclipse "
+            "steps (mixed penumbra steps excluded on both sides)",
     },
     "solar_array_available_energy_abs_relative_error_pct": {
         "direction": "↓",
         "unit": "%",
-        "definition": "absolute relative error of solar step-energy total",
+        "definition":
+            "absolute relative error of solar step-energy total; mixed "
+            "penumbra steps are masked out of both predicted and observed "
+            "sums so forcing error is not spuriously non-zero",
     },
     "battery_available_energy_terminal_predicted_kWh": {
         "direction": "↓",
@@ -215,7 +222,9 @@ BENCHMARK_ACCEPTANCE_RULE = {
     **ACCEPTANCE_RULE,
     "missing_metric_policy": (
         "null solar metrics are not applicable and are excluded; load "
-        "metrics are required for the declared benchmark case set"),
+        "metrics are required for the declared benchmark case set; "
+        "convergence-vector metrics (soc/terminal/min) are required: any "
+        "null current value yields REJECT, never a silent PASS"),
 }
 
 
@@ -442,6 +451,9 @@ def discover_holdout_segments(
     if min(lengths) < 6 or max(lengths) > 12:
         raise BenchmarkError(
             f"连续段长度超出 6–12 分钟点: {min(lengths)}–{max(lengths)}")
+    # 4.19: load-stratum thresholds are DESCRIPTIVE quantiles (1/3, 2/3) of
+    # the frozen holdout TEST-set P_load. They stratify reporting only; they
+    # are not tuned and feed no model training/selection (no model feedback).
     p33 = float(result["P_load"].quantile(1.0 / 3.0))
     p67 = float(result["P_load"].quantile(2.0 / 3.0))
     return {
@@ -452,6 +464,17 @@ def discover_holdout_segments(
         "segments": segments,
         "load_p33_W": p33,
         "load_p67_W": p67,
+        "load_stratum_threshold_source": {
+            "origin": "holdout_test_set_descriptive_quantiles",
+            "column": "P_load",
+            "quantiles": [1.0 / 3.0, 2.0 / 3.0],
+            "p33_W": p33,
+            "p67_W": p67,
+            "used_for_model_tuning": False,
+            "note": (
+                "descriptive stratification of the frozen holdout test set; "
+                "no model feedback or parameter tuning"),
+        },
         "counts": {
             "valid_minutes": int(len(result)),
             "dates": int(result["t"].dt.date.nunique()),
@@ -934,6 +957,14 @@ def augment_operational_curves(
     if observed_phase is not None:
         shadow = observed_phase.eq("eclipse")
         observed_solar = observed_solar.where(~shadow, 0.0)
+        # 3.6: penumbra (mixed) minutes have no applicable observed solar
+        # proxy (replay sets observed_solar=None). Mask them out of BOTH
+        # sides of the step-energy sum so the forcing solar-energy error is
+        # not spuriously non-zero; sun/eclipse steps stay comparable.
+        result["solar_energy_step_applicable"] = observed_phase.isin(
+            ["sun", "eclipse"])
+    else:
+        result["solar_energy_step_applicable"] = True
     result["solar_array_available_power_W"] = predicted_solar
     result["predicted_solar_array_available_power_W"] = predicted_solar
     result["observed_solar_array_available_power_W"] = observed_solar
@@ -985,13 +1016,24 @@ def _operational_metrics(
         solar_rmse / observed_solar_mean * 100.0
         if solar_rmse is not None and observed_solar_mean is not None
         and abs(observed_solar_mean) > 1e-12 else None)
+    # 3.6: exclude mixed (penumbra) steps from BOTH energy sums using the
+    # same mask, consistent with the power RMSE which skips NaN observed
+    # solar. Pure sun/eclipse windows are unchanged.
+    energy_mask = interval.get("solar_energy_step_applicable")
+    if energy_mask is not None:
+        energy_mask = energy_mask.fillna(False).astype(bool)
+        energy_interval = interval.loc[energy_mask]
+        excluded_energy_steps = int((~energy_mask).sum())
+    else:
+        energy_interval = interval
+        excluded_energy_steps = 0
     predicted_solar_energy = float(
         pd.to_numeric(
-            interval["predicted_solar_array_available_energy_step_Wh"],
+            energy_interval["predicted_solar_array_available_energy_step_Wh"],
             errors="coerce").fillna(0.0).sum() / 1000.0)
     observed_solar_energy = float(
         pd.to_numeric(
-            interval["observed_solar_array_available_energy_step_Wh"],
+            energy_interval["observed_solar_array_available_energy_step_Wh"],
             errors="coerce").fillna(0.0).sum() / 1000.0)
     solar_energy_error = _relative_error_abs(
         predicted_solar_energy, observed_solar_energy)
@@ -1044,6 +1086,7 @@ def _operational_metrics(
             observed_solar_energy,
         "solar_array_available_energy_abs_relative_error_pct":
             solar_energy_error,
+        "solar_energy_mixed_excluded_steps": excluded_energy_steps,
         "battery_available_energy_terminal_predicted_kWh":
             predicted_terminal,
         "battery_available_energy_terminal_observed_kWh":
@@ -2332,6 +2375,14 @@ def run_curve_benchmark(
             flush=True,
         )
     all_cases = core_cases + sliding_cases
+    # 4.4: enforce the holdout boundary against the frozen models for EVERY
+    # case window (start..end), not only the legacy replay start dates.
+    holdout_boundary = validate_holdout_boundary(
+        profile_root,
+        all_cases,
+        unit_model=built["core_data"]["profile"]["unit_models"],
+        solar_model=built["core_data"]["profile"]["solar_model"],
+    )
     metrics, series_cache, failures = evaluate_cases(
         built["core_data"]["profile"],
         all_cases,
@@ -2395,6 +2446,9 @@ def run_curve_benchmark(
         "core_case_set": policy["core_case_set"],
         "sliding_case_set": policy["sliding_case_set"],
         "coverage": coverage,
+        "holdout_boundary": holdout_boundary,
+        "load_stratum_threshold_source":
+            built["core_data"]["load_stratum_threshold_source"],
         "core_nonoverlap": core_aggregate,
         "sliding_stress": sliding_aggregate,
         "legacy_reference": {

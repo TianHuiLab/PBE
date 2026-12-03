@@ -137,13 +137,16 @@ def calibrate_solar_power_model(
         train = ~test
         if test.sum() < 2 or train.sum() < 3:
             continue
-        baseline = float(np.median(y[train]))
-        constant_squared.extend(((baseline - y[test]) ** 2).tolist())
+        fold_cap = float(np.quantile(y_raw[train], winsor_quantile))
+        y_train = np.clip(y_raw[train], 0, fold_cap)
+        y_test = np.clip(y_raw[test], 0, fold_cap)
+        baseline = float(np.median(y_train))
+        constant_squared.extend(((baseline - y_test) ** 2).tolist())
         for degree in degree_candidates:
             fit = np.polynomial.Polynomial.fit(
-                x[train], y[train], degree).convert()
+                x[train], y_train, degree).convert()
             candidate_errors[degree].extend(
-                ((fit(x[test]) - y[test]) ** 2).tolist())
+                ((fit(x[test]) - y_test) ** 2).tolist())
     _require(bool(constant_squared), "分组交叉验证没有可用折")
     constant_rmse = float(np.sqrt(np.mean(constant_squared)))
     scores = {
@@ -153,10 +156,11 @@ def calibrate_solar_power_model(
     _require(bool(scores), "多项式分组交叉验证没有可用结果")
     selected_degree = min(scores, key=lambda degree: (
         scores[degree], degree))
-    selected_rmse = scores[selected_degree]
     model_type = ("polynomial"
-                  if selected_rmse < constant_rmse - 1e-12
+                  if scores[selected_degree] < constant_rmse - 1e-12
                   else "constant")
+    selected_rmse = (constant_rmse if model_type == "constant"
+                     else scores[selected_degree])
     final_fit = np.polynomial.Polynomial.fit(x, y, selected_degree).convert()
     support_hours = [float(x.min()), float(x.max())]
     q = np.quantile(y_raw, [0, .05, .5, .95, .99, 1])

@@ -812,7 +812,10 @@ def _transition_count_from_states(
         if threshold is None or column not in unit_window:
             continue
         values = pd.to_numeric(unit_window[column], errors="coerce")
-        states = values.fillna(0.0) > float(threshold)
+        # 审计 4.14：与 yj3d_power_forecast.historical_task_state_features
+        # 统一为 >=（阈值边界算 active）；缺测分钟按 unknown 排除，
+        # 不再 fillna(0) 当 idle 制造虚假跳变。
+        states = values.dropna() >= float(threshold)
         count += int(states.astype(int).diff().fillna(0).ne(0).sum())
     return count
 
@@ -961,12 +964,18 @@ def _select_core_windows(profile: dict, discovered: dict) -> list[dict]:
                 break
         if not choices:
             raise YJ3DBenchmarkError(f"{date} 无可用的核心窗口")
+        # 审计 3.8：负载/任务目标改用与 horizon 独立的周期，避免
+        # horizon10↔low↔quiet、30↔medium↔single、45↔high↔multi 结构锁相；
+        # horizon 仍按 index%3 分配以覆盖 10/30/45（见下方 _require）。
+        # 注意：这会改变案例选择（基准修复，属预期），新 run 需新 run_id。
         chosen = min(
             choices,
             key=lambda item: _score_core_candidate(
                 item,
-                load_target=load_targets[index % len(load_targets)],
-                task_target=task_targets[index % len(task_targets)],
+                load_target=load_targets[
+                    (index // 3 + index % 3) % len(load_targets)],
+                task_target=task_targets[
+                    (2 * (index // 3) + index % 3) % len(task_targets)],
                 p33=discovered["load_p33_W"],
                 p67=discovered["load_p67_W"],
             ),
@@ -1328,7 +1337,10 @@ def _build_case(
 def _load_legacy_cases(
     profile: dict,
     policy: dict,
+    discovered: dict | None = None,
 ) -> list[dict]:
+    if discovered is None:
+        discovered = discover_holdout_segments(profile)
     cases = []
     for index in range(1, 7):
         case_id = f"W{index:02d}"
@@ -1349,8 +1361,10 @@ def _load_legacy_cases(
             "end": end,
             "horizon_minutes": int(
                 (end - start).total_seconds() / 60),
-            "load_p33_W": 0.0,
-            "load_p67_W": 0.0,
+            # 审计 4.15：legacy 与 core/stress 一致注入 discovered 真实
+            # 分位数；此前恒 0.0 使 _load_stratum 对任意正负载判 high。
+            "load_p33_W": float(discovered["load_p33_W"]),
+            "load_p67_W": float(discovered["load_p67_W"]),
         }
         cases.append(_build_case(
             profile,
@@ -1396,7 +1410,7 @@ def build_benchmark_cases(
 
     core = [build(item, "core_nonoverlap") for item in raw_core]
     stress = [build(item, "sliding_stress") for item in raw_stress]
-    legacy = _load_legacy_cases(profile, policy)
+    legacy = _load_legacy_cases(profile, policy, discovered)
     coverage = _coverage_from_cases(core, stress, legacy, discovered)
     return core, stress, legacy, {
         "discovered": discovered,

@@ -451,16 +451,29 @@ def _advanced_summary(
         if request["current_state"].get("battery_voltage_V") is not None
         else result["derived_state"].get("battery_voltage_V")
     )
-    minimum_index = int(frame["soc_end"].astype(float).idxmin())
-    minimum_row = frame.loc[minimum_index]
+    minimum_soc = float(result["minimum_state"]["soc"])
+    minimum_time = pd.Timestamp(result["minimum_state"]["time"])
+    min_capacity_Ah = float(result["assumptions"]["battery_capacity_Ah"])
+    min_capacity_kWh = float(result["assumptions"]["nominal_energy_kWh"])
+    min_soc_floor = float(result["assumptions"]["soc_floor"])
+    min_available_soc = max(0.0, minimum_soc - min_soc_floor)
+    first_start = pd.Timestamp(frame["t_start"].iloc[0])
+    if minimum_time <= first_start:
+        minimum_row = frame.iloc[0]
+        min_illum = float(minimum_row.get(
+            "sun_illumination_fraction_start",
+            minimum_row["sun_illumination_fraction"]))
+    else:
+        matched = frame.loc[
+            pd.to_datetime(frame["t_end"]) == minimum_time]
+        minimum_row = (matched.iloc[0] if not matched.empty
+                       else frame.iloc[-1])
+        min_illum = float(minimum_row["sun_illumination_fraction"])
     result["minimum_state"].update({
-        "available_to_soc_floor_Ah": float(
-            minimum_row["available_to_soc_floor_end_Ah"]),
-        "available_to_soc_floor_nominal_kWh": float(
-            minimum_row[
-                "available_to_soc_floor_end_nominal_kWh"]),
-        "sun_illumination_fraction": float(
-            minimum_row["sun_illumination_fraction"]),
+        "available_to_soc_floor_Ah": min_available_soc * min_capacity_Ah,
+        "available_to_soc_floor_nominal_kWh": (
+            min_available_soc * min_capacity_kWh),
+        "sun_illumination_fraction": min_illum,
         "lighting_phase": str(minimum_row["lighting_phase"]),
     })
     energy = result["energy"]
@@ -468,7 +481,9 @@ def _advanced_summary(
         "solar_array_dc_mpp_kWh": round(solar_dc_kWh, 6),
         "solar_array_bus_available_kWh": round(
             solar_bus_available_kWh, 6),
-        "solar_to_bus_accepted_kWh": energy["solar_to_bus_kWh"],
+        "solar_to_bus_accepted_kWh": energy.get(
+            "solar_to_bus_accepted_kWh", energy["solar_to_bus_kWh"]),
+        "solar_curtailed_kWh": energy.get("solar_curtailed_kWh", 0.0),
         "battery_charge_to_storage_kWh": round(
             charge_to_storage_kWh, 6),
         "battery_discharge_to_bus_kWh": round(

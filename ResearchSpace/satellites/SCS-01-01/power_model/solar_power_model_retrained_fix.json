@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "satellite_id": "SCS-01-01",
+  "model_type": "polynomial",
+  "selected_degree": 3,
+  "coefficients_W_per_hour_power": [
+    373.773893436,
+    530.328110908,
+    -2098.947359746,
+    1471.209653587
+  ],
+  "constant_power_W": 380.56,
+  "target_definition": {
+    "formula": "P_load + P_charge_est",
+    "p_load_basis": "TMD016 × TMD018 minute means",
+    "p_charge_basis": "P_charge_est = max(TMD016×TMD017 - TMD016×TMD018, 0); inferred, not independent battery-charge measurement",
+    "status": "user-confirmed provisional 01-star formula",
+    "excluded_alternative": "TMD016×TMD017 + battery charge"
+  },
+  "time_feature": {
+    "name": "elapsed_hours_since_sunlight_segment_start",
+    "reset_at": "every continuous sunlight segment"
+  },
+  "support_hours": [
+    0.0,
+    0.983333
+  ],
+  "extrapolation_policy": "clamp_to_support",
+  "shadow_power_W": 0.0,
+  "training": {
+    "n_valid_sun_samples": 13445,
+    "sun_segments": 3059,
+    "shadow_samples_in_source": 6654,
+    "time_start": "2025-12-26T00:12:00+08:00",
+    "time_end": "2026-09-03T11:00:00+08:00",
+    "winsor_quantile": 0.999,
+    "winsor_cap_W": 762.959304
+  },
+  "training_split": {
+    "method": "exclude_whole_dates",
+    "excluded_dates": [
+      "2026-09-04",
+      "2026-09-05",
+      "2026-09-06",
+      "2026-09-07",
+      "2026-09-08",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-12",
+      "2026-09-13",
+      "2026-09-14",
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-17",
+      "2026-09-18",
+      "2026-09-19",
+      "2026-09-20",
+      "2026-09-21",
+      "2026-09-22",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-25",
+      "2026-09-26",
+      "2026-09-27",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-03",
+      "2026-10-04",
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-10",
+      "2026-10-11",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-18",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-24",
+      "2026-10-25",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05"
+    ],
+    "source_rows": 21157,
+    "retained_rows": 20344,
+    "excluded_rows": 813,
+    "source_time_start": "2025-12-26T00:05:00+08:00",
+    "source_time_end": "2026-11-05T09:45:00+08:00"
+  },
+  "target_stats_W": {
+    "min": 80.22492,
+    "p05": 191.422088,
+    "p50": 380.56,
+    "p95": 616.483776,
+    "p99": 702.491666,
+    "max": 783.114
+  },
+  "cross_validation": {
+    "method": "sunlight-episode-grouped-deterministic-folds",
+    "folds": 5,
+    "constant_rmse_W": 139.009343,
+    "candidate_rmse_W": {
+      "1": 131.759816,
+      "2": 130.558387,
+      "3": 128.896346
+    },
+    "selected_rmse_W": 128.896346
+  },
+  "warnings": [
+    "太阳阵功率为目标代理量，不是独立阵列功率测量",
+    "P_charge_est由母线测点差额推断，充电支路边界仍未验证",
+    "温度、太阳入射角、S3R工作点和阵列老化未显式建模"
+  ],
+  "source": {
+    "file": "satellites/SCS-01-01/out/energy_v2_result.csv",
+    "sha256": "b452443a0860ae155ceb1b2ac6f8d916b1c57ca93ce57ccbd86ac28ac23c5394"
+  },
+  "model_code": {
+    "file": "solar_power_calibration.py",
+    "sha256": "f2c6a2b0e9cc52ece5f93c30a1831182987008f869533c86a2a00903235e7522"
+  }
+}

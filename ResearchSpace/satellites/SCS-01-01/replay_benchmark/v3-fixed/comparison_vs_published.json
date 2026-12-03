@@ -1,0 +1,130 @@
+{
+  "comparison": [
+    {
+      "mode": "forcing_replay",
+      "metric": "soc_curve_mae_pp",
+      "published_v1": 0.9368112486621706,
+      "fixed_v3": 0.9368112486621706,
+      "delta": 0.0
+    },
+    {
+      "mode": "forcing_replay",
+      "metric": "soc_curve_rmse_pp",
+      "published_v1": 1.107178094835484,
+      "fixed_v3": 1.107178094835484,
+      "delta": 0.0
+    },
+    {
+      "mode": "forcing_replay",
+      "metric": "soc_curve_nrmse_pct",
+      "published_v1": 1.107178094835484,
+      "fixed_v3": 1.107178094835484,
+      "delta": 0.0
+    },
+    {
+      "mode": "forcing_replay",
+      "metric": "terminal_soc_abs_error_pp",
+      "published_v1": 1.5689871474934132,
+      "fixed_v3": 1.5689871474934132,
+      "delta": 0.0
+    },
+    {
+      "mode": "forcing_replay",
+      "metric": "minimum_soc_abs_error_pp",
+      "published_v1": 0.48369807060773945,
+      "fixed_v3": 0.48369807060773945,
+      "delta": 0.0
+    },
+    {
+      "mode": "forcing_replay",
+      "metric": "solar_power_nrmse_pct",
+      "published_v1": 0.0,
+      "fixed_v3": 0.0,
+      "delta": 0.0
+    },
+    {
+      "mode": "forcing_replay",
+      "metric": "load_power_nrmse_pct",
+      "published_v1": 11.800149308187423,
+      "fixed_v3": 11.800149308187425,
+      "delta": 1.7763568394002505e-15
+    },
+    {
+      "mode": "forcing_replay",
+      "metric": "solar_energy_abs_relative_error_pct",
+      "published_v1": 0.9515010834484654,
+      "fixed_v3": 0.9515010834484654,
+      "delta": 0.0
+    },
+    {
+      "mode": "forcing_replay",
+      "metric": "load_energy_abs_relative_error_pct",
+      "published_v1": 7.739742169079264,
+      "fixed_v3": 7.739742169079264,
+      "delta": 0.0
+    },
+    {
+      "mode": "planning_replay",
+      "metric": "soc_curve_mae_pp",
+      "published_v1": 0.8415603262787515,
+      "fixed_v3": 0.8415603262787515,
+      "delta": 0.0
+    },
+    {
+      "mode": "planning_replay",
+      "metric": "soc_curve_rmse_pp",
+      "published_v1": 1.007194939486484,
+      "fixed_v3": 1.007194939486484,
+      "delta": 0.0
+    },
+    {
+      "mode": "planning_replay",
+      "metric": "soc_curve_nrmse_pct",
+      "published_v1": 1.007194939486484,
+      "fixed_v3": 1.007194939486484,
+      "delta": 0.0
+    },
+    {
+      "mode": "planning_replay",
+      "metric": "terminal_soc_abs_error_pp",
+      "published_v1": 1.4478531084439623,
+      "fixed_v3": 1.4478531084439623,
+      "delta": 0.0
+    },
+    {
+      "mode": "planning_replay",
+      "metric": "minimum_soc_abs_error_pp",
+      "published_v1": 0.4814908832891789,
+      "fixed_v3": 0.4814908832891789,
+      "delta": 0.0
+    },
+    {
+      "mode": "planning_replay",
+      "metric": "solar_power_nrmse_pct",
+      "published_v1": 10.840764940465565,
+      "fixed_v3": 10.840764940465565,
+      "delta": 0.0
+    },
+    {
+      "mode": "planning_replay",
+      "metric": "load_power_nrmse_pct",
+      "published_v1": 11.800149308187423,
+      "fixed_v3": 11.800149308187425,
+      "delta": 1.7763568394002505e-15
+    },
+    {
+      "mode": "planning_replay",
+      "metric": "solar_energy_abs_relative_error_pct",
+      "published_v1": 5.9851325542363725,
+      "fixed_v3": 5.9851325542363725,
+      "delta": 0.0
+    },
+    {
+      "mode": "planning_replay",
+      "metric": "load_energy_abs_relative_error_pct",
+      "published_v1": 7.739742169079264,
+      "fixed_v3": 7.739742169079264,
+      "delta": 0.0
+    }
+  ]
+}

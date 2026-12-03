@@ -1,0 +1,309 @@
+{
+  "schema_version": "2.0-advanced",
+  "satellite_id": "SCS-01-01",
+  "status": "completed_with_warnings",
+  "timezone": "Asia/Shanghai",
+  "provenance": {
+    "model_file": "/data/wuyangjun/PBE/ResearchSpace/satellites/SCS-01-01/power_model/unit_power_models.json",
+    "model_file_sha256": "aa38a9f2d35158f613ed98e760f0199d19cb4ccbf7ca301770c5877b6b6f5504",
+    "request_file": "/data/wuyangjun/PBE/ResearchSpace/satellites/SCS-01-01/advanced_forecast/example_advanced_input.json",
+    "request_file_sha256": "21ac3e2a36b6de0dab5e130e08e5a0910743ed47c49d554015a5edea49a0fe50",
+    "model_code_sha256": "6f1ac16f27aff426987d84bd4bcd34ba980128f9fb1e8199d9c42f7632ff289c",
+    "orbit_solar_config": "/data/wuyangjun/PBE/ResearchSpace/satellites/SCS-01-01/advanced_forecast/synthetic_orbit_solar.json",
+    "orbit_solar_config_sha256": "1095d9317943ba590f60b869f5a1e20b04943692c71684316c2ef9d31f1aa968",
+    "advanced_forecast_code_sha256": "f82728ad7090a4b4674011ee640e46dea14554ea5c7bc3a88b7e99c1eeb38eb3",
+    "unit_power_model_runtime_code_sha256": "01ecc99369925a791e8f5a9ae482f17753a737133c28cb3117fe0fef08b7a912",
+    "orbital_solar_power_code_sha256": "7b72ef03773822101eb79492926dc7fcf9b3ad2b876fb572ae52d19dea59d8ee",
+    "calibration_source_file": null,
+    "calibration_source_file_sha256": null
+  },
+  "window": {
+    "start": "2026-11-18T14:00:00+08:00",
+    "end": "2026-11-18T15:10:00+08:00",
+    "duration_hours": 1.166667,
+    "step_seconds_max": 60
+  },
+  "initial_state": {
+    "time": "2026-11-18T14:00:00+08:00",
+    "soc": 0.72,
+    "soc_source": "current_state_battery_soc",
+    "battery_voltage_V": 27.0,
+    "remaining_Ah": 46.8,
+    "remaining_energy_nominal_kWh": 1.3104
+  },
+  "target_end_state": {
+    "time": "2026-11-18T15:10:00+08:00",
+    "soc": 0.796162,
+    "remaining_Ah": 51.750531,
+    "remaining_energy_nominal_kWh": 1.449015,
+    "available_to_soc_floor_Ah": 48.500531,
+    "available_to_soc_floor_nominal_kWh": 1.358015,
+    "battery_voltage_from_v_soc_V": 27.573134,
+    "soc_half_spread_from_power_models": 0.000243
+  },
+  "minimum_state": {
+    "soc": 0.652164,
+    "time": "2026-11-18T14:31:00+08:00",
+    "remaining_Ah": 42.390681,
+    "available_to_soc_floor_Ah": 39.14066,
+    "available_to_soc_floor_nominal_kWh": 1.0959384799999998,
+    "sun_illumination_fraction": 0.0,
+    "lighting_phase": "eclipse"
+  },
+  "energy": {
+    "solar_to_bus_kWh": 0.419125,
+    "solar_to_bus_accepted_kWh": 0.419125,
+    "solar_curtailed_kWh": 0.0,
+    "load_kWh": 0.268701,
+    "battery_charge_bus_kWh": 0.270181,
+    "battery_discharge_stored_kWh": 0.123461,
+    "unserved_energy_at_floor_kWh": 0.0,
+    "model_power_empirical_spread_kWh": 0.000442,
+    "unit_energy_kWh": {
+      "compute_nx1_f": 0.005124,
+      "router_main": 0.008028,
+      "laser_processor_1": 0.053455,
+      "science_payload": 0.002808
+    },
+    "unit_model_power_empirical_spread_kWh": {
+      "compute_nx1_f": 6e-05,
+      "router_main": 0.000131,
+      "laser_processor_1": 0.000407,
+      "science_payload": 9.7e-05
+    },
+    "solar_array_dc_mpp_kWh": 0.459277,
+    "solar_array_bus_available_kWh": 0.419125,
+    "battery_charge_to_storage_kWh": 0.262076,
+    "battery_discharge_to_bus_kWh": 0.119757,
+    "battery_net_storage_change_kWh": 0.138615,
+    "shadow_load_kWh": 0.122317,
+    "sunlit_load_kWh": 0.146384
+  },
+  "limits": {
+    "floor_limited_seconds": 0.0,
+    "ceiling_limited_seconds": 0.0
+  },
+  "assumptions": {
+    "battery_capacity_Ah": 65.0,
+    "nominal_voltage_V": 28.0,
+    "nominal_energy_kWh": 1.82,
+    "eta_charge": 0.97,
+    "eta_discharge": 0.97,
+    "soc_floor": 0.05,
+    "battery_energy_basis": "rated capacity x nominal voltage; SOC is coulomb/energy bookkeeping"
+  },
+  "warnings": [
+    "背景负载按 time 时刻的遥测快照保持恒定；未列入任务的热控等负载变化未单独建模",
+    "未来光照由轨道/太阳几何自动计算，未使用当前遥测相位外推",
+    "半影按整阵均匀光照分数缩放；未建模电池片级遮挡和旁路二极管",
+    "太阳阵效率链为配置参数；定轨/光照/阵列参数仍需设计或在轨标定"
+  ],
+  "evidence": {
+    "power_model_status": "data-fitted minute proxies",
+    "battery_model_status": "rated-capacity x nominal-voltage bookkeeping with configured charge/discharge efficiency, SOC floor and ceiling limits; not an independent in-orbit SOC validation",
+    "solar_input_status": "太阳阵功率模块: orbital_physical_auto_phase",
+    "solar_bus_power_constraint": "unconstrained",
+    "background_load_status": "由精确分钟遥测的总负载减去任务单机当前功率推导",
+    "not_modeled": [
+      "charge/discharge hysteresis and rate dependence",
+      "measurement-boundary overlap among unit power branches",
+      "Earth oblateness, drag, third-body perturbation and manoeuvre dynamics",
+      "atmospheric refraction, limb darkening and finite solar-disc detail",
+      "spatially resolved cell-level partial shadowing and bypass diodes",
+      "dynamic MPPT I-V curve, converter transients and S3R operating point",
+      "temperature-dependent battery capacity, hysteresis, rate effects and SOH",
+      "unlisted background-load changes; background load is constant at snapshot"
+    ],
+    "orbit_input_status": "configuration-driven two-body Keplerian planning propagation; no operational ephemeris or manoeuvre model",
+    "solar_geometry_status": "analytic low-precision Sun direction or configured fixed Sun vector; Earth conical umbra/penumbra approximated by angular disc overlap",
+    "solar_array_model_status": "config-driven irradiance x incidence x area x efficiency and loss factors at an ideal MPP; not a flight-qualified array model",
+    "solar_array_calibration_status": "mode=none, factor=1.0",
+    "phase_source_status": "automatic future sunlight/eclipse geometry; current telemetry phase is retained as context only"
+  },
+  "input_contract": {
+    "schema_version": "1.0",
+    "user_inputs": [
+      "current_state",
+      "prediction.end",
+      "prediction.step_seconds",
+      "prediction.tasks",
+      "orbit_solar_config",
+      "unit_power_model",
+      "battery_and_v_soc_config"
+    ],
+    "phase_source": "automatic conical umbra/penumbra geometry",
+    "phase_segments_user_supplied": false,
+    "task_semantics": "run_mode applies on [start,end); after_mode applies from end until the next task for that unit or prediction end; omitted after_mode restores the current-state unit power",
+    "time_semantics": "timezone-aware start-inclusive/end-exclusive window; minute-aligned inputs and 60-second-multiple output steps"
+  },
+  "derived_state": {
+    "snapshot_time": "2026-11-18T14:00:00+08:00",
+    "battery_voltage_V": 27.0,
+    "bus_voltage_V": 28.0,
+    "total_load_W": 220.0,
+    "phase": "阳照区",
+    "battery_soc_input": 0.72,
+    "current_task_unit_power_W": {
+      "compute_nx1_f": 0.278,
+      "science_payload": 2.3115,
+      "router_main": 0.278,
+      "laser_processor_1": 46.3148
+    },
+    "background_load_W": 170.8177,
+    "solar_source": "orbital_physical_auto_phase",
+    "solar_bus_transfer_efficiency": null,
+    "solar_load_following_charge_margin_W": null,
+    "solar_provider_file": "/data/wuyangjun/PBE/ResearchSpace/satellites/SCS-01-01/advanced_forecast/synthetic_orbit_solar.json",
+    "solar_provider_file_sha256": "1095d9317943ba590f60b869f5a1e20b04943692c71684316c2ef9d31f1aa968",
+    "phase_segments": [
+      {
+        "start": "2026-11-18T14:00:00+08:00",
+        "end": "2026-11-18T14:31:29.500000+08:00",
+        "phase": "umbra"
+      },
+      {
+        "start": "2026-11-18T14:31:29.500000+08:00",
+        "end": "2026-11-18T14:31:39.500000+08:00",
+        "phase": "penumbra"
+      },
+      {
+        "start": "2026-11-18T14:31:39.500000+08:00",
+        "end": "2026-11-18T15:10:00+08:00",
+        "phase": "sun"
+      }
+    ],
+    "automatic_phase": true,
+    "future_phase_source": "orbital_solar_power automatic geometry",
+    "current_telemetry_phase_used": false
+  },
+  "snapshot": {
+    "provider": "StaticCurrentStateProvider",
+    "source": "advanced_request.current_state",
+    "selected_time": "2026-11-18T14:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "telemetry_phase_used_for_future_geometry": false,
+    "input_provenance": {
+      "type": "synthetic_current_state_for_example",
+      "note": "当前状态为样例固定值，不来自实时遥测；未来光照不读取该相位。"
+    }
+  },
+  "model_version": "PBE-advanced-energy-1.0",
+  "phase_summary": {
+    "duration": {
+      "penumbra": {
+        "seconds": 10.0,
+        "minutes": 0.166667
+      },
+      "sun": {
+        "seconds": 2300.5,
+        "minutes": 38.341667
+      },
+      "umbra": {
+        "seconds": 1889.5,
+        "minutes": 31.491667
+      }
+    },
+    "transition_count": 2,
+    "shadow_model": "angular_disc_overlap_conical",
+    "shadow_model_limits": "angular disc overlap with uniform whole-array penumbra scaling; no limb darkening, refraction or cell-level shadow map"
+  },
+  "orbit_summary": {
+    "frame": "ECI_J2000_APPROX",
+    "orbit_type": "keplerian",
+    "orbit_period_s": 5926.379071,
+    "sun_model": "analytic_low_precision",
+    "attitude_mode": "sun_tracking",
+    "phase_transitions": [
+      {
+        "time": "2026-11-18T14:31:29.500000+08:00",
+        "from": "umbra",
+        "to": "penumbra",
+        "resolution_seconds": 1.0,
+        "search_bracket_start": "2026-11-18T14:31:29+08:00",
+        "search_bracket_end": "2026-11-18T14:31:30+08:00"
+      },
+      {
+        "time": "2026-11-18T14:31:39.500000+08:00",
+        "from": "penumbra",
+        "to": "sun",
+        "resolution_seconds": 1.0,
+        "search_bracket_start": "2026-11-18T14:31:39+08:00",
+        "search_bracket_end": "2026-11-18T14:31:40+08:00"
+      }
+    ],
+    "array_count": 1,
+    "array_total_area_m2": 2.2,
+    "solar_arrays": [
+      {
+        "id": "synthetic_main_array",
+        "area_m2": 2.2,
+        "cell_efficiency": 0.3,
+        "packing_factor": 0.9,
+        "optical_transmission": 0.95,
+        "mismatch_factor": 0.98,
+        "temperature_factor": 0.95,
+        "degradation_factor": 0.98,
+        "mppt_efficiency": 0.96,
+        "wiring_efficiency": 0.98,
+        "bus_transfer_efficiency": 0.97
+      }
+    ],
+    "calibration": {
+      "mode": "none",
+      "factor": 1.0,
+      "source_file": null,
+      "source_file_sha256": null
+    }
+  },
+  "curves": {
+    "battery_capacity": {
+      "soc": [
+        "soc_start",
+        "soc_end"
+      ],
+      "remaining_Ah": [
+        "remaining_start_Ah",
+        "remaining_end_Ah"
+      ],
+      "remaining_nominal_kWh": [
+        "remaining_start_nominal_kWh",
+        "remaining_end_nominal_kWh"
+      ]
+    },
+    "available_energy": {
+      "battery_to_soc_floor_Ah": [
+        "available_to_soc_floor_start_Ah",
+        "available_to_soc_floor_end_Ah"
+      ],
+      "battery_to_soc_floor_nominal_kWh": [
+        "available_to_soc_floor_start_nominal_kWh",
+        "available_to_soc_floor_end_nominal_kWh"
+      ],
+      "per_step_supply": [
+        "solar_to_load_energy_step_kWh",
+        "battery_to_load_energy_step_kWh",
+        "bus_supply_capability_step_kWh"
+      ]
+    },
+    "unit_power": {
+      "compute_nx1_f": "unit_power_compute_nx1_f_W",
+      "laser_processor_1": "unit_power_laser_processor_1_W",
+      "router_main": "unit_power_router_main_W",
+      "science_payload": "unit_power_science_payload_W"
+    }
+  },
+  "power_path_contract": {
+    "solar_array_dc_mpp_power_W": "array terminal ideal MPP before converter losses",
+    "solar_array_bus_available_power_W": "ideal MPP after configured efficiency chain, before bus policy",
+    "solar_power_W": "power accepted toward bus/load after load-following cap if configured",
+    "battery_charge_input_bus_W": "bus-side charge input before charge efficiency",
+    "battery_charge_to_storage_W": "storage-side accepted charge after charge efficiency",
+    "battery_discharge_from_storage_W": "storage-side decrease before discharge efficiency",
+    "battery_discharge_to_bus_W": "bus-side discharge contribution after discharge efficiency"
+  },
+  "outputs": {
+    "timeline_csv": "/data/wuyangjun/PBE/ResearchSpace/satellites/SCS-01-01/advanced_forecast/example_output_fixed/advanced_forecast_timeline.csv",
+    "summary_json": "/data/wuyangjun/PBE/ResearchSpace/satellites/SCS-01-01/advanced_forecast/example_output_fixed/advanced_forecast_summary.json",
+    "curves_html": "/data/wuyangjun/PBE/ResearchSpace/satellites/SCS-01-01/advanced_forecast/example_output_fixed/advanced_forecast_curves.html"
+  }
+}

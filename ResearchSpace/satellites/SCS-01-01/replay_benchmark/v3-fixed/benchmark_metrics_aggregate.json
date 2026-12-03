@@ -1,0 +1,2488 @@
+{
+  "forcing_replay": {
+    "core": {
+      "mode": "forcing_replay",
+      "n_cases": 82,
+      "effective_dates": 63,
+      "case_ids": [
+        "CORE-S001",
+        "CORE-S002",
+        "CORE-S003",
+        "CORE-S004",
+        "CORE-S005",
+        "CORE-S006",
+        "CORE-S007",
+        "CORE-S008",
+        "CORE-S009",
+        "CORE-S010",
+        "CORE-S011",
+        "CORE-S012",
+        "CORE-S013",
+        "CORE-S014",
+        "CORE-S015",
+        "CORE-S016",
+        "CORE-S017",
+        "CORE-S018",
+        "CORE-S019",
+        "CORE-S020",
+        "CORE-S021",
+        "CORE-S022",
+        "CORE-S023",
+        "CORE-S024",
+        "CORE-S025",
+        "CORE-S026",
+        "CORE-S027",
+        "CORE-S028",
+        "CORE-S029",
+        "CORE-S030",
+        "CORE-S031",
+        "CORE-S032",
+        "CORE-S033",
+        "CORE-S034",
+        "CORE-S035",
+        "CORE-S036",
+        "CORE-S037",
+        "CORE-S038",
+        "CORE-S039",
+        "CORE-S040",
+        "CORE-S041",
+        "CORE-S042",
+        "CORE-S043",
+        "CORE-S044",
+        "CORE-S045",
+        "CORE-S046",
+        "CORE-S047",
+        "CORE-S048",
+        "CORE-S049",
+        "CORE-S050",
+        "CORE-S051",
+        "CORE-S052",
+        "CORE-S053",
+        "CORE-S054",
+        "CORE-S055",
+        "CORE-S056",
+        "CORE-S057",
+        "CORE-S058",
+        "CORE-S059",
+        "CORE-S060",
+        "CORE-S061",
+        "CORE-S062",
+        "CORE-S063",
+        "CORE-S064",
+        "CORE-S065",
+        "CORE-S066",
+        "CORE-S067",
+        "CORE-S068",
+        "CORE-S069",
+        "CORE-S070",
+        "CORE-S071",
+        "CORE-S072",
+        "CORE-S073",
+        "CORE-S074",
+        "CORE-S075",
+        "CORE-S076",
+        "CORE-S077",
+        "CORE-S078",
+        "CORE-S079",
+        "CORE-S080",
+        "CORE-S081",
+        "CORE-S082"
+      ],
+      "aligned_state_samples": 811,
+      "aligned_power_samples": 729,
+      "dropped_state_samples": 0,
+      "dropped_power_samples": 0,
+      "metrics": {
+        "soc_curve_mae_pp": 0.9368112486621706,
+        "soc_curve_rmse_pp": 1.107178094835484,
+        "soc_curve_p95_abs_error_pp": 1.755023395162584,
+        "soc_curve_max_abs_error_pp": 1.8551552030792742,
+        "soc_curve_nrmse_pct": 1.107178094835484,
+        "terminal_soc_abs_error_pp": 1.5689871474934132,
+        "minimum_soc_abs_error_pp": 0.48369807060773945,
+        "available_energy_curve_rmse_kWh": 0.02015064132600586,
+        "available_energy_curve_nrmse_pct": 1.1071780948354866,
+        "solar_power_rmse_W": 0.0,
+        "solar_power_nrmse_pct": 0.0,
+        "load_power_rmse_W": 23.844346016900506,
+        "load_power_nrmse_pct": 11.800149308187425,
+        "battery_charge_power_rmse_W": 18.278032460358826,
+        "battery_discharge_power_rmse_W": 5.8698342693446905,
+        "solar_energy_abs_relative_error_pct": 0.9515010834484654,
+        "load_energy_abs_relative_error_pct": 7.739742169079264,
+        "task_unit_power_nrmse_mean_pct": 16.619918834692886,
+        "solar_array_available_power_predicted_mean_W": 318.946685191655,
+        "solar_array_available_power_observed_mean_W": 318.7155727865091,
+        "solar_array_available_power_rmse_W": 0.0,
+        "solar_array_available_power_nrmse_pct": 0.0,
+        "solar_array_available_power_terminal_predicted_W": 299.5096839847884,
+        "solar_array_available_power_terminal_observed_W": 299.5096839847884,
+        "solar_array_available_power_terminal_abs_error_W": 0.0,
+        "solar_array_available_energy_predicted_kWh": 0.04654912261586862,
+        "solar_array_available_energy_observed_kWh": 0.04654912261586862,
+        "solar_array_available_energy_abs_relative_error_pct": 0.0,
+        "battery_available_energy_terminal_predicted_kWh": 1.5218810497314625,
+        "battery_available_energy_terminal_observed_kWh": 1.5009281375661379,
+        "battery_available_energy_terminal_abs_error_kWh": 0.028555566084380153,
+        "battery_available_energy_min_predicted_kWh": 1.498384057448664,
+        "battery_available_energy_min_observed_kWh": 1.489580752716455,
+        "battery_available_energy_curve_rmse_kWh": 0.02015064132600586,
+        "battery_available_energy_curve_nrmse_pct": 1.1071780948354866,
+        "battery_available_Ah_terminal_predicted": 54.35289463326651,
+        "battery_available_Ah_terminal_observed": 53.60457634164778,
+        "battery_available_Ah_terminal_abs_error": 1.019841645870717
+      },
+      "metric_detail": {
+        "soc_curve_mae_pp": {
+          "date_equal_mean": 0.9368112486621706,
+          "window_mean": 1.0014908514109606,
+          "window_median": 0.909842739962818,
+          "window_p95": 2.0453850981125203,
+          "window_max": 2.6498625418109767,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.9368112486621706,
+            "lower": 0.856322886867151,
+            "upper": 1.0279247346860312,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "soc_curve_rmse_pp": {
+          "date_equal_mean": 1.107178094835484,
+          "window_mean": 1.1876653219754716,
+          "window_median": 1.0646811550868915,
+          "window_p95": 2.633106574264297,
+          "window_max": 2.9054062552724775,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.107178094835484,
+            "lower": 1.0137779962039417,
+            "upper": 1.2127409263648814,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "soc_curve_p95_abs_error_pp": {
+          "date_equal_mean": 1.755023395162584,
+          "window_mean": 1.8908573257354124,
+          "window_median": 1.6965388028388262,
+          "window_p95": 4.235924413227043,
+          "window_max": 5.408133414933436,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.755023395162584,
+            "lower": 1.6064492881213033,
+            "upper": 1.9235159100841626,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "soc_curve_max_abs_error_pp": {
+          "date_equal_mean": 1.8551552030792742,
+          "window_mean": 2.0081705715039857,
+          "window_median": 1.7756584177454293,
+          "window_p95": 4.353157579648247,
+          "window_max": 6.675582554104076,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.8551552030792742,
+            "lower": 1.6921509740715273,
+            "upper": 2.0424497842138867,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "soc_curve_nrmse_pct": {
+          "date_equal_mean": 1.107178094835484,
+          "window_mean": 1.1876653219754716,
+          "window_median": 1.0646811550868915,
+          "window_p95": 2.633106574264297,
+          "window_max": 2.9054062552724775,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.107178094835484,
+            "lower": 1.0137779962039417,
+            "upper": 1.2127409263648814,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "terminal_soc_abs_error_pp": {
+          "date_equal_mean": 1.5689871474934132,
+          "window_mean": 1.7191124280158872,
+          "window_median": 1.5388221577231465,
+          "window_p95": 4.159389417569761,
+          "window_max": 6.675582554104076,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.5689871474934132,
+            "lower": 1.3727633820109997,
+            "upper": 1.7827420549464634,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "minimum_soc_abs_error_pp": {
+          "date_equal_mean": 0.48369807060773945,
+          "window_mean": 0.5692148821757509,
+          "window_median": 2.0634920616657837e-05,
+          "window_p95": 3.07366172247713,
+          "window_max": 4.242630754125576,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.48369807060773945,
+            "lower": 0.26897844423894757,
+            "upper": 0.7269148310173273,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "available_energy_curve_rmse_kWh": {
+          "date_equal_mean": 0.02015064132600586,
+          "window_mean": 0.021615508859953628,
+          "window_median": 0.019377197022581512,
+          "window_p95": 0.04792253965161022,
+          "window_max": 0.052878393845959076,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.02015064132600586,
+            "lower": 0.018450759530911805,
+            "upper": 0.022071884859840893,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "available_energy_curve_nrmse_pct": {
+          "date_equal_mean": 1.1071780948354866,
+          "window_mean": 1.187665321975474,
+          "window_median": 1.0646811550868962,
+          "window_p95": 2.6331065742642976,
+          "window_max": 2.9054062552724766,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.1071780948354866,
+            "lower": 1.013777996203945,
+            "upper": 1.2127409263648843,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_power_rmse_W": {
+          "date_equal_mean": 0.0,
+          "window_mean": 0.0,
+          "window_median": 0.0,
+          "window_p95": 0.0,
+          "window_max": 0.0,
+          "n_windows": 63,
+          "n_dates": 51,
+          "date_cluster_bootstrap": {
+            "mean": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 51
+          }
+        },
+        "solar_power_nrmse_pct": {
+          "date_equal_mean": 0.0,
+          "window_mean": 0.0,
+          "window_median": 0.0,
+          "window_p95": 0.0,
+          "window_max": 0.0,
+          "n_windows": 63,
+          "n_dates": 51,
+          "date_cluster_bootstrap": {
+            "mean": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 51
+          }
+        },
+        "load_power_rmse_W": {
+          "date_equal_mean": 23.844346016900506,
+          "window_mean": 26.08351965435402,
+          "window_median": 19.359291267148183,
+          "window_p95": 70.33636228255047,
+          "window_max": 179.9297539192464,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 23.844346016900506,
+            "lower": 20.23871423935268,
+            "upper": 27.99398498045492,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "load_power_nrmse_pct": {
+          "date_equal_mean": 11.800149308187425,
+          "window_mean": 12.382952141231948,
+          "window_median": 9.04946840005835,
+          "window_p95": 29.686556444402875,
+          "window_max": 77.5030498617771,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 11.800149308187425,
+            "lower": 9.623705986682038,
+            "upper": 14.459949074237624,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_charge_power_rmse_W": {
+          "date_equal_mean": 18.278032460358826,
+          "window_mean": 19.097379558639325,
+          "window_median": 15.002310130224462,
+          "window_p95": 64.9495612418364,
+          "window_max": 95.1611162348065,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 18.278032460358826,
+            "lower": 14.323748508692848,
+            "upper": 22.712029245812907,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_discharge_power_rmse_W": {
+          "date_equal_mean": 5.8698342693446905,
+          "window_mean": 7.8822579315745065,
+          "window_median": 0.0,
+          "window_p95": 28.36593904924823,
+          "window_max": 167.69497866669465,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 5.8698342693446905,
+            "lower": 3.3819136130394214,
+            "upper": 8.542305940956636,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_energy_abs_relative_error_pct": {
+          "date_equal_mean": 0.9515010834484654,
+          "window_mean": 0.9347187875428372,
+          "window_median": 0.8339488907095102,
+          "window_p95": 1.7848454402657787,
+          "window_max": 2.216112029900632,
+          "n_windows": 60,
+          "n_dates": 51,
+          "date_cluster_bootstrap": {
+            "mean": 0.9515010834484654,
+            "lower": 0.84823331296234,
+            "upper": 1.0629150031058927,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 51
+          }
+        },
+        "load_energy_abs_relative_error_pct": {
+          "date_equal_mean": 7.739742169079264,
+          "window_mean": 8.60576279511329,
+          "window_median": 6.152900599278632,
+          "window_p95": 23.02573830789848,
+          "window_max": 74.59220518363041,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 7.739742169079264,
+            "lower": 5.93448360065398,
+            "upper": 10.109268261078821,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "task_unit_power_nrmse_mean_pct": {
+          "date_equal_mean": 16.619918834692886,
+          "window_mean": 17.091536566368806,
+          "window_median": 14.351830405359653,
+          "window_p95": 39.42852055553742,
+          "window_max": 97.29129484550771,
+          "n_windows": 68,
+          "n_dates": 56,
+          "date_cluster_bootstrap": {
+            "mean": 16.619918834692886,
+            "lower": 13.777991615784908,
+            "upper": 20.38903692892567,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 56
+          }
+        },
+        "solar_array_available_power_predicted_mean_W": {
+          "date_equal_mean": 318.946685191655,
+          "window_mean": 312.9275654349395,
+          "window_median": 404.88049777777775,
+          "window_p95": 500.0630758402502,
+          "window_max": 597.05072825,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 318.946685191655,
+            "lower": 276.41502158421133,
+            "upper": 357.1954685059433,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_power_observed_mean_W": {
+          "date_equal_mean": 318.7155727865091,
+          "window_mean": 312.2173175557105,
+          "window_median": 404.88049777777775,
+          "window_p95": 500.0630758402502,
+          "window_max": 597.05072825,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 318.7155727865091,
+            "lower": 276.2543317969946,
+            "upper": 356.77984735426526,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_power_rmse_W": {
+          "date_equal_mean": 0.0,
+          "window_mean": 0.0,
+          "window_median": 0.0,
+          "window_p95": 0.0,
+          "window_max": 0.0,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_power_nrmse_pct": {
+          "date_equal_mean": 0.0,
+          "window_mean": 0.0,
+          "window_median": 0.0,
+          "window_p95": 0.0,
+          "window_max": 0.0,
+          "n_windows": 63,
+          "n_dates": 51,
+          "date_cluster_bootstrap": {
+            "mean": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 51
+          }
+        },
+        "solar_array_available_power_terminal_predicted_W": {
+          "date_equal_mean": 299.5096839847884,
+          "window_mean": 306.560274105,
+          "window_median": 381.0144,
+          "window_p95": 532.1184678120002,
+          "window_max": 594.6696,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 299.5096839847884,
+            "lower": 260.1163871083188,
+            "upper": 336.6956181022122,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_power_terminal_observed_W": {
+          "date_equal_mean": 299.5096839847884,
+          "window_mean": 306.560274105,
+          "window_median": 381.0144,
+          "window_p95": 532.1184678120002,
+          "window_max": 594.6696,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 299.5096839847884,
+            "lower": 260.1163871083188,
+            "upper": 336.6956181022122,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_power_terminal_abs_error_W": {
+          "date_equal_mean": 0.0,
+          "window_mean": 0.0,
+          "window_median": 0.0,
+          "window_p95": 0.0,
+          "window_max": 0.0,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_energy_predicted_kWh": {
+          "date_equal_mean": 0.04654912261586862,
+          "window_mean": 0.045783597725382125,
+          "window_median": 0.054210748333333336,
+          "window_p95": 0.07650441463333334,
+          "window_max": 0.099476256056,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.04654912261586862,
+            "lower": 0.04026595639187355,
+            "upper": 0.05250951808088532,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_energy_observed_kWh": {
+          "date_equal_mean": 0.04654912261586862,
+          "window_mean": 0.045783597725382125,
+          "window_median": 0.054210748333333336,
+          "window_p95": 0.07650441463333334,
+          "window_max": 0.099476256056,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.04654912261586862,
+            "lower": 0.04026595639187355,
+            "upper": 0.05250951808088532,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_energy_abs_relative_error_pct": {
+          "date_equal_mean": 0.0,
+          "window_mean": 0.0,
+          "window_median": 0.0,
+          "window_p95": 0.0,
+          "window_max": 0.0,
+          "n_windows": 63,
+          "n_dates": 51,
+          "date_cluster_bootstrap": {
+            "mean": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 51
+          }
+        },
+        "battery_available_energy_terminal_predicted_kWh": {
+          "date_equal_mean": 1.5218810497314625,
+          "window_mean": 1.5092401145666712,
+          "window_median": 1.5626314804461114,
+          "window_p95": 1.5782712990412322,
+          "window_max": 1.60743421040963,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.5218810497314625,
+            "lower": 1.5040469625764146,
+            "upper": 1.5383112701434443,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_terminal_observed_kWh": {
+          "date_equal_mean": 1.5009281375661379,
+          "window_mean": 1.490781687895212,
+          "window_median": 1.5354444444444446,
+          "window_p95": 1.573962962962963,
+          "window_max": 1.573962962962963,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.5009281375661379,
+            "lower": 1.4805548310405645,
+            "upper": 1.519372144356261,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_terminal_abs_error_kWh": {
+          "date_equal_mean": 0.028555566084380153,
+          "window_mean": 0.03128784618988919,
+          "window_median": 0.02800656327056128,
+          "window_p95": 0.0757008873997696,
+          "window_max": 0.12149560248469427,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.028555566084380153,
+            "lower": 0.02498429355260024,
+            "upper": 0.03244590540002566,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_min_predicted_kWh": {
+          "date_equal_mean": 1.498384057448664,
+          "window_mean": 1.4861203052199885,
+          "window_median": 1.53544482,
+          "window_p95": 1.53544482,
+          "window_max": 1.5739633,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.498384057448664,
+            "lower": 1.4833219482629816,
+            "upper": 1.5120791846505262,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_min_observed_kWh": {
+          "date_equal_mean": 1.489580752716455,
+          "window_mean": 1.4757605950689967,
+          "window_median": 1.5354444444444446,
+          "window_p95": 1.5354444444444446,
+          "window_max": 1.573962962962963,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.489580752716455,
+            "lower": 1.470750652040382,
+            "upper": 1.5065898911295847,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_curve_rmse_kWh": {
+          "date_equal_mean": 0.02015064132600586,
+          "window_mean": 0.021615508859953628,
+          "window_median": 0.019377197022581512,
+          "window_p95": 0.04792253965161022,
+          "window_max": 0.052878393845959076,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.02015064132600586,
+            "lower": 0.018450759530911805,
+            "upper": 0.022071884859840893,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_curve_nrmse_pct": {
+          "date_equal_mean": 1.1071780948354866,
+          "window_mean": 1.187665321975474,
+          "window_median": 1.0646811550868962,
+          "window_p95": 2.6331065742642976,
+          "window_max": 2.9054062552724766,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.1071780948354866,
+            "lower": 1.013777996203945,
+            "upper": 1.2127409263648843,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_Ah_terminal_predicted": {
+          "date_equal_mean": 54.35289463326651,
+          "window_mean": 53.9014326630954,
+          "window_median": 55.80826715878969,
+          "window_p95": 56.366832108615434,
+          "window_max": 57.408364657486786,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 54.35289463326651,
+            "lower": 53.71596294915765,
+            "upper": 54.939688219408715,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_Ah_terminal_observed": {
+          "date_equal_mean": 53.60457634164778,
+          "window_mean": 53.2422031391147,
+          "window_median": 54.837301587301596,
+          "window_p95": 56.21296296296296,
+          "window_max": 56.21296296296296,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 53.60457634164778,
+            "lower": 52.87695825144874,
+            "upper": 54.263290869866466,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_Ah_terminal_abs_error": {
+          "date_equal_mean": 1.019841645870717,
+          "window_mean": 1.117423078210326,
+          "window_median": 1.000234402520043,
+          "window_p95": 2.703603121420345,
+          "window_max": 4.339128660167653,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.019841645870717,
+            "lower": 0.8922961983071486,
+            "upper": 1.1587823357152005,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        }
+      },
+      "convergence_vector": {
+        "soc_curve_nrmse_pct": 1.107178094835484,
+        "terminal_soc_abs_error_pp": 1.5689871474934132,
+        "minimum_soc_abs_error_pp": 0.48369807060773945
+      }
+    },
+    "sliding": {
+      "mode": "forcing_replay",
+      "n_windows": 1166,
+      "n_dates": 63,
+      "n_segments": 82,
+      "independent_samples": false,
+      "confidence_interval_reported": false,
+      "ci_reason": "sliding windows overlap; dates are covered multiple times",
+      "coverage": {
+        "horizons": {
+          "3": 567,
+          "5": 403,
+          "8": 160,
+          "10": 36
+        },
+        "phase": {
+          "eclipse": 320,
+          "mixed": 16,
+          "sun": 830
+        },
+        "load": {
+          "high": 387,
+          "low": 315,
+          "medium": 464
+        },
+        "task_change": {
+          "multi_transition": 181,
+          "quiet": 585,
+          "single_transition": 400
+        },
+        "seasons": {
+          "SON": 1166
+        }
+      },
+      "metrics": {
+        "soc_curve_mae_pp": {
+          "mean": 0.6093295231007924,
+          "median": 0.47356063991656294,
+          "p95": 1.5102889045447703,
+          "min": 0.11399137589215014,
+          "max": 4.708739181167598,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "soc_curve_rmse_pp": {
+          "mean": 0.7563032581734651,
+          "median": 0.5753320601289335,
+          "p95": 1.84818055345787,
+          "min": 0.13629463738740896,
+          "max": 6.009164790232157,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "soc_curve_p95_abs_error_pp": {
+          "mean": 1.1689419331722963,
+          "median": 0.8951623630983003,
+          "p95": 2.506728342176138,
+          "min": 0.19450294550810318,
+          "max": 9.107231396406684,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "soc_curve_max_abs_error_pp": {
+          "mean": 1.2357029502427612,
+          "median": 0.941753600000006,
+          "p95": 2.589484995531377,
+          "min": 0.2020054945054972,
+          "max": 9.58702520156497,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "soc_curve_nrmse_pct": {
+          "mean": 0.7563032581734651,
+          "median": 0.5753320601289335,
+          "p95": 1.84818055345787,
+          "min": 0.13629463738740896,
+          "max": 6.009164790232157,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "terminal_soc_abs_error_pp": {
+          "mean": 1.133133143537426,
+          "median": 0.9082449500000034,
+          "p95": 2.4525574075123098,
+          "min": 0.0025011019899157105,
+          "max": 9.58702520156497,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "minimum_soc_abs_error_pp": {
+          "mean": 0.4095209381553475,
+          "median": 2.0634920616657837e-05,
+          "p95": 2.101930708180694,
+          "min": 1.5873015901668452e-06,
+          "max": 4.252499729365655,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "available_energy_curve_rmse_kWh": {
+          "mean": 0.013764719298757108,
+          "median": 0.0104710434943467,
+          "p95": 0.03363688607293325,
+          "min": 0.0024805624004508803,
+          "max": 0.10936679918222525,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "available_energy_curve_nrmse_pct": {
+          "mean": 0.7563032581734676,
+          "median": 0.5753320601289396,
+          "p95": 1.8481805534578704,
+          "min": 0.136294637387411,
+          "max": 6.009164790232156,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_power_rmse_W": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_windows": 840,
+          "n_dates": 51
+        },
+        "solar_power_nrmse_pct": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_windows": 840,
+          "n_dates": 51
+        },
+        "load_power_rmse_W": {
+          "mean": 17.581416757383714,
+          "median": 12.83313157477092,
+          "p95": 54.8771003434272,
+          "min": 0.9178604386162981,
+          "max": 187.48868589205313,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "load_power_nrmse_pct": {
+          "mean": 8.558314395903391,
+          "median": 6.011952771443184,
+          "p95": 25.245447312045712,
+          "min": 0.5351025107689258,
+          "max": 101.81529794113806,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_charge_power_rmse_W": {
+          "mean": 12.852949190246223,
+          "median": 9.962790138336159,
+          "p95": 53.348496215089455,
+          "min": 0.0,
+          "max": 116.68474679329934,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_discharge_power_rmse_W": {
+          "mean": 4.853198103280417,
+          "median": 0.0,
+          "p95": 20.532784955312344,
+          "min": 0.0,
+          "max": 187.48868589205313,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_energy_abs_relative_error_pct": {
+          "mean": 0.9990261722354807,
+          "median": 0.8441648011883738,
+          "p95": 2.653892731878217,
+          "min": 0.0012681499020294246,
+          "max": 4.837243265635176,
+          "n_windows": 830,
+          "n_dates": 51
+        },
+        "load_energy_abs_relative_error_pct": {
+          "mean": 7.087247788772288,
+          "median": 4.5245055580752895,
+          "p95": 23.167734876849146,
+          "min": 0.00436814121735728,
+          "max": 105.14173803716788,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "task_unit_power_nrmse_mean_pct": {
+          "mean": 18.589242709559535,
+          "median": 15.290903195749191,
+          "p95": 44.33261239207102,
+          "min": 0.0,
+          "max": 97.29129484550771,
+          "n_windows": 709,
+          "n_dates": 61
+        },
+        "solar_array_available_power_predicted_mean_W": {
+          "mean": 304.64204577289644,
+          "median": 402.1397400000001,
+          "p95": 515.5053632259375,
+          "min": 0.0,
+          "max": 615.4038999999999,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_power_observed_mean_W": {
+          "mean": 304.095954049203,
+          "median": 402.1397400000001,
+          "p95": 515.5053632259375,
+          "min": 0.0,
+          "max": 615.4038999999999,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_power_rmse_W": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_power_nrmse_pct": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_windows": 840,
+          "n_dates": 51
+        },
+        "solar_array_available_power_terminal_predicted_W": {
+          "mean": 299.44977675897087,
+          "median": 393.34852,
+          "p95": 525.0968843575,
+          "min": 0.0,
+          "max": 615.888,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_power_terminal_observed_W": {
+          "mean": 299.2378915466552,
+          "median": 393.34852,
+          "p95": 528.0727645334997,
+          "min": 0.0,
+          "max": 615.888,
+          "n_windows": 1160,
+          "n_dates": 63
+        },
+        "solar_array_available_power_terminal_abs_error_W": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_windows": 1160,
+          "n_dates": 63
+        },
+        "solar_array_available_energy_predicted_kWh": {
+          "mean": 0.023113188401488707,
+          "median": 0.020956904333333335,
+          "p95": 0.05697219866666667,
+          "min": 0.0,
+          "max": 0.099476256056,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_energy_observed_kWh": {
+          "mean": 0.023113188401488707,
+          "median": 0.020956904333333335,
+          "p95": 0.05697219866666667,
+          "min": 0.0,
+          "max": 0.099476256056,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_energy_abs_relative_error_pct": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n_windows": 840,
+          "n_dates": 51
+        },
+        "battery_available_energy_terminal_predicted_kWh": {
+          "mean": 1.4959409484189927,
+          "median": 1.5462326475127783,
+          "p95": 1.5729595820400717,
+          "min": 1.1421498469751572,
+          "max": 1.6038622099829634,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_terminal_observed_kWh": {
+          "mean": 1.4847986540990032,
+          "median": 1.5354444444444446,
+          "p95": 1.573962962962963,
+          "min": 1.1484827586206896,
+          "max": 1.573962962962963,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_terminal_abs_error_kWh": {
+          "mean": 0.020623023212381204,
+          "median": 0.016530058090000188,
+          "p95": 0.04463654481672408,
+          "min": 4.5520056216385996e-05,
+          "max": 0.17448385866848248,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_min_predicted_kWh": {
+          "mean": 1.484278815345615,
+          "median": 1.53544482,
+          "p95": 1.53544482,
+          "min": 1.1401579555887307,
+          "max": 1.5739633,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_min_observed_kWh": {
+          "mean": 1.4788794679126989,
+          "median": 1.5354444444444446,
+          "p95": 1.5354444444444446,
+          "min": 1.1484827586206896,
+          "max": 1.573962962962963,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_curve_rmse_kWh": {
+          "mean": 0.013764719298757108,
+          "median": 0.0104710434943467,
+          "p95": 0.03363688607293325,
+          "min": 0.0024805624004508803,
+          "max": 0.10936679918222525,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_curve_nrmse_pct": {
+          "mean": 0.7563032581734676,
+          "median": 0.5753320601289396,
+          "p95": 1.8481805534578704,
+          "min": 0.136294637387411,
+          "max": 6.009164790232156,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_Ah_terminal_predicted": {
+          "mean": 53.426462443535456,
+          "median": 55.22259455402779,
+          "p95": 56.177127930002555,
+          "min": 40.79106596339847,
+          "max": 57.280793213677256,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_Ah_terminal_observed": {
+          "mean": 53.02852336067869,
+          "median": 54.837301587301596,
+          "p95": 56.21296296296296,
+          "min": 41.01724137931034,
+          "max": 56.21296296296296,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_Ah_terminal_abs_error": {
+          "mean": 0.7365365432993259,
+          "median": 0.5903592175000014,
+          "p95": 1.5941623148829969,
+          "min": 0.0016257162934465441,
+          "max": 6.231566381017231,
+          "n_windows": 1166,
+          "n_dates": 63
+        }
+      }
+    }
+  },
+  "planning_replay": {
+    "core": {
+      "mode": "planning_replay",
+      "n_cases": 82,
+      "effective_dates": 63,
+      "case_ids": [
+        "CORE-S001",
+        "CORE-S002",
+        "CORE-S003",
+        "CORE-S004",
+        "CORE-S005",
+        "CORE-S006",
+        "CORE-S007",
+        "CORE-S008",
+        "CORE-S009",
+        "CORE-S010",
+        "CORE-S011",
+        "CORE-S012",
+        "CORE-S013",
+        "CORE-S014",
+        "CORE-S015",
+        "CORE-S016",
+        "CORE-S017",
+        "CORE-S018",
+        "CORE-S019",
+        "CORE-S020",
+        "CORE-S021",
+        "CORE-S022",
+        "CORE-S023",
+        "CORE-S024",
+        "CORE-S025",
+        "CORE-S026",
+        "CORE-S027",
+        "CORE-S028",
+        "CORE-S029",
+        "CORE-S030",
+        "CORE-S031",
+        "CORE-S032",
+        "CORE-S033",
+        "CORE-S034",
+        "CORE-S035",
+        "CORE-S036",
+        "CORE-S037",
+        "CORE-S038",
+        "CORE-S039",
+        "CORE-S040",
+        "CORE-S041",
+        "CORE-S042",
+        "CORE-S043",
+        "CORE-S044",
+        "CORE-S045",
+        "CORE-S046",
+        "CORE-S047",
+        "CORE-S048",
+        "CORE-S049",
+        "CORE-S050",
+        "CORE-S051",
+        "CORE-S052",
+        "CORE-S053",
+        "CORE-S054",
+        "CORE-S055",
+        "CORE-S056",
+        "CORE-S057",
+        "CORE-S058",
+        "CORE-S059",
+        "CORE-S060",
+        "CORE-S061",
+        "CORE-S062",
+        "CORE-S063",
+        "CORE-S064",
+        "CORE-S065",
+        "CORE-S066",
+        "CORE-S067",
+        "CORE-S068",
+        "CORE-S069",
+        "CORE-S070",
+        "CORE-S071",
+        "CORE-S072",
+        "CORE-S073",
+        "CORE-S074",
+        "CORE-S075",
+        "CORE-S076",
+        "CORE-S077",
+        "CORE-S078",
+        "CORE-S079",
+        "CORE-S080",
+        "CORE-S081",
+        "CORE-S082"
+      ],
+      "aligned_state_samples": 811,
+      "aligned_power_samples": 729,
+      "dropped_state_samples": 0,
+      "dropped_power_samples": 0,
+      "metrics": {
+        "soc_curve_mae_pp": 0.8415603262787515,
+        "soc_curve_rmse_pp": 1.007194939486484,
+        "soc_curve_p95_abs_error_pp": 1.6340689985967116,
+        "soc_curve_max_abs_error_pp": 1.7390106237183034,
+        "soc_curve_nrmse_pct": 1.007194939486484,
+        "terminal_soc_abs_error_pp": 1.4478531084439623,
+        "minimum_soc_abs_error_pp": 0.4814908832891789,
+        "available_energy_curve_rmse_kWh": 0.018330947898654058,
+        "available_energy_curve_nrmse_pct": 1.0071949394864868,
+        "solar_power_rmse_W": 46.75334992502492,
+        "solar_power_nrmse_pct": 10.840764940465565,
+        "load_power_rmse_W": 23.844346016900506,
+        "load_power_nrmse_pct": 11.800149308187425,
+        "battery_charge_power_rmse_W": 34.018876014097465,
+        "battery_discharge_power_rmse_W": 6.454894094810915,
+        "solar_energy_abs_relative_error_pct": 5.9851325542363725,
+        "load_energy_abs_relative_error_pct": 7.739742169079264,
+        "task_unit_power_nrmse_mean_pct": 16.619918834692886,
+        "solar_array_available_power_predicted_mean_W": 304.6945537879013,
+        "solar_array_available_power_observed_mean_W": 318.7155727865091,
+        "solar_array_available_power_rmse_W": 34.28296221554136,
+        "solar_array_available_power_nrmse_pct": 11.933777101292131,
+        "solar_array_available_power_terminal_predicted_W": 318.0469821994158,
+        "solar_array_available_power_terminal_observed_W": 299.5096839847884,
+        "solar_array_available_power_terminal_abs_error_W": 29.4115577877465,
+        "solar_array_available_energy_predicted_kWh": 0.044508709899153565,
+        "solar_array_available_energy_observed_kWh": 0.04654912261586862,
+        "solar_array_available_energy_abs_relative_error_pct": 6.6276720912342295,
+        "battery_available_energy_terminal_predicted_kWh": 1.5198557978115306,
+        "battery_available_energy_terminal_observed_kWh": 1.5009281375661379,
+        "battery_available_energy_terminal_abs_error_kWh": 0.02635092657368015,
+        "battery_available_energy_min_predicted_kWh": 1.4983438866394663,
+        "battery_available_energy_min_observed_kWh": 1.489580752716455,
+        "battery_available_energy_curve_rmse_kWh": 0.018330947898654058,
+        "battery_available_energy_curve_nrmse_pct": 1.0071949394864868,
+        "battery_available_Ah_terminal_predicted": 54.28056420755465,
+        "battery_available_Ah_terminal_observed": 53.60457634164778,
+        "battery_available_Ah_terminal_abs_error": 0.9411045204885747
+      },
+      "metric_detail": {
+        "soc_curve_mae_pp": {
+          "date_equal_mean": 0.8415603262787515,
+          "window_mean": 0.9058613405210595,
+          "window_median": 0.7638109014285013,
+          "window_p95": 2.0458392903968243,
+          "window_max": 2.6498625418109767,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.8415603262787515,
+            "lower": 0.7597747508674845,
+            "upper": 0.9359991725881611,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "soc_curve_rmse_pp": {
+          "date_equal_mean": 1.007194939486484,
+          "window_mean": 1.0869192954835394,
+          "window_median": 0.9367335987963387,
+          "window_p95": 2.7467364152111253,
+          "window_max": 2.9847423903935377,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.007194939486484,
+            "lower": 0.9132986265616865,
+            "upper": 1.118526817481828,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "soc_curve_p95_abs_error_pp": {
+          "date_equal_mean": 1.6340689985967116,
+          "window_mean": 1.7663035617272673,
+          "window_median": 1.5272241856534046,
+          "window_p95": 4.235924413227043,
+          "window_max": 5.719636605520395,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.6340689985967116,
+            "lower": 1.4873544870437894,
+            "upper": 1.8058174213800045,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "soc_curve_max_abs_error_pp": {
+          "date_equal_mean": 1.7390106237183034,
+          "window_mean": 1.8895313989087805,
+          "window_median": 1.6101513896729092,
+          "window_p95": 4.353157579648247,
+          "window_max": 6.766421010964841,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.7390106237183034,
+            "lower": 1.5773758811766865,
+            "upper": 1.9261538482881455,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "soc_curve_nrmse_pct": {
+          "date_equal_mean": 1.007194939486484,
+          "window_mean": 1.0869192954835394,
+          "window_median": 0.9367335987963387,
+          "window_p95": 2.7467364152111253,
+          "window_max": 2.9847423903935377,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.007194939486484,
+            "lower": 0.9132986265616865,
+            "upper": 1.118526817481828,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "terminal_soc_abs_error_pp": {
+          "date_equal_mean": 1.4478531084439623,
+          "window_mean": 1.600611987330585,
+          "window_median": 1.4198249787950035,
+          "window_p95": 4.159389417569761,
+          "window_max": 6.766421010964841,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.4478531084439623,
+            "lower": 1.2587882148778662,
+            "upper": 1.659181061286976,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "minimum_soc_abs_error_pp": {
+          "date_equal_mean": 0.4814908832891789,
+          "window_mean": 0.5624318187089552,
+          "window_median": 2.0634920616657837e-05,
+          "window_p95": 3.07366172247713,
+          "window_max": 4.242630754125576,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.4814908832891789,
+            "lower": 0.26707461456475773,
+            "upper": 0.7266452301320837,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "available_energy_curve_rmse_kWh": {
+          "date_equal_mean": 0.018330947898654058,
+          "window_mean": 0.019781931177800464,
+          "window_median": 0.01704855149809344,
+          "window_p95": 0.04999060275684249,
+          "window_max": 0.054322311505162375,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.018330947898654058,
+            "lower": 0.01662203500342275,
+            "upper": 0.020357188078169317,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "available_energy_curve_nrmse_pct": {
+          "date_equal_mean": 1.0071949394864868,
+          "window_mean": 1.0869192954835418,
+          "window_median": 0.9367335987963428,
+          "window_p95": 2.7467364152111253,
+          "window_max": 2.984742390393537,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.0071949394864868,
+            "lower": 0.9132986265616894,
+            "upper": 1.1185268174818304,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_power_rmse_W": {
+          "date_equal_mean": 46.75334992502492,
+          "window_mean": 57.48671114920048,
+          "window_median": 39.30017644456279,
+          "window_p95": 195.9790166944216,
+          "window_max": 216.62121447860687,
+          "n_windows": 63,
+          "n_dates": 51,
+          "date_cluster_bootstrap": {
+            "mean": 46.75334992502492,
+            "lower": 40.32531930139496,
+            "upper": 54.33333324870044,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 51
+          }
+        },
+        "solar_power_nrmse_pct": {
+          "date_equal_mean": 10.840764940465565,
+          "window_mean": 12.621676739674912,
+          "window_median": 9.488127694213356,
+          "window_p95": 32.980566630566976,
+          "window_max": 36.42715458779243,
+          "n_windows": 63,
+          "n_dates": 51,
+          "date_cluster_bootstrap": {
+            "mean": 10.840764940465565,
+            "lower": 9.461310679410035,
+            "upper": 12.464400221367601,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 51
+          }
+        },
+        "load_power_rmse_W": {
+          "date_equal_mean": 23.844346016900506,
+          "window_mean": 26.08351965435402,
+          "window_median": 19.359291267148183,
+          "window_p95": 70.33636228255047,
+          "window_max": 179.9297539192464,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 23.844346016900506,
+            "lower": 20.23871423935268,
+            "upper": 27.99398498045492,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "load_power_nrmse_pct": {
+          "date_equal_mean": 11.800149308187425,
+          "window_mean": 12.382952141231948,
+          "window_median": 9.04946840005835,
+          "window_p95": 29.686556444402875,
+          "window_max": 77.5030498617771,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 11.800149308187425,
+            "lower": 9.623705986682038,
+            "upper": 14.459949074237624,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_charge_power_rmse_W": {
+          "date_equal_mean": 34.018876014097465,
+          "window_mean": 41.8097537070618,
+          "window_median": 35.80317452778771,
+          "window_p95": 108.00281850499236,
+          "window_max": 260.4816708431904,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 34.018876014097465,
+            "lower": 27.822781025981584,
+            "upper": 40.68009488178281,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_discharge_power_rmse_W": {
+          "date_equal_mean": 6.454894094810915,
+          "window_mean": 9.680246663495097,
+          "window_median": 0.0,
+          "window_p95": 35.94428133484608,
+          "window_max": 168.52980125195418,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 6.454894094810915,
+            "lower": 3.810409919432116,
+            "upper": 9.5284405626478,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_energy_abs_relative_error_pct": {
+          "date_equal_mean": 5.9851325542363725,
+          "window_mean": 7.402991846245978,
+          "window_median": 4.574118228856838,
+          "window_p95": 24.614339550141743,
+          "window_max": 32.90300320495437,
+          "n_windows": 60,
+          "n_dates": 51,
+          "date_cluster_bootstrap": {
+            "mean": 5.9851325542363725,
+            "lower": 4.616605845772685,
+            "upper": 7.560087509524587,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 51
+          }
+        },
+        "load_energy_abs_relative_error_pct": {
+          "date_equal_mean": 7.739742169079264,
+          "window_mean": 8.60576279511329,
+          "window_median": 6.152900599278632,
+          "window_p95": 23.02573830789848,
+          "window_max": 74.59220518363041,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 7.739742169079264,
+            "lower": 5.93448360065398,
+            "upper": 10.109268261078821,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "task_unit_power_nrmse_mean_pct": {
+          "date_equal_mean": 16.619918834692886,
+          "window_mean": 17.091536566368806,
+          "window_median": 14.351830405359653,
+          "window_p95": 39.42852055553742,
+          "window_max": 97.29129484550771,
+          "n_windows": 68,
+          "n_dates": 56,
+          "date_cluster_bootstrap": {
+            "mean": 16.619918834692886,
+            "lower": 13.777991615784908,
+            "upper": 20.38903692892567,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 56
+          }
+        },
+        "solar_array_available_power_predicted_mean_W": {
+          "date_equal_mean": 304.6945537879013,
+          "window_mean": 293.1149892211194,
+          "window_median": 397.60449778509536,
+          "window_p95": 400.27606665350226,
+          "window_max": 400.27606665350226,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 304.6945537879013,
+            "lower": 264.625977765051,
+            "upper": 341.23750675428585,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_power_observed_mean_W": {
+          "date_equal_mean": 318.7155727865091,
+          "window_mean": 312.2173175557105,
+          "window_median": 404.88049777777775,
+          "window_p95": 500.0630758402502,
+          "window_max": 597.05072825,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 318.7155727865091,
+            "lower": 276.2543317969946,
+            "upper": 356.77984735426526,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_power_rmse_W": {
+          "date_equal_mean": 34.28296221554136,
+          "window_mean": 39.93188438344928,
+          "window_median": 32.33751925792625,
+          "window_p95": 108.36746440098165,
+          "window_max": 200.00428377477965,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 34.28296221554136,
+            "lower": 28.18005782209693,
+            "upper": 40.53257972328905,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_power_nrmse_pct": {
+          "date_equal_mean": 11.933777101292131,
+          "window_mean": 15.485047492103263,
+          "window_median": 9.488127694213356,
+          "window_p95": 33.47235514928627,
+          "window_max": 109.28146376337729,
+          "n_windows": 63,
+          "n_dates": 51,
+          "date_cluster_bootstrap": {
+            "mean": 11.933777101292131,
+            "lower": 9.903943376100774,
+            "upper": 14.355370285172915,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 51
+          }
+        },
+        "solar_array_available_power_terminal_predicted_W": {
+          "date_equal_mean": 318.0469821994158,
+          "window_mean": 313.9836170242838,
+          "window_median": 410.14231115813084,
+          "window_p95": 410.9627814766165,
+          "window_max": 410.9627814766165,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 318.0469821994158,
+            "lower": 276.9915576661009,
+            "upper": 355.9850090932858,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_power_terminal_observed_W": {
+          "date_equal_mean": 299.5096839847884,
+          "window_mean": 306.560274105,
+          "window_median": 381.0144,
+          "window_p95": 532.1184678120002,
+          "window_max": 594.6696,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 299.5096839847884,
+            "lower": 260.1163871083188,
+            "upper": 336.6956181022122,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_power_terminal_abs_error_W": {
+          "date_equal_mean": 29.4115577877465,
+          "window_mean": 35.82123129257003,
+          "window_median": 16.855542127130008,
+          "window_p95": 145.26766709109657,
+          "window_max": 216.62121447860687,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 29.4115577877465,
+            "lower": 21.23141004138044,
+            "upper": 38.646670644335856,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_energy_predicted_kWh": {
+          "date_equal_mean": 0.044508709899153565,
+          "window_mean": 0.04295110647608109,
+          "window_median": 0.05301393303801271,
+          "window_p95": 0.06671267777558372,
+          "window_max": 0.06671267777558372,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.044508709899153565,
+            "lower": 0.03845540420258733,
+            "upper": 0.05021935329926146,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_energy_observed_kWh": {
+          "date_equal_mean": 0.04654912261586862,
+          "window_mean": 0.045783597725382125,
+          "window_median": 0.054210748333333336,
+          "window_p95": 0.07650441463333334,
+          "window_max": 0.099476256056,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.04654912261586862,
+            "lower": 0.04026595639187355,
+            "upper": 0.05250951808088532,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "solar_array_available_energy_abs_relative_error_pct": {
+          "date_equal_mean": 6.6276720912342295,
+          "window_mean": 8.830696323284913,
+          "window_median": 5.882253975118303,
+          "window_p95": 32.62855280414758,
+          "window_max": 36.42715458779245,
+          "n_windows": 63,
+          "n_dates": 51,
+          "date_cluster_bootstrap": {
+            "mean": 6.6276720912342295,
+            "lower": 5.139690562149446,
+            "upper": 8.33045816046553,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 51
+          }
+        },
+        "battery_available_energy_terminal_predicted_kWh": {
+          "date_equal_mean": 1.5198557978115306,
+          "window_mean": 1.5063510736725434,
+          "window_median": 1.560504336442984,
+          "window_p95": 1.5717708789942613,
+          "window_max": 1.6124032527714074,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.5198557978115306,
+            "lower": 1.502181532997692,
+            "upper": 1.5361742395663232,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_terminal_observed_kWh": {
+          "date_equal_mean": 1.5009281375661379,
+          "window_mean": 1.490781687895212,
+          "window_median": 1.5354444444444446,
+          "window_p95": 1.573962962962963,
+          "window_max": 1.573962962962963,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.5009281375661379,
+            "lower": 1.4805548310405645,
+            "upper": 1.519372144356261,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_terminal_abs_error_kWh": {
+          "date_equal_mean": 0.02635092657368015,
+          "window_mean": 0.029131138169416673,
+          "window_median": 0.025840814614069063,
+          "window_p95": 0.0757008873997696,
+          "window_max": 0.12314886239956024,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.02635092657368015,
+            "lower": 0.02290994551077721,
+            "upper": 0.030197095315423004,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_min_predicted_kWh": {
+          "date_equal_mean": 1.4983438866394663,
+          "window_mean": 1.4859968534648929,
+          "window_median": 1.53544482,
+          "window_p95": 1.53544482,
+          "window_max": 1.5739633,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.4983438866394663,
+            "lower": 1.4832861231370393,
+            "upper": 1.5120381901880184,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_min_observed_kWh": {
+          "date_equal_mean": 1.489580752716455,
+          "window_mean": 1.4757605950689967,
+          "window_median": 1.5354444444444446,
+          "window_p95": 1.5354444444444446,
+          "window_max": 1.573962962962963,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.489580752716455,
+            "lower": 1.470750652040382,
+            "upper": 1.5065898911295847,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_curve_rmse_kWh": {
+          "date_equal_mean": 0.018330947898654058,
+          "window_mean": 0.019781931177800464,
+          "window_median": 0.01704855149809344,
+          "window_p95": 0.04999060275684249,
+          "window_max": 0.054322311505162375,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.018330947898654058,
+            "lower": 0.01662203500342275,
+            "upper": 0.020357188078169317,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_energy_curve_nrmse_pct": {
+          "date_equal_mean": 1.0071949394864868,
+          "window_mean": 1.0869192954835418,
+          "window_median": 0.9367335987963428,
+          "window_p95": 2.7467364152111253,
+          "window_max": 2.984742390393537,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 1.0071949394864868,
+            "lower": 0.9132986265616894,
+            "upper": 1.1185268174818304,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_Ah_terminal_predicted": {
+          "date_equal_mean": 54.28056420755465,
+          "window_mean": 53.79825263116226,
+          "window_median": 55.732297730106566,
+          "window_p95": 56.13467424979504,
+          "window_max": 57.58583045612169,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 54.28056420755465,
+            "lower": 53.64934046420329,
+            "upper": 54.86336569879726,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_Ah_terminal_observed": {
+          "date_equal_mean": 53.60457634164778,
+          "window_mean": 53.2422031391147,
+          "window_median": 54.837301587301596,
+          "window_p95": 56.21296296296296,
+          "window_max": 56.21296296296296,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 53.60457634164778,
+            "lower": 52.87695825144874,
+            "upper": 54.263290869866466,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        },
+        "battery_available_Ah_terminal_abs_error": {
+          "date_equal_mean": 0.9411045204885747,
+          "window_mean": 1.0403977917648797,
+          "window_median": 0.9228862362167511,
+          "window_p95": 2.703603121420345,
+          "window_max": 4.3981736571271455,
+          "n_windows": 82,
+          "n_dates": 63,
+          "date_cluster_bootstrap": {
+            "mean": 0.9411045204885747,
+            "lower": 0.8182123396706124,
+            "upper": 1.0784676898365342,
+            "confidence": 0.95,
+            "samples": 2000,
+            "seed": 20261203,
+            "sampling_unit": "date",
+            "n_dates": 63
+          }
+        }
+      },
+      "convergence_vector": {
+        "soc_curve_nrmse_pct": 1.007194939486484,
+        "terminal_soc_abs_error_pp": 1.4478531084439623,
+        "minimum_soc_abs_error_pp": 0.4814908832891789
+      }
+    },
+    "sliding": {
+      "mode": "planning_replay",
+      "n_windows": 1166,
+      "n_dates": 63,
+      "n_segments": 82,
+      "independent_samples": false,
+      "confidence_interval_reported": false,
+      "ci_reason": "sliding windows overlap; dates are covered multiple times",
+      "coverage": {
+        "horizons": {
+          "3": 567,
+          "5": 403,
+          "8": 160,
+          "10": 36
+        },
+        "phase": {
+          "eclipse": 320,
+          "mixed": 16,
+          "sun": 830
+        },
+        "load": {
+          "high": 387,
+          "low": 315,
+          "medium": 464
+        },
+        "task_change": {
+          "multi_transition": 181,
+          "quiet": 585,
+          "single_transition": 400
+        },
+        "seasons": {
+          "SON": 1166
+        }
+      },
+      "metrics": {
+        "soc_curve_mae_pp": {
+          "mean": 0.5669765687898709,
+          "median": 0.4270870126241407,
+          "p95": 1.5717547515199695,
+          "min": 0.033731791495433816,
+          "max": 4.869681458220699,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "soc_curve_rmse_pp": {
+          "mean": 0.7088815384463767,
+          "median": 0.5234004076544243,
+          "p95": 1.8692023431732046,
+          "min": 0.043657510973717506,
+          "max": 6.374738308968696,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "soc_curve_p95_abs_error_pp": {
+          "mean": 1.1052251288817225,
+          "median": 0.8286542491113755,
+          "p95": 2.6078426828176866,
+          "min": 0.06918073429001025,
+          "max": 9.577464846996618,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "soc_curve_max_abs_error_pp": {
+          "mean": 1.1722301219656601,
+          "median": 0.8736651383089433,
+          "p95": 2.668706475427096,
+          "min": 0.07379776327870458,
+          "max": 9.851372497030408,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "soc_curve_nrmse_pct": {
+          "mean": 0.7088815384463767,
+          "median": 0.5234004076544243,
+          "p95": 1.8692023431732046,
+          "min": 0.043657510973717506,
+          "max": 6.374738308968696,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "terminal_soc_abs_error_pp": {
+          "mean": 1.063917337672773,
+          "median": 0.8263722654480388,
+          "p95": 2.4525574075123098,
+          "min": 0.004898757229709894,
+          "max": 9.851372497030408,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "minimum_soc_abs_error_pp": {
+          "mean": 0.4079930760995382,
+          "median": 2.0634920616657837e-05,
+          "p95": 2.0956827615397327,
+          "min": 1.5873015901668452e-06,
+          "max": 4.252499729365655,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "available_energy_curve_rmse_kWh": {
+          "mean": 0.0129016439997241,
+          "median": 0.009525887419310573,
+          "p95": 0.03401948264575234,
+          "min": 0.0007945666997216935,
+          "max": 0.11602023722323032,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "available_energy_curve_nrmse_pct": {
+          "mean": 0.7088815384463791,
+          "median": 0.523400407654427,
+          "p95": 1.8692023431732054,
+          "min": 0.04365751097371942,
+          "max": 6.374738308968698,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_power_rmse_W": {
+          "mean": 47.67688629700415,
+          "median": 31.617613015064855,
+          "p95": 178.1848219937898,
+          "min": 1.9302299342342768,
+          "max": 230.0868307824152,
+          "n_windows": 840,
+          "n_dates": 51
+        },
+        "solar_power_nrmse_pct": {
+          "mean": 10.492204593742848,
+          "median": 7.717076051406964,
+          "p95": 31.940287305640346,
+          "min": 0.47394993657544165,
+          "max": 62.76823681603775,
+          "n_windows": 840,
+          "n_dates": 51
+        },
+        "load_power_rmse_W": {
+          "mean": 17.581416757383714,
+          "median": 12.83313157477092,
+          "p95": 54.8771003434272,
+          "min": 0.9178604386162981,
+          "max": 187.48868589205313,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "load_power_nrmse_pct": {
+          "mean": 8.558314395903391,
+          "median": 6.011952771443184,
+          "p95": 25.245447312045712,
+          "min": 0.5351025107689258,
+          "max": 101.81529794113806,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_charge_power_rmse_W": {
+          "mean": 34.75790520377516,
+          "median": 20.554664609560973,
+          "p95": 135.3365294312141,
+          "min": 0.0,
+          "max": 278.6736965693612,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_discharge_power_rmse_W": {
+          "mean": 6.426293699107051,
+          "median": 0.0,
+          "p95": 22.68987960440066,
+          "min": 0.0,
+          "max": 271.8724573336937,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_energy_abs_relative_error_pct": {
+          "mean": 8.381155939641081,
+          "median": 4.671589129055253,
+          "p95": 30.990678975610845,
+          "min": 0.00412676172028944,
+          "max": 63.76579852366231,
+          "n_windows": 830,
+          "n_dates": 51
+        },
+        "load_energy_abs_relative_error_pct": {
+          "mean": 7.087247788772288,
+          "median": 4.5245055580752895,
+          "p95": 23.167734876849146,
+          "min": 0.00436814121735728,
+          "max": 105.14173803716788,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "task_unit_power_nrmse_mean_pct": {
+          "mean": 18.589242709559535,
+          "median": 15.290903195749191,
+          "p95": 44.33261239207102,
+          "min": 0.0,
+          "max": 97.29129484550771,
+          "n_windows": 709,
+          "n_dates": 61
+        },
+        "solar_array_available_power_predicted_mean_W": {
+          "mean": 285.55153038972037,
+          "median": 397.5184609133625,
+          "p95": 409.85578453967696,
+          "min": 0.0,
+          "max": 410.70349948137715,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_power_observed_mean_W": {
+          "mean": 304.095954049203,
+          "median": 402.1397400000001,
+          "p95": 515.5053632259375,
+          "min": 0.0,
+          "max": 615.4038999999999,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_power_rmse_W": {
+          "mean": 33.56523989900215,
+          "median": 19.03155047000368,
+          "p95": 135.38239733466685,
+          "min": 0.0,
+          "max": 230.0868307824152,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_power_nrmse_pct": {
+          "mean": 10.937275578584922,
+          "median": 7.717076051406964,
+          "p95": 32.47642096945717,
+          "min": 0.47394993657544165,
+          "max": 109.28146376337729,
+          "n_windows": 840,
+          "n_dates": 51
+        },
+        "solar_array_available_power_terminal_predicted_W": {
+          "mean": 292.3953096764171,
+          "median": 405.8835214181988,
+          "p95": 410.9627814766165,
+          "min": 0.0,
+          "max": 410.9627814766165,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_power_terminal_observed_W": {
+          "mean": 299.2378915466552,
+          "median": 393.34852,
+          "p95": 528.0727645334997,
+          "min": 0.0,
+          "max": 615.888,
+          "n_windows": 1160,
+          "n_dates": 63
+        },
+        "solar_array_available_power_terminal_abs_error_W": {
+          "mean": 27.922852097934697,
+          "median": 9.987521418198867,
+          "p95": 139.71068635953873,
+          "min": 0.0,
+          "max": 223.5546834662938,
+          "n_windows": 1160,
+          "n_dates": 63
+        },
+        "solar_array_available_energy_predicted_kWh": {
+          "mean": 0.02169440868818397,
+          "median": 0.02027848750882652,
+          "p95": 0.053562491658950225,
+          "min": 0.0,
+          "max": 0.06724830158672503,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_energy_observed_kWh": {
+          "mean": 0.023113188401488707,
+          "median": 0.020956904333333335,
+          "p95": 0.05697219866666667,
+          "min": 0.0,
+          "max": 0.099476256056,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "solar_array_available_energy_abs_relative_error_pct": {
+          "mean": 8.798029043117843,
+          "median": 5.269917597101504,
+          "p95": 31.648103303164888,
+          "min": 0.0091494570380512,
+          "max": 62.55084545868613,
+          "n_windows": 840,
+          "n_dates": 51
+        },
+        "battery_available_energy_terminal_predicted_kWh": {
+          "mean": 1.4945009691444877,
+          "median": 1.5450778528228306,
+          "p95": 1.5687441348867612,
+          "min": 1.1311050205540465,
+          "max": 1.608328903805478,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_terminal_observed_kWh": {
+          "mean": 1.4847986540990032,
+          "median": 1.5354444444444446,
+          "p95": 1.573962962962963,
+          "min": 1.1484827586206896,
+          "max": 1.573962962962963,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_terminal_abs_error_kWh": {
+          "mean": 0.019363295545644522,
+          "median": 0.015039975231154412,
+          "p95": 0.04463654481672408,
+          "min": 8.915738158066233e-05,
+          "max": 0.17929497944595352,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_min_predicted_kWh": {
+          "mean": 1.4842143448475582,
+          "median": 1.53544482,
+          "p95": 1.53544482,
+          "min": 1.1311050205540465,
+          "max": 1.5739633,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_min_observed_kWh": {
+          "mean": 1.4788794679126989,
+          "median": 1.5354444444444446,
+          "p95": 1.5354444444444446,
+          "min": 1.1484827586206896,
+          "max": 1.573962962962963,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_curve_rmse_kWh": {
+          "mean": 0.0129016439997241,
+          "median": 0.009525887419310573,
+          "p95": 0.03401948264575234,
+          "min": 0.0007945666997216935,
+          "max": 0.11602023722323032,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_energy_curve_nrmse_pct": {
+          "mean": 0.7088815384463791,
+          "median": 0.523400407654427,
+          "p95": 1.8692023431732054,
+          "min": 0.04365751097371942,
+          "max": 6.374738308968698,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_Ah_terminal_predicted": {
+          "mean": 53.375034612303125,
+          "median": 55.18135188652966,
+          "p95": 56.02657624595575,
+          "min": 40.39660787693023,
+          "max": 57.44031799305279,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_Ah_terminal_observed": {
+          "mean": 53.02852336067869,
+          "median": 54.837301587301596,
+          "p95": 56.21296296296296,
+          "min": 41.01724137931034,
+          "max": 56.21296296296296,
+          "n_windows": 1166,
+          "n_dates": 63
+        },
+        "battery_available_Ah_terminal_abs_error": {
+          "mean": 0.6915462694873016,
+          "median": 0.5371419725412245,
+          "p95": 1.5941623148829969,
+          "min": 0.0031841921993134292,
+          "max": 6.403392123069764,
+          "n_windows": 1166,
+          "n_dates": 63
+        }
+      }
+    }
+  }
+}

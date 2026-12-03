@@ -6,6 +6,8 @@
 的代数差，充电支路位置未核实，不能解释为实测电池净电量。传入分钟
 工况时，原始采样积分沿用该工况，避免与分钟报告使用不同判据。
 """
+import warnings
+
 import numpy as np
 import pandas as pd
 
@@ -41,7 +43,28 @@ def integrate_raw(path, max_gap_seconds=10.0, evaluator=None, minute_phase=None)
     else:
         if not minute_phase.index.is_unique:
             raise ValueError('分钟工况时间轴存在重复时间')
-        mapped = minute_phase.reindex(wide.index.floor('min'))
+        # 审计 4.6：积分前统一两侧时区，避免 tz-aware/naive 不一致时
+        # reindex 全 NaN → 静默全归"未判定"。naive 一侧按另一侧的时区
+        # 解释（同一星上时钟约定），并显式告警；随后都转 UTC 再对齐。
+        raw_index = wide.index
+        phase_index = minute_phase.index
+        raw_tz = getattr(raw_index, 'tz', None)
+        phase_tz = getattr(phase_index, 'tz', None)
+        if raw_tz is not None and phase_tz is None:
+            warnings.warn(
+                '原始遥测时间轴带时区而分钟工况为 naive，'
+                '按原始遥测时区解释分钟工况时间轴', RuntimeWarning)
+            phase_index = phase_index.tz_localize(raw_tz)
+        elif raw_tz is None and phase_tz is not None:
+            warnings.warn(
+                '分钟工况时间轴带时区而原始遥测为 naive，'
+                '按分钟工况时区解释原始遥测时间轴', RuntimeWarning)
+            raw_index = raw_index.tz_localize(phase_tz)
+        if getattr(raw_index, 'tz', None) is not None:
+            raw_index = raw_index.tz_convert('UTC')
+            phase_index = phase_index.tz_convert('UTC')
+        aligned_phase = minute_phase.set_axis(phase_index)
+        mapped = aligned_phase.reindex(raw_index.floor('min'))
         phase = mapped.fillna('未判定').to_numpy()
     interval_phase = np.where(phase[:-1] == phase[1:], phase[:-1], '未判定')
     factor = seconds / 3_600_000.0

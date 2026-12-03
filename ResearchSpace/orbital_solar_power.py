@@ -484,10 +484,10 @@ class OrbitalSolarPowerModel:
         to_sun = sun_direction_eci / np.linalg.norm(sun_direction_eci)
         separation = math.acos(float(np.clip(
             np.dot(to_earth, to_sun), -1.0, 1.0)))
-        earth_radius_angle = math.asin(math.sin(
-            self.shadow["earth_radius_m"] / radius))
-        sun_radius_angle = math.asin(min(1.0, math.sin(
-            self.shadow["sun_radius_m"] / sun_distance_m)))
+        earth_radius_angle = math.asin(min(
+            1.0, self.shadow["earth_radius_m"] / radius))
+        sun_radius_angle = math.asin(min(
+            1.0, self.shadow["sun_radius_m"] / sun_distance_m))
         if float(np.dot(position_eci_m, to_sun)) > 0.0:
             fraction = 1.0
         elif separation >= earth_radius_angle + sun_radius_angle:
@@ -497,7 +497,7 @@ class OrbitalSolarPowerModel:
         else:
             area = _circle_overlap_area(
                 sun_radius_angle, earth_radius_angle, separation)
-            fraction = area / (math.pi * sun_radius_angle ** 2)
+            fraction = 1.0 - area / (math.pi * sun_radius_angle ** 2)
             fraction = min(max(fraction, 0.0), 1.0)
         epsilon = float(self.shadow["phase_epsilon"])
         if fraction <= epsilon:

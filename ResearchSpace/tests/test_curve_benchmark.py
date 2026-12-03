@@ -18,6 +18,7 @@ from curve_benchmark import (
     _bootstrap_date_mean,
     _case_documents,
     _date_metric_values,
+    _operational_metrics,
     _phase_label,
     _soc_floor_chart,
     _task_stratum,
@@ -513,6 +514,124 @@ class BenchmarkRunAndHistoryTests(unittest.TestCase):
             report = (root / "run1" / "benchmark_report.html").read_text(
                 encoding="utf-8")
             self.assertNotIn("<script", report.lower())
+
+
+class MixedSolarEnergyTests(unittest.TestCase):
+    """3.6: mixed (penumbra) steps must be masked out of BOTH energy sums."""
+
+    def _row(self, kind, t_start, t_end, phase, pred_solar, obs_solar):
+        return {
+            "sample_kind": kind,
+            "t_start": t_start,
+            "t_end": t_end,
+            "phase_observed": phase,
+            "predicted_solar_power_W": pred_solar,
+            "observed_solar_power_W": obs_solar,
+            "predicted_available_to_floor_Ah": 32.5,
+            "observed_available_to_floor_Ah": 32.5,
+            "predicted_available_to_floor_nominal_kWh": 0.91,
+            "observed_available_to_floor_nominal_kWh": 0.91,
+        }
+
+    def _metrics(self, series):
+        augmented = augment_operational_curves(series, soc_floor=0.4)
+        return _operational_metrics(
+            augmented, soc_floor=0.4, nominal_energy_kWh=1.82)
+
+    def test_mixed_penumbra_forcing_solar_energy_error_is_zero(self):
+        series = pd.DataFrame([
+            self._row("initial", "2026-09-05T10:00:00+08:00",
+                      "2026-09-05T10:00:00+08:00", "sun", 120.0, 120.0),
+            self._row("interval", "2026-09-05T10:00:00+08:00",
+                      "2026-09-05T10:01:00+08:00", "sun", 120.0, 120.0),
+            # penumbra: forcing predicts proxy > 0, observed proxy is NaN
+            self._row("interval", "2026-09-05T10:01:00+08:00",
+                      "2026-09-05T10:02:00+08:00", "mixed", 80.0, np.nan),
+            self._row("interval", "2026-09-05T10:02:00+08:00",
+                      "2026-09-05T10:03:00+08:00", "eclipse", 0.0, np.nan),
+            self._row("state_end", "2026-09-05T10:03:00+08:00",
+                      "2026-09-05T10:03:00+08:00", "eclipse", 0.0, np.nan),
+        ])
+        metrics = self._metrics(series)
+        self.assertAlmostEqual(
+            metrics["solar_array_available_energy_predicted_kWh"], 0.002)
+        self.assertAlmostEqual(
+            metrics["solar_array_available_energy_observed_kWh"], 0.002)
+        self.assertAlmostEqual(
+            metrics["solar_array_available_energy_abs_relative_error_pct"],
+            0.0)
+        self.assertEqual(metrics["solar_energy_mixed_excluded_steps"], 1)
+
+    def test_pure_sun_eclipse_window_energy_error_zero_no_exclusion(self):
+        series = pd.DataFrame([
+            self._row("initial", "2026-09-05T10:00:00+08:00",
+                      "2026-09-05T10:00:00+08:00", "sun", 120.0, 120.0),
+            self._row("interval", "2026-09-05T10:00:00+08:00",
+                      "2026-09-05T10:01:00+08:00", "sun", 120.0, 120.0),
+            self._row("interval", "2026-09-05T10:01:00+08:00",
+                      "2026-09-05T10:02:00+08:00", "eclipse", 0.0, np.nan),
+            self._row("state_end", "2026-09-05T10:02:00+08:00",
+                      "2026-09-05T10:02:00+08:00", "eclipse", 0.0, np.nan),
+        ])
+        metrics = self._metrics(series)
+        self.assertAlmostEqual(
+            metrics["solar_array_available_energy_abs_relative_error_pct"],
+            0.0)
+        self.assertEqual(metrics["solar_energy_mixed_excluded_steps"], 0)
+
+    def test_sun_only_mismatch_still_reports_nonzero_error(self):
+        series = pd.DataFrame([
+            self._row("initial", "2026-09-05T10:00:00+08:00",
+                      "2026-09-05T10:00:00+08:00", "sun", 120.0, 100.0),
+            self._row("interval", "2026-09-05T10:00:00+08:00",
+                      "2026-09-05T10:01:00+08:00", "sun", 120.0, 100.0),
+            self._row("state_end", "2026-09-05T10:01:00+08:00",
+                      "2026-09-05T10:01:00+08:00", "sun", 120.0, 100.0),
+        ])
+        metrics = self._metrics(series)
+        # predicted 0.002 kWh vs observed 0.0016667 kWh -> 20% error
+        self.assertAlmostEqual(
+            metrics["solar_array_available_energy_abs_relative_error_pct"],
+            20.0)
+        self.assertEqual(metrics["solar_energy_mixed_excluded_steps"], 0)
+
+    def test_augment_marks_mixed_steps_inapplicable(self):
+        series = pd.DataFrame([
+            self._row("interval", "2026-09-05T10:00:00+08:00",
+                      "2026-09-05T10:01:00+08:00", "sun", 120.0, 120.0),
+            self._row("interval", "2026-09-05T10:01:00+08:00",
+                      "2026-09-05T10:02:00+08:00", "mixed", 80.0, np.nan),
+            self._row("interval", "2026-09-05T10:02:00+08:00",
+                      "2026-09-05T10:03:00+08:00", "eclipse", 0.0, np.nan),
+        ])
+        result = augment_operational_curves(series, soc_floor=0.4)
+        mask = result["solar_energy_step_applicable"].tolist()
+        self.assertEqual(mask, [True, False, True])
+
+
+class HoldoutThresholdSourceTests(unittest.TestCase):
+    """4.19: load-stratum thresholds are descriptive holdout quantiles."""
+
+    @classmethod
+    def setUpClass(cls):
+        required = [
+            PROFILE / "out" / "energy_v2_result.csv",
+            PROFILE / "out" / "energy_v2_components.csv",
+            PROFILE / "power_model" / "validation_split.json",
+        ]
+        if not all(path.is_file() for path in required):
+            raise unittest.SkipTest("SCS-01-01 benchmark inputs unavailable")
+        cls.discovered = discover_holdout_segments(PROFILE)
+
+    def test_load_stratum_threshold_source_is_descriptive(self):
+        source = self.discovered["load_stratum_threshold_source"]
+        self.assertEqual(
+            source["origin"], "holdout_test_set_descriptive_quantiles")
+        self.assertFalse(source["used_for_model_tuning"])
+        self.assertAlmostEqual(
+            source["p33_W"], self.discovered["load_p33_W"])
+        self.assertAlmostEqual(
+            source["p67_W"], self.discovered["load_p67_W"])
 
 
 if __name__ == "__main__":

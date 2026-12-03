@@ -122,6 +122,14 @@ class PolynomialSolarPowerProvider:
             "load_following_charge_margin_W 必须为非负有限数")
         self.load_following_charge_margin_W = (
             float(margin) if margin is not None else None)
+        cap = model.get("target_clip_W")
+        if cap is None:
+            cap = model.get("training", {}).get("winsor_cap_W")
+        self.prediction_cap_W = (
+            float(cap)
+            if isinstance(cap, (int, float)) and not isinstance(cap, bool)
+            and np.isfinite(float(cap)) and float(cap) > 0
+            else None)
         self.warnings = []
         self.path = Path(model_path).resolve() if model_path else None
         if self.path is not None:
@@ -261,7 +269,10 @@ class PolynomialSolarPowerProvider:
                         clipped, coefficients))
                 else:
                     power = float(self.model["constant_power_W"])
-                power = max(0.0, power) * self.bus_transfer_efficiency
+                power = max(0.0, power)
+                if self.prediction_cap_W is not None:
+                    power = min(power, self.prediction_cap_W)
+                power = power * self.bus_transfer_efficiency
                 result.append({
                     "start": cursor,
                     "end": step_end,

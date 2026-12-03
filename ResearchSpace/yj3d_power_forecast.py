@@ -339,6 +339,14 @@ def calibrate_load_aware_solar_model(
         selected_feature_name = feature_policy
     feature_names = candidate_features[selected_feature_name]
     feature_rmse = candidate_scores[selected_feature_name]
+    # 审计 4.13：基线 selected_rmse_W 语义已由 solar_power_calibration 修复
+    # （constant 回退时 selected_rmse_W=constant_rmse_W），此处读取口径正确。
+    # 口径差异（已知、未完全对齐，采纳决策不受影响）：
+    #   1) 特征侧 CV 额外要求 load/task_unit_power/active_count 有限且 >=0，
+    #      样本集是基线 sun-episode 样本的子集；
+    #   2) 特征侧用全样本 0.999 分位 cap，基线用逐折 train 分位 cap；
+    #   3) episode 切分与 episode%fold 分组规则两侧一致。
+    # 本产物 feature_rmse=20.55 < time_rmse=26.64，采纳结论不变。
     time_rmse = float(baseline["cross_validation"]["selected_rmse_W"])
     model = baseline
     model["cross_validation"]["feature_candidate_rmse_W"] = {
@@ -810,12 +818,19 @@ def voltage_soc_curve_document(calibration: dict) -> dict:
             raise ValueError("云尖3D电压和SOC点长度不一致")
         values = [[float(v), float(s)] for v, s in zip(voltage, soc)]
     values = sorted(values, key=lambda item: item[0])
-    values = [
-        [voltage_V, soc / 100 if soc > 1 else soc]
-        for voltage_V, soc in values
-    ]
+    # 审计 4.17：与 unit_power_model._normalize_soc 口径一致——
+    # (1,1.5] 存在小数/百分数歧义，显式报错；>1.5 才按百分数 /100。
+    normalized = []
+    for voltage_V, soc in values:
+        if 1 < soc <= 1.5:
+            raise ValueError(
+                "云尖3D V-SOC 表 soc 在 (1,1.5] 存在小数/百分数歧义；"
+                "请显式用 [0,1] 小数或 >1.5 的百分数")
+        normalized.append(
+            [voltage_V, soc / 100 if soc > 1.5 else soc])
+    values = normalized
     if len(values) < 2 or not all(
-            np.isfinite(v) for point in values for v in point):
+            np.isfinite(v) and 0 <= s <= 1 for v, s in values):
         raise ValueError("云尖3D V-SOC点无效")
     return {
         "schema_version": "1.0",

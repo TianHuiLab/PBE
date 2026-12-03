@@ -143,13 +143,16 @@ ACCEPTANCE_RULE = {
     "first_run": "PASS as baseline; no improvement claim is made",
     "subsequent_run": (
         "all three convergence-vector metrics must be non-worse than the "
-        "previous run of the same mode and case set; at least one must "
-        "improve by >=5%; solar/load NRMSE must not be significantly worse"),
+        "most recent PASS run of the same mode and case set (REJECT runs "
+        "never become the baseline); at least one must improve by >=5%; "
+        "solar/load NRMSE must not be significantly worse"),
     "significant_solar_load_worsening": (
         "current > previous * 1.10 + 0.5 percentage points"),
     "missing_metric_policy": (
         "null solar metrics are not applicable and are excluded; load "
-        "metrics are required on the current five-case set"),
+        "metrics are required on the current five-case set; convergence-"
+        "vector metrics (soc/terminal/min) are required: any null current "
+        "value yields REJECT, never a silent PASS"),
 }
 
 
@@ -432,20 +435,32 @@ def validate_holdout_boundary(
     split = _read_json(split_path)
     cutoff = _bj_naive(split["cutoff"])
     allowed_dates = set(split["dates"])
+    window_dates_all: set[str] = set()
     for case in cases:
         _require(case["start"] >= cutoff,
                  f"{case['case_id']} 起点早于留出截止")
-        _require(case["start"].date().isoformat() in allowed_dates,
-                 f"{case['case_id']} 不在留出日期中")
+        # 4.4: validate the WHOLE window [start, end] (inclusive) so a
+        # cross-midnight window also requires its next-day minutes to be
+        # holdout dates; same-day windows reduce to the old start-date check.
+        start = case["start"]
+        end = case.get("end", start)
+        _require(end >= start, f"{case['case_id']} 预测窗口无效")
+        day = start.normalize()
+        last_day = end.normalize()
+        window_dates = set()
+        while day <= last_day:
+            window_dates.add(day.date().isoformat())
+            day += pd.Timedelta(days=1)
+        _require(window_dates <= allowed_dates,
+                 f"{case['case_id']} 窗口日期不在留出日期中")
+        window_dates_all |= window_dates
     unit_train_end = _bj_naive(
         unit_model["created_from"]["time_end"])
     solar_train_end = _bj_naive(
         solar_model["training"]["time_end"])
     _require(unit_train_end < cutoff, "单机模型训练未在截止日前结束")
     _require(solar_train_end < cutoff, "太阳模型训练未在截止日前结束")
-    case_dates = sorted({
-        case["start"].date().isoformat() for case in cases
-    })
+    case_dates = sorted(window_dates_all)
     unit_excluded = set(
         unit_model.get("training_split", {}).get("excluded_dates", []))
     solar_excluded = set(
@@ -458,6 +473,7 @@ def validate_holdout_boundary(
         "status": "pass",
         "cutoff": cutoff.isoformat(),
         "case_dates": case_dates,
+        "validation_scope": "full_window_inclusive",
         "unit_model_training_end": unit_train_end.isoformat(),
         "solar_model_training_end": solar_train_end.isoformat(),
         "validation_split_path": str(split_path.resolve()),
@@ -969,10 +985,17 @@ def calculate_replay_metrics(
     date: str,
     phase_flags: list[str],
 ) -> dict:
-    state = series.loc[series["sample_kind"].isin(
+    state_all = series.loc[series["sample_kind"].isin(
         ["initial", "state_end"])].copy()
     intervals = series.loc[series["sample_kind"] == "interval"].copy()
-    state = state.loc[state["state_alignment_valid"].fillna(False)]
+    # 4.3: detect a dropped window-end state on the UNFILTERED frame so the
+    # terminal metric is not silently taken from an earlier aligned minute.
+    terminal_row = state_all.iloc[-1] if not state_all.empty else None
+    terminal_aligned = bool(
+        terminal_row is not None
+        and pd.notna(terminal_row["state_alignment_valid"])
+        and terminal_row["state_alignment_valid"])
+    state = state_all.loc[state_all["state_alignment_valid"].fillna(False)]
     state["soc_signed_error_pp"] = (
         pd.to_numeric(state["signed_error_soc"], errors="coerce") * 100.0)
     state["soc_abs_error_pp"] = state["soc_signed_error_pp"].abs()
@@ -984,13 +1007,30 @@ def calculate_replay_metrics(
             state["observed_available_to_floor_nominal_kWh"],
             errors="coerce")
     ).abs()
-    terminal = state.iloc[-1] if not state.empty else None
+    terminal = (
+        state.iloc[-1]
+        if not state.empty and terminal_aligned else None)
     predicted_min = (
         float(pd.to_numeric(state["predicted_soc"]).min())
         if not state.empty else None)
     observed_min = (
         float(pd.to_numeric(state["observed_soc"]).min())
         if not state.empty else None)
+    # 4.3: record when the predicted minimum SOC falls on a dropped minute
+    # (defensive; with dropped=0 these flags stay inert).
+    predicted_all = pd.to_numeric(state_all["predicted_soc"], errors="coerce")
+    predicted_min_all = (
+        float(predicted_all.min())
+        if predicted_all.notna().any() else None)
+    audit["terminal_aligned"] = terminal_aligned
+    audit["predicted_min_soc_alignment"] = {
+        "aligned_subset_min": predicted_min,
+        "all_samples_min": predicted_min_all,
+        "min_on_dropped_minute": bool(
+            predicted_min_all is not None
+            and predicted_min is not None
+            and predicted_min_all < predicted_min - 1e-12),
+    }
     soc_rmse_pp = _rmse(state["soc_abs_error_pp"])
     available_rmse = _rmse(state["available_abs_error_kWh"])
     intervals = intervals.loc[
@@ -1205,10 +1245,19 @@ def _aggregate_mode(metrics_frame: pd.DataFrame, mode: str) -> dict:
     subset = metrics_frame.loc[metrics_frame["mode"] == mode].copy()
     _require(not subset.empty, f"{mode} 没有案例指标")
     metric_summary = {}
+    # 4.19: equal weight per DATE. Cases sharing a date are averaged within
+    # the date first, then dates are averaged. With one case per date (the
+    # current five-case set) this is bit-identical to the old case mean.
+    date_groups = subset.groupby("date", sort=False)
     for metric in AGGREGATED_METRICS:
-        values = _numeric_valid(subset[metric])
+        date_means = []
+        for _, group in date_groups:
+            values = _numeric_valid(group[metric])
+            if not values.empty:
+                date_means.append(float(values.mean()))
         metric_summary[metric] = (
-            float(values.mean()) if not values.empty else None)
+            float(pd.Series(date_means, dtype=float).mean())
+            if date_means else None)
     vector = {
         metric: metric_summary.get(metric)
         for metric in CONVERGENCE_VECTOR
@@ -1217,6 +1266,7 @@ def _aggregate_mode(metrics_frame: pd.DataFrame, mode: str) -> dict:
         "mode": mode,
         "n_cases": int(len(subset)),
         "effective_dates": int(subset["date"].nunique()),
+        "metric_weighting": "date_equal_weight",
         "case_ids": subset["case_id"].tolist(),
         "aligned_state_samples": int(
             subset["aligned_state_samples"].sum()),
@@ -1324,16 +1374,31 @@ def _convergence_decision(
     mode: str,
     case_set: str,
 ) -> dict:
+    current_metrics = current["metrics"]
+    missing_current = [
+        metric for metric in CONVERGENCE_VECTOR
+        if current_metrics.get(metric) is None
+    ]
     if previous is None:
+        if missing_current:
+            return {
+                "status": "REJECT",
+                "baseline": False,
+                "reason": (
+                    "convergence vector incomplete: "
+                    + ", ".join(missing_current)
+                    + " missing; baseline not established"),
+                "relative_change_pct": {},
+                "rule": ACCEPTANCE_RULE,
+            }
         return {
             "status": "PASS",
             "baseline": True,
-            "reason": "baseline established; no previous same-mode run",
+            "reason": "baseline established; no previous same-mode PASS run",
             "relative_change_pct": {},
             "rule": ACCEPTANCE_RULE,
         }
     previous_metrics = previous["metrics"]
-    current_metrics = current["metrics"]
     relative = {
         metric: _relative_improvement_pct(
             previous_metrics.get(metric), current_metrics.get(metric))
@@ -1343,9 +1408,8 @@ def _convergence_decision(
             "load_power_nrmse_pct",
         )
     }
-    non_worse = all(
+    non_worse = not missing_current and all(
         previous_metrics.get(metric) is None
-        or current_metrics.get(metric) is None
         or current_metrics[metric] <= previous_metrics[metric] + 1e-12
         for metric in CONVERGENCE_VECTOR
     )
@@ -1372,6 +1436,10 @@ def _convergence_decision(
         "solar/load not significantly worse" if solar_load_ok
         else "solar/load significantly worsened",
     ]
+    if missing_current:
+        reason_parts.insert(0, (
+            "convergence vector incomplete: "
+            + ", ".join(missing_current) + " missing"))
     return {
         "status": status,
         "baseline": False,
@@ -1402,10 +1470,14 @@ def update_convergence_history(
     new_entries = []
     for mode in summary["modes"]:
         aggregate = summary["mode_summary"][mode]
+        # 4.2: only PASS runs anchor the ratchet; a REJECT run must never
+        # become the next baseline. With no PASS history previous is None and
+        # the first_run baseline logic applies (see ACCEPTANCE_RULE).
         previous = next((
             entry for entry in reversed(entries)
             if entry.get("mode") == mode
             and entry.get("case_set") == summary["case_set"]
+            and entry.get("status") == "PASS"
         ), None)
         decision = _convergence_decision(
             previous, aggregate, mode, summary["case_set"])
